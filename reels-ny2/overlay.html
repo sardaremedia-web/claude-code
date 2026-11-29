@@ -51,7 +51,6 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
   </div>
 </div>
 <div id="cap"><div id="capbox"></div></div>
-<div class="abs" id="credit" style="right:90px;top:58px;opacity:0"><img src="assets/logo.png" style="height:62px"></div>
 <div id="flash" class="abs" style="inset:0;background:#fff;opacity:0"></div>
 </div>
 <script>
@@ -101,7 +100,7 @@ window.seek=function(T){if(!fitted){fitted=true;document.querySelectorAll('.mod'
   const p=P(T,w[0],.3);$('wC').style.transform=`translateX(${(1-eo(p))*80}px)`;$('wC').style.opacity=T<WAIT[0][0]?0:(k===0?eo(P(T,WAIT[0][0],.3)):.3+.7*eo(p));
   document.querySelectorAll('.wd').forEach((d,i)=>{const on=T>=WAIT[0][0];d.style.background=i<=k&&on?'#f1cd7a':'rgba(255,255,255,.35)';d.style.width=i===k&&on?'40px':'14px'})}
  if(mod('m7',T,40.3,45.7)>0){rise($('t1'),T,40.35);rise($('t2'),T,42.0);rise($('t3'),T,43.2);}
- $('credit').style.opacity=eo(P(T,43.8,.5));
+ 
  // dark scrim only while info shows
  let m=0;['m1','m2','m5','m7'].forEach(id=>m=Math.max(m,parseFloat($(id).style.opacity)||0));$('scrim').style.opacity=m*.9;
  caps(T);
