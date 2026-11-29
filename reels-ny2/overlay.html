@@ -12,48 +12,47 @@ html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
 .chip{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:999px;font-weight:900;font-size:28px;letter-spacing:2px}
 .gold{color:#f1cd7a}
 .lbl{font-size:24px;font-weight:800;letter-spacing:4px;color:#f1cd7a;text-transform:uppercase}
-#cap{position:absolute;left:0;right:0;top:1110px;display:flex;justify-content:center}
+#cap{position:absolute;left:0;right:0;top:540px;display:flex;justify-content:center}
 #capbox{padding:14px 30px;border-radius:22px;background:rgba(18,10,12,.74);font-size:46px;font-weight:700;white-space:nowrap}
 #capbox b{color:#f1cd7a;font-weight:800}
-#scrim{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0));opacity:0}
+#scrim{position:absolute;left:0;right:0;top:0;height:760px;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,0));opacity:0}
 .gcard{position:absolute;left:90px;width:900px;border-radius:28px;background:#b3172f;display:flex;align-items:center;gap:34px;padding:0 44px}
 .ico{width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;flex:none}
 </style></head>
 <body><div id="stage">
 <div id="scrim"></div>
 <canvas id="snow" class="abs" width="1080" height="1920" style="left:0;top:0"></canvas>
-<div class="abs" id="badge" style="left:90px;top:110px"><span class="chip" style="background:#b3172f;color:#fff;font-size:24px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1cd7a" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2"/></svg>ЖАҢА ЖЫЛДЫҚ КЕШ</span></div>
+<div class="abs" id="badge" style="left:90px;top:62px"><span class="chip" style="background:#b3172f;color:#fff;font-size:24px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#f1cd7a" stroke-width="2.2" stroke-linecap="round"><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2"/></svg>ЖАҢА ЖЫЛДЫҚ КЕШ</span></div>
 
 <!-- M1 hook -->
 <div class="mod" id="m1">
-  <div class="abs" id="h0" style="left:0;right:0;top:1230px;text-align:center"><span class="chip" style="background:#f1cd7a;color:#8f0f22">ЖАРКЕНТ · ШАҚЫРУ</span></div>
-  <div class="abs" id="h1" data-w="860" style="left:0;right:0;top:1310px;text-align:center;font-size:92px;font-weight:900;line-height:1;white-space:nowrap">ЖАҢА ЖЫЛДЫҚ</div>
-  <div class="abs gold" id="h2" data-w="860" style="left:0;right:0;top:1410px;text-align:center;font-size:120px;font-weight:900;line-height:1">КЕШ</div>
+  <div class="abs" id="h0" style="left:0;right:0;top:150px;text-align:center"><span class="chip" style="background:#f1cd7a;color:#8f0f22">ЖАРКЕНТ · ШАҚЫРУ</span></div>
+  <div class="abs" id="h1" data-w="860" style="left:0;right:0;top:230px;text-align:center;font-size:92px;font-weight:900;line-height:1;white-space:nowrap">ЖАҢА ЖЫЛДЫҚ</div>
+  <div class="abs gold" id="h2" data-w="860" style="left:0;right:0;top:330px;text-align:center;font-size:120px;font-weight:900;line-height:1">КЕШ</div>
 </div>
 <!-- M2 audience -->
 <div class="mod" id="m2">
-  <div class="abs lbl" style="left:0;right:0;top:1230px;text-align:center" id="m2l">кеш кімдерге арналған</div>
-  <div class="abs" id="aud" style="left:90px;right:90px;top:1280px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px"></div>
+  <div class="abs lbl" style="left:0;right:0;top:150px;text-align:center" id="m2l">кеш кімдерге арналған</div>
+  <div class="abs" id="aud" style="left:90px;right:90px;top:200px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px"></div>
 </div>
 <!-- M3 what awaits -->
 <div class="mod" id="m5">
-  <div class="abs lbl" style="left:0;right:0;top:1230px;text-align:center">кештің ерекшелігі</div>
-  <div class="gcard" id="wC" style="top:1290px;height:200px"><div class="ico" id="wI"></div><div><div id="wT" style="font-size:44px;font-weight:800;line-height:1.1"></div><div id="wS" style="font-size:28px;font-weight:600;color:rgba(255,255,255,.8);margin-top:8px"></div></div></div>
-  <div class="abs" id="wD" style="left:0;right:0;top:1520px;display:flex;justify-content:center;gap:12px"></div>
+  <div class="abs lbl" style="left:0;right:0;top:150px;text-align:center">кештің ерекшелігі</div>
+  <div class="gcard" id="wC" style="top:210px;height:200px"><div class="ico" id="wI"></div><div><div id="wT" style="font-size:44px;font-weight:800;line-height:1.1"></div><div id="wS" style="font-size:28px;font-weight:600;color:rgba(255,255,255,.8);margin-top:8px"></div></div></div>
+  <div class="abs" id="wD" style="left:0;right:0;top:440px;display:flex;justify-content:center;gap:12px"></div>
 </div>
 <!-- M4 ticket -->
 <div class="mod" id="m7">
-  <div class="abs" id="tk" style="left:90px;width:900px;top:1210px;height:360px">
+  <div class="abs" id="tk" style="left:90px;width:900px;top:130px;height:360px">
     <div class="red abs" style="inset:0"></div>
     <div class="abs" style="left:0;right:0;top:180px;border-top:3px dashed rgba(241,205,122,.6)"></div>
     <div class="abs" id="t1" style="left:44px;top:34px"><div class="lbl">күні</div><div class="fit" data-w="520" style="font-size:62px;font-weight:900;line-height:1.1;white-space:nowrap">19 ЖЕЛТОҚСАН</div></div>
     <div class="abs" id="t2" style="right:44px;top:34px;text-align:right"><div class="lbl">басталуы</div><div class="gold" style="font-size:62px;font-weight:900;line-height:1.1;white-space:nowrap">17:00</div></div>
     <div class="abs" id="t3" style="left:44px;top:212px"><div class="lbl">өтетін орны</div><div class="fit" data-w="810" style="font-size:52px;font-weight:900;line-height:1.15;white-space:nowrap">«Балқаймақ» мейрамханасы</div></div>
   </div>
-  <div class="abs" id="tw" style="left:0;right:0;top:1600px;text-align:center"><span class="chip" style="background:#f1cd7a;color:#8f0f22;font-size:30px">БІЗ СІЗДІ КҮТЕМІЗ!</span></div>
 </div>
 <div id="cap"><div id="capbox"></div></div>
-<div class="abs" id="credit" style="left:0;right:0;top:1760px;text-align:center;opacity:0"><img src="assets/logo.png" style="height:70px"></div>
+<div class="abs" id="credit" style="right:90px;top:58px;opacity:0"><img src="assets/logo.png" style="height:62px"></div>
 <div id="flash" class="abs" style="inset:0;background:#fff;opacity:0"></div>
 </div>
 <script>
@@ -80,9 +79,9 @@ const AUD=[['Декреттегі аналар',10.0],['Кәсіпкерлер',
 $('aud').innerHTML=AUD.map(a=>`<div class="au" style="padding:13px 22px;border-radius:20px;background:#b3172f;font-size:27px;font-weight:800;white-space:nowrap">${a[0]}</div>`).join('');
 const WAIT=[[24.4,'cam','Әдемі фотозона',''],[27.1,'vid','Sardare Media','фотограф · видеограф'],[31.0,'gift','Демеушілердің сыйлықтары',''],[33.0,'ticket','Сертификаттар ойнатылады',''],[35.1,'hat','Әкімнің қолынан','арнайы марапаттар']];
 $('wD').innerHTML=WAIT.map(()=>'<div class="wd" style="width:14px;height:14px;border-radius:7px;background:rgba(255,255,255,.35)"></div>').join('');
-const PH=[[0,3.92,'Құрметті Жаркент қаласының тұрғындары! Жаңа жыл қарсаңында'],[3.92,7.66,'Айгерім қаным мен Жадыра қаным сіздер үшін *арнайы кеш* ұйымдастырып жатыр.'],[7.78,9.7,'Айгерім қаным, кеш *кімдерге* арналған?'],
+const PH=[[0,3.92,'Құрметті Жаркент қаласының тұрғындары! Жаңа жыл қарсаңында'],[3.92,7.66,'Айгерім ханым мен Жадыра ханым сіздер үшін *арнайы кеш* ұйымдастырып жатыр.'],[7.78,9.7,'Айгерім ханым, кеш *кімдерге* арналған?'],
 [9.96,12.18,'Бұл кешіміз декретте отырған аналардан бастап,'],[12.26,17.48,'кәсіпкер, эксперт, блогер және әнші, биші немесе мұғалім, тәрбиеші,'],[17.48,21.66,'барлық қыз-келіншектерге, ер жігіттерге, *барлығына* арналған кеш болады.'],
-[21.9,23.88,'Ал бұл кешіміз несімен *ерекше*, Жадыра қаным?'],[24.38,27.0,'Бұл кештің бір ерекшелігі *әдемі фотозона* болады.'],[27.08,30.86,'*Sardare Media* ұжымының мықты фотографтары мен видеографтары болады.'],
+[21.9,23.88,'Ал бұл кешіміз несімен *ерекше*, Жадыра ханым?'],[24.38,27.0,'Бұл кештің бір ерекшелігі *әдемі фотозона* болады.'],[27.08,30.86,'*Sardare Media* ұжымының мықты фотографтары мен видеографтары болады.'],
 [31.04,35.12,'Демеушілеріміздің сыйлықтары мен неше түрлі *сертификаттар* ойнатылады.'],[35.12,40.04,'Арнайы кеш қонақтарына арналған, *әкімнің қолынан* алатын марапаттарыңыз болады.'],[40.32,45.4,'*19 желтоқсан* күні сағат *17:00*-де *Балқаймақ* мейрамханасында біз сіздерді күтеміз!']];
 const CH=[];PH.forEach(([a,b,txt])=>{txt=txt.replace(/\*([^*]+)\*/g,m=>m.replace(/ /g,' '));const w=txt.split(' ');const g=[];let c=[];
  w.forEach(x=>{const len=(c.join(' ')+' '+x).replace(/\*/g,'').length;if(c.length&&(c.length>=3||len>24)){g.push(c);c=[]}c.push(x)});if(c.length)g.push(c);
@@ -102,7 +101,7 @@ window.seek=function(T){if(!fitted){fitted=true;document.querySelectorAll('.mod'
  if(mod('m5',T,21.9,40.25)>0){let k=0;WAIT.forEach((w,i)=>{if(T>=w[0])k=i});const w=WAIT[k];$('wI').innerHTML=SVG[w[1]];$('wT').textContent=w[2];$('wS').textContent=w[3];
   const p=P(T,w[0],.3);$('wC').style.transform=`translateX(${(1-eo(p))*80}px)`;$('wC').style.opacity=T<WAIT[0][0]?0:(k===0?eo(P(T,WAIT[0][0],.3)):.3+.7*eo(p));
   document.querySelectorAll('.wd').forEach((d,i)=>{const on=T>=WAIT[0][0];d.style.background=i<=k&&on?'#f1cd7a':'rgba(255,255,255,.35)';d.style.width=i===k&&on?'40px':'14px'})}
- if(mod('m7',T,40.3,45.7)>0){rise($('t1'),T,40.35);rise($('t2'),T,42.0);rise($('t3'),T,43.2);pop($('tw'),T,44.3)}
+ if(mod('m7',T,40.3,45.7)>0){rise($('t1'),T,40.35);rise($('t2'),T,42.0);rise($('t3'),T,43.2);}
  $('credit').style.opacity=eo(P(T,43.8,.5));
  // dark scrim only while info shows
  let m=0;['m1','m2','m5','m7'].forEach(id=>m=Math.max(m,parseFloat($(id).style.opacity)||0));$('scrim').style.opacity=m*.9;
