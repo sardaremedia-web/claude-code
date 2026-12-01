@@ -1,0 +1,403 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/oswald/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/oswald/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/montserrat/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/playfair-display/700-italic.css">
+<style>
+:root{--blue:#0E3473;--acc:#5B8CFF;--red:#FF4545;--green:#3DDC84;}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:'Montserrat';color:#fff}
+#stage{position:absolute;inset:0;overflow:hidden;background:#050608}
+.scene{position:absolute;inset:0;overflow:hidden;will-change:transform,opacity,filter}
+.abs{position:absolute}
+.osw{font-family:'Oswald';font-weight:700;text-transform:uppercase;letter-spacing:-1px;line-height:.92}
+.serif{font-family:'Playfair Display';font-style:italic;font-weight:700}
+.pill{position:absolute;display:flex;align-items:center;gap:14px;padding:12px 26px 12px 12px;border-radius:60px;
+  background:rgba(20,28,48,.72);border:2px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);font-weight:600;font-size:34px;white-space:nowrap}
+.pill .q{width:50px;height:50px;border-radius:50%;background:linear-gradient(180deg,#8fb0ff,#3f6fe6);display:grid;place-items:center;font-weight:800;font-size:30px;color:#fff}
+.glass{position:absolute;width:150px;height:150px;border-radius:38px;display:grid;place-items:center;
+  background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,.06));border:2px solid rgba(255,255,255,.25);
+  box-shadow:0 20px 50px rgba(0,0,0,.45), inset 0 2px 0 rgba(255,255,255,.35)}
+.glass .lbl{position:absolute;top:166px;width:240px;left:-45px;text-align:center;font-size:28px;font-weight:600;line-height:1.1}
+.chip{position:absolute;padding:18px 40px;border-radius:24px;font-family:'Oswald';font-weight:700;font-size:78px;text-transform:uppercase;
+  background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.2)}
+.chip .strike{position:absolute;left:-6%;top:50%;height:10px;background:var(--red);border-radius:6px;box-shadow:0 0 20px var(--red)}
+#cap{position:absolute;left:0;right:0;top:1490px;text-align:center;font-weight:800;font-size:76px;line-height:1.05;padding:0 70px;
+  text-shadow:0 6px 24px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.9);z-index:800}
+#cap.h{color:#9DB9FF}
+#tag{position:absolute;top:120px;left:70px;z-index:800;display:flex;align-items:center;gap:14px;font-family:'Oswald';font-weight:500;font-size:30px;letter-spacing:6px;opacity:.85}
+#tag i{display:block;width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 14px var(--red)}
+#grain{position:absolute;inset:-200px;z-index:950;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#vig{position:absolute;inset:0;z-index:900;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.num{font-family:'Oswald';font-weight:700;font-size:210px;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.55)}
+.card{position:absolute;border-radius:36px;background:rgba(14,20,36,.78);border:2px solid rgba(255,255,255,.12);box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.photo{position:absolute;inset:0;background-size:cover;background-position:center}
+</style></head>
+<body>
+<div id="stage">
+
+<!-- S1 HOOK -->
+<div class="scene" id="s1">
+  <div class="photo" id="s1p" style="background-image:url(assets/team4.jpg)"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,.1) 55%,rgba(0,0,0,.85) 100%)"></div>
+  <div class="pill" id="s1pill" style="left:50%;top:300px"><div class="q">?</div>түсірілім тобы</div>
+  <div class="abs osw" id="s1t" style="left:0;right:0;top:900px;text-align:center;font-size:230px">НЕГЕ<br><span style="color:#9DB9FF">ҚАРА?</span></div>
+</div>
+
+<!-- S2 TOTAL BLACK -->
+<div class="scene" id="s2" style="background:#050608">
+  <div class="abs" id="s2glow" style="left:-200px;top:300px;width:1480px;height:1100px;background:radial-gradient(ellipse,rgba(91,140,255,.22),transparent 65%)"></div>
+  <div class="abs osw" id="s2t" style="left:0;right:0;top:330px;text-align:center;font-size:250px;line-height:.85">TOTAL<br>BLACK</div>
+  <div class="chip" id="c1" style="left:120px;top:900px">сән<div class="strike"></div></div>
+  <div class="chip" id="c2" style="left:420px;top:1050px">понт<div class="strike"></div></div>
+  <div class="chip" id="c3" style="left:640px;top:900px">тренд<div class="strike"></div></div>
+  <div class="abs" id="s2ok" style="left:0;right:0;top:1000px;text-align:center">
+    <div class="serif" style="font-size:100px;color:#9DB9FF">кәсіби</div>
+    <div class="osw" style="font-size:150px">ҚАЖЕТТІЛІК</div>
+  </div>
+</div>
+
+<!-- STUDIO S3-S5 -->
+<div class="scene" id="st">
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,#0d1220 0%,#121a2c 55%,#0a0d15 56%,#07090e 100%)"></div>
+  <svg class="abs" id="studio" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <radialGradient id="lg" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff6e0" stop-opacity=".55"/><stop offset="1" stop-color="#fff6e0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="cone" x1="0" y1="0" x2="1" y2="0.4"><stop offset="0" stop-color="#fff3d6" stop-opacity=".35"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></linearGradient>
+      <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+      <filter id="blur30"><feGaussianBlur stdDeviation="30"/></filter>
+      <marker id="ah" markerWidth="10" markerHeight="10" refX="6" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="context-stroke"/></marker>
+    </defs>
+    <!-- floor shadow -->
+    <ellipse cx="540" cy="1400" rx="460" ry="40" fill="#000" opacity=".5" filter="url(#blur8)"/>
+    <!-- light stand + softbox -->
+    <g id="lamp">
+      <line x1="150" y1="720" x2="150" y2="1390" stroke="#2b3245" stroke-width="10"/>
+      <line x1="150" y1="1390" x2="90" y2="1420" stroke="#2b3245" stroke-width="8"/><line x1="150" y1="1390" x2="210" y2="1420" stroke="#2b3245" stroke-width="8"/>
+      <polygon points="70,580 230,620 230,820 70,860" fill="#1d2333" stroke="#3a4258" stroke-width="4"/>
+      <polygon points="230,620 250,610 250,830 230,820" fill="#fff4dc"/>
+      <circle cx="250" cy="720" r="120" fill="url(#lg)"/>
+    </g>
+    <polygon id="cone1" points="250,620 250,830 640,900 600,560" fill="url(#cone)"/>
+    <!-- subject -->
+    <g id="subj" transform="translate(-40,0)">
+      <rect x="440" y="860" width="200" height="420" rx="70" fill="#3a4c6e"/>
+      <rect x="470" y="1250" width="55" height="150" rx="20" fill="#232c40"/><rect x="555" y="1250" width="55" height="150" rx="20" fill="#232c40"/>
+      <rect x="515" y="800" width="50" height="80" rx="20" fill="#e0b394"/>
+      <circle cx="540" cy="740" r="95" fill="#e8bd9c"/>
+      <path d="M445,720 Q450,630 540,628 Q635,630 636,720 Q600,670 540,672 Q480,672 445,720z" fill="#1b1410"/>
+      <circle cx="508" cy="748" r="8" fill="#2a1b12"/><circle cx="572" cy="748" r="8" fill="#2a1b12"/>
+      <path d="M515,792 Q540,806 565,792" stroke="#9a5b48" stroke-width="6" fill="none" stroke-linecap="round"/>
+      <circle id="facetint" cx="540" cy="740" r="96" fill="#ff2a2a" opacity="0"/>
+      <rect id="bodytint" x="440" y="860" width="200" height="420" rx="70" fill="#ff2a2a" opacity="0"/>
+    </g>
+    <!-- crew member + camera -->
+    <g id="crew">
+      <g id="cam">
+        <line x1="-70" y1="1010" x2="-130" y2="1400" stroke="#2b3245" stroke-width="8"/><line x1="-70" y1="1010" x2="-10" y2="1400" stroke="#2b3245" stroke-width="8"/><line x1="-70" y1="1010" x2="-70" y2="1400" stroke="#2b3245" stroke-width="8"/>
+        <rect x="-150" y="930" width="140" height="90" rx="14" fill="#151922" stroke="#39425a" stroke-width="4"/>
+        <rect x="-200" y="945" width="60" height="60" rx="10" fill="#222838" stroke="#39425a" stroke-width="4"/>
+        <circle cx="-130" cy="950" r="7" fill="#ff3b3b" id="rec"/>
+      </g>
+      <rect id="crewBody" x="-60" y="880" width="190" height="400" rx="70" fill="#E5383B"/>
+      <rect x="-35" y="1250" width="55" height="150" rx="20" fill="#1a1f2b"/><rect x="45" y="1250" width="55" height="150" rx="20" fill="#1a1f2b"/>
+      <rect x="10" y="820" width="48" height="80" rx="20" fill="#c99877"/>
+      <circle cx="35" cy="760" r="88" fill="#d2a383"/>
+      <path d="M-52,745 Q-45,668 35,664 Q118,668 122,745 Q95,700 35,702 Q-25,702 -52,745z" fill="#14100c"/>
+      <circle cx="5" cy="768" r="7" fill="#2a1b12"/>
+      <rect id="crewArm" x="-110" y="930" width="120" height="44" rx="22" fill="#E5383B"/>
+    </g>
+    <!-- rays -->
+    <path id="ray1" d="M250,720 L800,1000" stroke="#fff1c9" stroke-width="8" fill="none" stroke-dasharray="22 16" stroke-linecap="round" opacity="0"/>
+    <path id="ray2" d="M800,1000 L600,760" stroke="#ff3b3b" stroke-width="10" fill="none" stroke-dasharray="22 16" stroke-linecap="round" marker-end="url(#ah)" opacity="0"/>
+    <circle id="absorb" cx="800" cy="1000" r="40" fill="none" stroke="#5B8CFF" stroke-width="6" opacity="0"/>
+    <!-- viewfinder frame -->
+    <g id="vf" fill="none" stroke-width="8" stroke="#fff">
+      <path d="M380,600 h70 M380,600 v70"/><path d="M700,600 h-70 M700,600 v70"/>
+      <path d="M380,1080 h70 M380,1080 v-70"/><path d="M700,1080 h-70 M700,1080 v-70"/>
+    </g>
+  </svg>
+  <!-- top infographics -->
+  <div class="abs" id="hdr" style="left:70px;top:210px;display:flex;align-items:flex-end;gap:26px">
+    <div class="num" id="hnum">01</div>
+    <div><div class="serif" id="hsub" style="font-size:56px;color:#9DB9FF">біріншіден</div><div class="osw" id="htitle" style="font-size:110px">ШАҒЫЛЫСУ</div></div>
+  </div>
+  <div class="pill" id="p1" style="left:70px;top:470px"><div class="q" style="background:linear-gradient(180deg,#ff8a8a,#d92b2b)">!</div>артық реңк</div>
+  <div class="pill" id="p2" style="left:70px;top:470px"><div class="q" style="background:linear-gradient(180deg,#ffe08a,#e2a412)">☀</div>ақ киім = рефлектор</div>
+  <div class="pill" id="p3" style="left:70px;top:470px"><div class="q" style="background:linear-gradient(180deg,#8ff0b6,#22a65a)">✓</div>жалғыз түсірсең — пайдалы</div>
+  <div class="abs osw" id="ruin" style="left:0;right:0;top:1310px;text-align:center;font-size:120px;color:var(--red);text-shadow:0 0 40px rgba(255,60,60,.6)">КАДР БҮЛІНДІ</div>
+  <!-- brightness graph card -->
+  <div class="card" id="graph" style="left:560px;top:420px;width:450px;height:250px">
+    <div style="position:absolute;left:28px;top:20px;font-size:26px;font-weight:600;opacity:.8">бет жарықтығы</div>
+    <svg width="450" height="250" style="position:absolute;left:0;top:0"><path id="gpath" d="" stroke="#ffd34d" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="30" y1="160" x2="420" y2="160" stroke="rgba(255,255,255,.15)" stroke-width="2" stroke-dasharray="6 8"/></svg>
+    <div id="gtag" style="position:absolute;right:24px;bottom:16px;font-size:26px;font-weight:800;color:#ffd34d">тұрақсыз</div>
+  </div>
+  <!-- bars card S5 -->
+  <div class="card" id="bars" style="background:rgba(14,20,36,.94);left:70px;top:430px;width:940px;height:330px;padding:30px 36px">
+    <div style="font-size:30px;font-weight:600;opacity:.75;margin-bottom:18px">киім жарықты қанша шағылыстырады</div>
+    <div class="brow" style="display:flex;align-items:center;gap:20px;height:72px"><div style="width:150px;font-weight:800;font-size:34px">АҚ</div><div style="flex:1;height:34px;border-radius:17px;background:rgba(255,255,255,.08)"><div id="b1" style="height:100%;border-radius:17px;background:#f4f4f4;width:0"></div></div></div>
+    <div class="brow" style="display:flex;align-items:center;gap:20px;height:72px"><div style="width:150px;font-weight:800;font-size:34px;color:#ff6b6b">ТҮСТІ</div><div style="flex:1;height:34px;border-radius:17px;background:rgba(255,255,255,.08)"><div id="b2" style="height:100%;border-radius:17px;background:linear-gradient(90deg,#ff4545,#ffb03b);width:0"></div></div></div>
+    <div class="brow" style="display:flex;align-items:center;gap:20px;height:72px"><div style="width:150px;font-weight:800;font-size:34px;color:#9DB9FF">ҚАРА</div><div style="flex:1;height:34px;border-radius:17px;background:rgba(255,255,255,.08)"><div id="b3" style="height:100%;border-radius:17px;background:#5B8CFF;width:0"></div></div></div>
+  </div>
+  <div class="abs osw" id="clean" style="left:0;right:0;top:1310px;text-align:center;font-size:120px;color:var(--green);text-shadow:0 0 40px rgba(61,220,132,.5)">✓ ТАЗА КАДР</div>
+</div>
+
+<!-- S6 WEDDING -->
+<div class="scene" id="s6">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 40%,#2a1a10 0%,#120b08 50%,#050303 100%)"></div>
+  <div class="abs" id="bokeh" style="inset:0"></div>
+  <div class="abs" id="spot" style="left:190px;top:-200px;width:700px;height:1700px;background:linear-gradient(180deg,rgba(255,236,200,.0),rgba(255,236,200,.22) 60%,rgba(255,236,200,.0));clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(6px)"></div>
+  <div class="abs" style="left:0;right:0;top:1180px;height:400px;background:radial-gradient(ellipse at 50% 40%,rgba(255,255,255,.18),transparent 60%);filter:blur(20px)"></div>
+  <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920" style="left:0;top:0">
+    <g id="couple" transform="translate(560,0)">
+      <!-- groom -->
+      <g transform="translate(-60,0)">
+        <rect x="-70" y="860" width="140" height="330" rx="50" fill="#141418"/>
+        <rect x="-55" y="1170" width="45" height="230" rx="18" fill="#0f0f12"/><rect x="10" y="1170" width="45" height="230" rx="18" fill="#0f0f12"/>
+        <circle cx="0" cy="790" r="70" fill="#c99a7a"/><path d="M-70,780 Q-60,710 0,712 Q60,710 70,780 Q40,745 0,748 Q-40,748 -70,780z" fill="#120d0a"/>
+        <polygon points="-12,870 12,870 0,960" fill="#eee"/>
+      </g>
+      <!-- bride -->
+      <g transform="translate(70,10)">
+        <polygon points="0,900 -170,1400 170,1400" fill="#f6f1ea"/>
+        <rect x="-55" y="860" width="110" height="170" rx="40" fill="#fbf7f1"/>
+        <circle cx="0" cy="790" r="64" fill="#e3b597"/><path d="M-66,800 Q-70,712 0,715 Q72,712 66,820 L60,880 Q40,760 0,752 Q-40,760 -60,880z" fill="#2a170e"/>
+        <path d="M-60,760 Q-180,950 -140,1250 L-40,1000z" fill="#fff" opacity=".35"/>
+      </g>
+    </g>
+    <!-- operator -->
+    <g id="op" transform="translate(190,0)">
+      <rect x="-30" y="1010" width="44" height="390" rx="18" fill="#1a1a1e" id="opLegs"/>
+      <rect x="20" y="1010" width="44" height="390" rx="18" fill="#1a1a1e"/>
+      <rect id="opBody" x="-50" y="800" width="130" height="260" rx="48" fill="#f2f2f2"/>
+      <circle cx="15" cy="730" r="62" fill="#c79878"/><path d="M-48,722 Q-40,668 15,666 Q72,668 78,722 Q50,695 15,698 Q-20,698 -48,722z" fill="#140f0b"/>
+      <rect x="40" y="800" width="120" height="70" rx="12" fill="#111" stroke="#333" stroke-width="3"/><rect x="150" y="812" width="40" height="46" rx="8" fill="#1c1c1c"/>
+      <rect id="opArm" x="30" y="840" width="90" height="36" rx="18" fill="#f2f2f2"/>
+    </g>
+    <rect id="opFrame" x="100" y="630" width="300" height="800" rx="10" fill="none" stroke="#ff4545" stroke-width="8" stroke-dasharray="40 20"/>
+  </svg>
+  <div class="abs" id="h6" style="left:70px;top:210px;display:flex;align-items:flex-end;gap:26px">
+    <div class="num">02</div>
+    <div><div class="serif" style="font-size:56px;color:#9DB9FF">екіншіден</div><div class="osw" style="font-size:100px">КӨЗГЕ ТҮСПЕУ</div></div>
+  </div>
+  <div class="pill" id="p6" style="left:70px;top:470px"><div class="q">?</div>тойдағы алғашқы би</div>
+  <div class="abs" id="opBad" style="left:110px;top:560px;padding:10px 24px;border-radius:14px;background:var(--red);font-weight:800;font-size:36px">✕ АРТЫҚ АДАМ</div>
+  <div class="abs" id="opOk" style="left:110px;top:560px;padding:10px 24px;border-radius:14px;background:#1d9b57;font-weight:800;font-size:36px">✓ КӨРІНБЕЙДІ</div>
+  <div class="abs" id="recUI" style="left:60px;right:60px;top:160px;bottom:330px;border:3px solid rgba(255,255,255,.25);border-radius:20px"></div>
+</div>
+
+<!-- S7 CULTURE -->
+<div class="scene" id="s7">
+  <div class="photo" id="s7a" style="background-image:url(assets/team2.jpg)"></div>
+  <div class="photo" id="s7b" style="background-image:url(assets/team3.jpg)"></div>
+  <div class="photo" id="s7c" style="background-image:url(assets/team1.jpg);filter:grayscale(1)"></div>
+  <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,0,0,.65) 0%,rgba(0,0,0,0) 35%,rgba(0,0,0,.15) 60%,rgba(0,0,0,.9) 100%)"></div>
+  <div class="abs" id="s7txt" style="left:70px;top:230px">
+    <div class="osw" style="font-size:70px;opacity:.85">TOTAL BLACK —</div>
+    <div class="serif" style="font-size:120px;color:#9DB9FF;line-height:1">кәсіби</div>
+    <div class="osw" style="font-size:170px">МӘДЕНИЕТ</div>
+  </div>
+  <div class="abs" id="s7dark" style="inset:0;background:rgba(5,8,16,.7)"></div>
+  <img class="abs" id="s7logo" src="assets/logo_white.png" style="left:140px;width:800px;top:560px">
+</div>
+
+<!-- S8 CTA -->
+<div class="scene" id="s8" style="background:var(--blue)">
+  <div class="abs" style="inset:0;background:radial-gradient(ellipse at 50% 30%,rgba(91,140,255,.45),transparent 60%),radial-gradient(ellipse at 50% 110%,rgba(0,0,0,.6),transparent 60%)"></div>
+  <div class="abs" id="grid" style="inset:-100px;background-image:linear-gradient(rgba(255,255,255,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.05) 2px,transparent 2px);background-size:90px 90px"></div>
+  <img class="abs" id="s8logo" src="assets/logo_white.png" style="left:290px;width:500px;top:170px">
+  <div class="pill" id="p8" style="left:50%;top:720px;font-size:40px"><div class="q">?</div>сапалы түсірілім керек пе?</div>
+  <div class="glass" id="phoneIco" style="left:465px;top:880px"><svg width="80" height="80" viewBox="0 0 24 24"><path fill="#fff" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></div>
+  <div class="abs" id="hab" style="left:0;right:0;top:1080px;text-align:center;font-size:52px;font-weight:800">Хабарласыңыз</div>
+  <div class="abs osw" id="phone" style="left:0;right:0;top:1170px;text-align:center;font-size:150px;letter-spacing:2px;white-space:nowrap"></div>
+  <div class="abs" id="uline" style="left:140px;top:1350px;height:8px;border-radius:4px;background:#9DB9FF;width:0"></div>
+  <div class="abs" id="s8sub" style="left:0;right:0;top:1420px;text-align:center;font-size:36px;font-weight:600;opacity:.8;letter-spacing:4px">SARDARE MEDIA PRODUCTION</div>
+</div>
+
+<div id="tag"><i></i>SARDARE MEDIA</div>
+<div id="cap"></div>
+<div id="vig"></div>
+<canvas id="grain" width="740" height="1160"></canvas>
+</div>
+
+<script>
+const CAPS = __CAPS__;
+const PHONE = "8 705 277 48 29";
+const $ = id => document.getElementById(id);
+const cl = (x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo = x=>1-Math.pow(1-cl(x),3);           // easeOutCubic
+const eio = x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back = x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const p = (t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,x)=>a+(b-a)*x;
+
+// scene windows [in, out]
+const SC = {s1:[0,2.62], s2:[2.62,6.92], st:[6.92,24.4], s6:[24.4,32.0], s7:[32.0,38.95], s8:[38.95,99]};
+function sceneVis(id,t){
+  const [a,b]=SC[id]; const el=$(id);
+  if(t<a-0.01||t>b+0.3){el.style.display='none';return false;}
+  el.style.display='block';
+  const i=a===0?1:eo(p(t,a,a+0.4)), o=p(t,b,b+0.3);
+  const sc = lerp(1.12,1,i)*(1+o*0.15);
+  const bl = (1-i)*14 + o*16;
+  el.style.opacity = a===0?1:Math.min(1,i*1.6)*(1-o);
+  el.style.transform=`scale(${sc})`;
+  el.style.filter = bl>0.3?`blur(${bl}px)`:'none';
+  el.style.zIndex = Math.round(a*10);
+  return true;
+}
+function pop(el,t,a,dur=0.35,from=0.6){ const x=p(t,a,a+dur); el.style.opacity=cl(x*3); el.style.transform=(el.dataset.base||'')+` scale(${lerp(from,1,back(x))})`; }
+function fadeOut(el,t,a,d=0.25){ const x=p(t,a,a+d); if(x>0){ el.style.opacity=Math.min(+el.style.opacity||1,1-x);} }
+function show(el,t,a,b){ return t>=a && t<=b; }
+
+// bokeh dots
+(function(){ let s=7; const r=()=>{s=(s*16807)%2147483647;return s/2147483647};
+  const bk=$('bokeh'); for(let i=0;i<38;i++){const d=document.createElement('div'); const sz=30+r()*110;
+  d.style.cssText=`position:absolute;left:${r()*1080}px;top:${100+r()*900}px;width:${sz}px;height:${sz}px;border-radius:50%;background:rgba(255,${180+r()*60|0},${90+r()*80|0},${.08+r()*.2});filter:blur(${2+r()*6}px)`; d.dataset.ph=r()*6.28; bk.appendChild(d);} })();
+// grain
+const g=$('grain').getContext('2d'); const gi=g.createImageData(740,1160);
+(function(){let s=3;for(let i=0;i<gi.data.length;i+=4){s=(s*16807)%2147483647;const v=s%256;gi.data[i]=gi.data[i+1]=gi.data[i+2]=v;gi.data[i+3]=255;} g.putImageData(gi,0,0);})();
+
+function render(t){
+  // ---------- S1
+  if(sceneVis('s1',t)){
+    $('s1p').style.transform=`scale(${1.18-0.1*eo(t/2.6)}) translateY(${-30*t}px)`;
+    const pl=$('s1pill'); pl.dataset.base='translateX(-50%)'; pop(pl,t,0.15);
+    const x=eo(p(t,0.05,0.5)); $('s1t').style.opacity=x; $('s1t').style.transform=`translateY(${(1-x)*80}px) scale(${lerp(1.3,1,x)})`;
+    $('s1t').style.letterSpacing = `${lerp(30,-1,x)}px`;
+  }
+  // ---------- S2
+  if(sceneVis('s2',t)){
+    const x=eo(p(t,2.62,3.1)); $('s2t').style.transform=`scale(${lerp(1.6,1,x)})`; $('s2t').style.opacity=x;
+    $('s2t').style.textShadow=`0 0 ${60*(1-p(t,3,4))}px rgba(91,140,255,.8)`;
+    const ch=[['c1',3.35,4.3],['c2',3.75,4.5],['c3',4.15,4.7]];
+    for(const [id,a,k] of ch){ const el=$(id); pop(el,t,a,0.35,0.3); el.querySelector('.strike').style.width=`${112*eo(p(t,k,k+0.25))}%`;
+      if(t>5.3){ const o=p(t,5.3,5.6); el.style.opacity=1-o; el.style.transform=`translateY(${-o*80}px) scale(${1-o*.2})`;} }
+    const ok=$('s2ok'); const y=eo(p(t,5.45,5.9)); ok.style.opacity=y; ok.style.transform=`translateY(${(1-y)*120}px)`;
+    $('s2glow').style.opacity=0.6+0.4*Math.sin(t*3);
+  }
+  // ---------- STUDIO
+  if(sceneVis('st',t)){
+    // phases: red 6.92-13.45 | white 13.45-21.05 | black 21.05-24.4
+    const ph = t<13.45?0:(t<21.05?1:2);
+    // header
+    const hx=eo(p(t,6.95,7.4)); $('hdr').style.opacity=hx; $('hdr').style.transform=`translateX(${(1-hx)*-120}px)`;
+    // crew position
+    let cx=830, cy=0;
+    if(ph===1 && t>17.7){ cx = 830 + Math.sin((t-17.7)*3.4)*-110; }
+    
+    // crew color
+    const colRed=[229,56,59], colW=[242,242,242], colB=[22,22,24];
+    let col; const tw=p(t,13.4,13.8), tb=p(t,21.0,21.4);
+    col = ph===0?colRed : (t<21.0? colRed.map((c,i)=>lerp(c,colW[i],tw)) : colW.map((c,i)=>lerp(c,colB[i],tb)));
+    const cs=`rgb(${col.map(Math.round).join(',')})`;
+    $('crewBody').setAttribute('fill',cs); $('crewArm').setAttribute('fill',cs);
+    const enter=eo(p(t,7.9,8.5)); const crewX = lerp(1250,cx,enter);
+    $('crew').setAttribute('transform',`translate(${crewX-35},0)`);
+    // rays
+    const rayOn = p(t,8.7,9.2)*(1-p(t,12.6,12.9)) + p(t,14.3,14.7)*(1-p(t,16.0,16.2)) + p(t,17.9,18.2)*(1-p(t,20.9,21.0)) + p(t,21.5,21.8)*(1-p(t,24.3,24.4));
+    const bx=crewX, by=1000;
+    $('ray1').setAttribute('d',`M250,720 L${bx},${by}`); $('ray1').setAttribute('opacity',cl(rayOn));
+    $('ray1').style.strokeDashoffset = -t*120;
+    const ret = ph===2?0:1;
+    $('ray2').setAttribute('d',`M${bx},${by} L575,770`); $('ray2').setAttribute('opacity',cl(rayOn)*ret*p(t,9.0,9.3)+ (ph>0?cl(rayOn)*ret:0));
+    $('ray2').setAttribute('stroke', ph===0?'#ff3b3b':'#fff5d0'); $('ray2').style.strokeDashoffset=-t*120;
+    $('absorb').setAttribute('cx',bx); $('absorb').setAttribute('opacity', ph===2? cl(rayOn)*(0.5+0.5*Math.sin(t*8)) :0);
+    $('absorb').setAttribute('r', 40+ (t*60)%40);
+    // face tint
+    let tint=0, tcol='#ff2a2a';
+    if(ph===0) tint = 0.45*eo(p(t,9.6,10.6));
+    if(ph===1){ tcol='#ffffff';
+      if(t<16.1) tint = 0.28*eo(p(t,14.6,15.2));
+      else if(t<17.7) tint = 0.28;
+      else { const d=Math.abs(crewX-830)/110; tint = 0.05 + 0.4*(1-d)*(0.6+0.4*Math.sin(t*9)); }
+    }
+    if(ph===2) tint=0;
+    $('facetint').setAttribute('fill',tcol); $('facetint').setAttribute('opacity',tint);
+    $('bodytint').setAttribute('fill',tcol); $('bodytint').setAttribute('opacity',tint*0.55);
+    // header text swap
+    $('hsub').textContent = ph===2?'шешімі':'біріншіден';
+    $('htitle').textContent = ph===0?'ШАҒЫЛЫСУ':(ph===1?'АҚ КИІМ':'ҚАРА ТҮС');
+    $('htitle').style.color = ph===2?'#9DB9FF':'#fff';
+    const hsw = ph===1?p(t,13.45,13.75):(ph===2?p(t,21.05,21.35):1); $('htitle').style.opacity=hsw;
+    $('hnum').style.opacity = ph===2?0:1;
+    // pills
+    const P=[['p1',9.6,13.3],['p2',14.5,16.0],['p3',16.15,17.6]];
+    for(const [id,a,b] of P){ const el=$(id); if(t<a||t>b+0.25){el.style.opacity=0;continue;} pop(el,t,a); fadeOut(el,t,b); }
+    // ruin
+    const r=$('ruin'); if(t>12.55&&t<13.5){ const x=p(t,12.55,12.75); r.style.opacity=x*(1-p(t,13.3,13.45)); r.style.transform=`scale(${lerp(1.5,1,eo(x))}) translateX(${Math.sin(t*90)*8*(1-x*0.6)}px)`; } else r.style.opacity=0;
+    // viewfinder color
+    $('vf').setAttribute('stroke', (t>12.55&&t<13.45)?'#ff4545': (ph===2&&t>23.3?'#3DDC84':'#ffffff'));
+    $('rec').setAttribute('opacity', Math.sin(t*6)>0?1:0.2);
+    // graph
+    const gr=$('graph'); if(t>17.75&&t<21.2){ pop(gr,t,17.75); fadeOut(gr,t,20.9);
+      let d='';const now=cl((t-17.75)/3); for(let i=0;i<=60;i++){const u=i/60; if(u>now) break; const x=30+u*390; const y=150-Math.abs(Math.sin(u*14+1.3))*80*(0.6+0.4*Math.sin(u*31)); d+=(i?'L':'M')+x.toFixed(1)+','+y.toFixed(1);} $('gpath').setAttribute('d',d);
+    } else gr.style.opacity=0;
+    // bars
+    const bs=$('bars'); if(t>21.1){ pop(bs,t,21.1); const w=[0.85,0.55,0.06]; ['b1','b2','b3'].forEach((id,i)=>{$(id).style.width=(w[i]*100*eo(p(t,21.5+i*0.35,22.3+i*0.35)))+'%';}); fadeOut(bs,t,23.25,0.3);} else bs.style.opacity=0;
+    const c=$('clean'); if(t>23.4){ pop(c,t,23.4,0.4,0.5);} else c.style.opacity=0;
+    // slow camera drift
+    $('studio').style.transform=`scale(${1.02+0.03*Math.sin(t*0.4)}) translateY(${Math.sin(t*0.5)*8}px)`;
+  }
+  // ---------- S6 WEDDING
+  if(sceneVis('s6',t)){
+    const lt=t-24.4;
+    document.querySelectorAll('#bokeh div').forEach(d=>{d.style.opacity=0.6+0.4*Math.sin(t*1.5+ +d.dataset.ph); d.style.transform=`translateY(${Math.sin(t*0.6+ +d.dataset.ph)*14}px)`;});
+    $('couple').setAttribute('transform',`translate(${600+Math.sin(lt*1.3)*14},0) rotate(${Math.sin(lt*1.3)*2} 600 1100)`);
+    const black = p(t,30.9,31.3);
+    const opc = [242,242,242].map(c=>lerp(c,26,black)).map(Math.round).join(',');
+    $('opBody').setAttribute('fill',`rgb(${opc})`); $('opArm').setAttribute('fill',`rgb(${opc})`);
+    $('op').setAttribute('transform',`translate(${190+Math.sin(lt*0.9)*20},0)`);
+    const hx=eo(p(t,24.45,24.9)); $('h6').style.opacity=hx; $('h6').style.transform=`translateX(${(1-hx)*-120}px)`;
+    const p6=$('p6'); if(t>27.4){pop(p6,t,27.4);} else p6.style.opacity=0;
+    const fr=$('opFrame'); const fa=p(t,29.0,29.3); fr.style.opacity=fa; fr.setAttribute('stroke', black>0.5?'#3DDC84':'#ff4545'); fr.style.strokeDashoffset=-lt*60;
+    const bad=$('opBad'); if(t>29.1&&t<31.0){pop(bad,t,29.1);fadeOut(bad,t,30.85,0.15);} else bad.style.opacity=0;
+    const ok=$('opOk'); if(t>31.1){pop(ok,t,31.1);} else ok.style.opacity=0;
+    $('spot').style.opacity=0.7+0.3*Math.sin(lt*2);
+    $('recUI').style.opacity=0.8;
+  }
+  // ---------- S7
+  if(sceneVis('s7',t)){
+    const lt=t-32.0;
+    const fa=p(t,33.4,33.8), fb=p(t,34.8,35.2);
+    $('s7a').style.opacity=1; $('s7a').style.transform=`scale(${1.15-lt*0.02}) translateX(${lt*-8}px)`;
+    $('s7b').style.opacity=fa; $('s7b').style.transform=`scale(${1.18-(lt-1.4)*0.025})`;
+    $('s7c').style.opacity=fb; $('s7c').style.transform=`scale(${1.2-(lt-2.8)*0.02}) translateY(${-(lt-2.8)*10}px)`;
+    const tx=eo(p(t,32.1,32.6)); $('s7txt').style.opacity=tx*(1-p(t,35.7,35.95)); $('s7txt').style.transform=`translateY(${(1-tx)*60}px)`;
+    const dk=p(t,35.75,36.2); $('s7dark').style.opacity=dk;
+    const lg=$('s7logo'); const lx=eo(p(t,35.95,36.6)); lg.style.opacity=lx; lg.style.transform=`scale(${lerp(0.8,1,lx)})`; lg.style.filter=`blur(${(1-lx)*12}px) drop-shadow(0 0 40px rgba(91,140,255,${0.6*lx}))`;
+  }
+  // ---------- S8 CTA
+  if(sceneVis('s8',t)){
+    $('grid').style.transform=`translateY(${(t*30)%90}px)`;
+    const lg=$('s8logo'); const lx=eo(p(t,39.0,39.5)); lg.style.opacity=lx; lg.style.transform=`translateY(${(1-lx)*-40}px)`;
+    const p8=$('p8'); p8.dataset.base='translateX(-50%)'; pop(p8,t,39.1);
+    const ph=$('phoneIco'); pop(ph,t,40.3,0.4,0.3); ph.style.transform+=` rotate(${Math.sin(t*20)*6*(t>40.6&&t<41.4?1:0)}deg)`;
+    const hb=$('hab'); hb.style.opacity=eo(p(t,40.4,40.8)); hb.style.transform=`translateY(${(1-eo(p(t,40.4,40.8)))*30}px)`;
+    // digits typed along voice 41.44 -> 44.08
+    const n = Math.round(PHONE.length*cl(p(t,41.45,43.9)));
+    const shown = PHONE.slice(0,n), rest=PHONE.slice(n);
+    $('phone').innerHTML = `<span>${shown}</span><span style="opacity:.12">${rest}</span>`;
+    $('uline').style.width = (800*eo(p(t,44.0,44.6)))+'px';
+    $('s8sub').style.opacity = 0.8*eo(p(t,44.3,44.8));
+    $('phone').style.textShadow = `0 0 ${t>44?30+10*Math.sin(t*4):0}px rgba(157,185,255,.6)`;
+  }
+  // ---------- tag
+  $('tag').style.opacity = t<38.9? 0.85*eo(p(t,0.3,0.8)) : 0;
+  // ---------- captions
+  const c = CAPS.find(c=>t>=c.t && t<c.e+0.05);
+  const cap=$('cap');
+  if(c && t<38.95){ cap.textContent=c.w; cap.className=c.h?'h':''; const x=p(t,c.t,c.t+0.12); cap.style.opacity=1; cap.style.transform=`scale(${lerp(0.85,1,back(x))})`; }
+  else cap.style.opacity=0;
+  // grain
+  const gx = (Math.floor(t*30)*137)%200, gy=(Math.floor(t*30)*89)%200;
+  $('grain').style.transform=`translate(${-gx}px,${-gy}px) scale(1.6)`;
+}
+window.render=render;
+render(0);
+</script>
+</body></html>
