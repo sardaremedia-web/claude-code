@@ -1,11 +1,11 @@
 const { chromium } = require('playwright');
 const fs=require('fs'), path=require('path');
-const html=fs.readFileSync('index.html','utf8').replace('__CAPS__',fs.readFileSync('caps.json','utf8'));
+const html=fs.readFileSync(process.env.SRC||'index.html','utf8').replace('__CAPS__',fs.readFileSync(process.env.CAPS||'caps.json','utf8'));
 fs.writeFileSync('page.html',html);
 const FPS=30, DUR=+process.env.DUR||47.5, W=+process.env.WORKERS||4;
 const only = process.env.TIMES ? process.env.TIMES.split(',').map(Number) : null;
 (async()=>{
-  const browser=await chromium.launch();
+  const browser=await chromium.launch({args:['--allow-file-access-from-files','--disable-web-security']});
   const frames = only || [...Array(Math.round(DUR*FPS)).keys()].map(i=>i/FPS);
   const outdir = only?'test':'frames'; fs.mkdirSync(outdir,{recursive:true});
   let idx=0;

@@ -1,0 +1,319 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/tiny5/index.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:'Tiny5';color:#fff;-webkit-font-smoothing:none;font-smooth:never}
+canvas{position:absolute;left:0;top:0;width:1080px;height:1920px;image-rendering:pixelated}
+#cv{z-index:1}
+.scene{position:absolute;inset:0;z-index:5;display:none}
+.tx{position:absolute;white-space:nowrap;line-height:1;
+  text-shadow:6px 0 0 #05060a,-6px 0 0 #05060a,0 6px 0 #05060a,0 -6px 0 #05060a,6px 6px 0 #05060a,-6px 6px 0 #05060a,6px -6px 0 #05060a,-6px -6px 0 #05060a,12px 12px 0 #05060a}
+.c{left:0;right:0;text-align:center}
+.blue{color:#7FA6FF}.red{color:#FF4D4D}.green{color:#4DFF88}.yel{color:#FFD84A}
+.pill{position:absolute;display:flex;align-items:center;gap:18px;padding:12px 24px 12px 12px;background:#141c33;border:6px solid #e9eefc;
+  box-shadow:12px 12px 0 #05060a;font-size:40px;white-space:nowrap}
+.pill b{display:grid;place-items:center;width:48px;height:48px;background:#3f6fe6;font-weight:normal;font-size:40px;border:6px solid #05060a;margin:-6px 0}
+.chip{position:absolute;padding:14px 30px;background:#1a2036;border:6px solid #e9eefc;box-shadow:12px 12px 0 #05060a;font-size:72px}
+.chip i{position:absolute;left:-18px;top:44%;height:12px;background:#FF4D4D;width:0;box-shadow:0 6px 0 #7a1010}
+.lbl{position:absolute;font-size:32px;white-space:nowrap}
+#cap{position:absolute;left:60px;right:120px;top:1312px;text-align:center;font-size:72px;z-index:20;line-height:1.1;
+  text-shadow:6px 0 0 #05060a,-6px 0 0 #05060a,0 6px 0 #05060a,0 -6px 0 #05060a,6px 6px 0 #05060a,-6px 6px 0 #05060a,6px -6px 0 #05060a,-6px -6px 0 #05060a,12px 12px 0 #05060a}
+#tag{position:absolute;left:72px;top:262px;font-size:32px;z-index:20;letter-spacing:2px}
+#tag i{display:inline-block;width:18px;height:18px;background:#FF4D4D;margin-right:14px;vertical-align:2px}
+#fx{z-index:40}
+#scan{position:absolute;inset:0;z-index:39;background:repeating-linear-gradient(0deg,rgba(0,0,0,.10) 0 2px,transparent 2px 6px);pointer-events:none}
+</style></head>
+<body>
+<canvas id="cv" width="180" height="320"></canvas>
+
+<!-- S1 -->
+<div class="scene" id="s1" data-a="0" data-b="3.45">
+  <div class="pill" data-a="0.2" data-fx="pop" style="left:72px;top:300px"><b>?</b>түсірілім тобы</div>
+  <div class="tx c" data-a="0.15" data-fx="type" style="top:880px;font-size:160px">НЕГЕ</div>
+  <div class="tx c blue" data-a="0.55" data-fx="type" style="top:1050px;font-size:160px">ҚАРА?</div>
+</div>
+<!-- S2 -->
+<div class="scene" id="s2" data-a="3.45" data-b="8.6">
+  <div class="tx c" data-a="3.5" data-fx="type" style="top:320px;font-size:160px">TOTAL</div>
+  <div class="tx c" data-a="3.75" data-fx="type" style="top:490px;font-size:160px">BLACK</div>
+  <div class="chip" id="c1" data-a="4.2" data-b="7.0" data-fx="pop" style="left:84px;top:760px">сән<i></i></div>
+  <div class="chip" id="c2" data-a="4.75" data-b="7.0" data-fx="pop" style="left:380px;top:930px">понт<i></i></div>
+  <div class="chip" id="c3" data-a="5.4" data-b="7.0" data-fx="pop" style="left:600px;top:760px">тренд<i></i></div>
+  <div class="tx c blue" data-a="7.06" data-fx="type" style="top:780px;font-size:72px">кәсіби</div>
+  <div class="tx c" data-a="7.3" data-fx="pop" style="top:880px;font-size:120px">ҚАЖЕТТІЛІК</div>
+</div>
+<!-- STUDIO -->
+<div class="scene" id="st" data-a="8.6" data-b="31.15">
+  <div class="tx blue" data-a="8.7" data-b="26.35" data-fx="type" style="left:72px;top:316px;font-size:48px">01 · біріншіден</div>
+  <div class="tx" data-a="8.75" data-b="16.45" data-fx="type" style="left:72px;top:370px;font-size:96px">ШАҒЫЛЫСУ</div>
+  <div class="tx" data-a="16.5" data-b="26.35" data-fx="type" style="left:72px;top:370px;font-size:96px">АҚ КИІМ</div>
+  <div class="tx blue" data-a="26.4" data-fx="type" style="left:72px;top:316px;font-size:48px">шешімі</div>
+  <div class="tx blue" data-a="26.45" data-fx="type" style="left:72px;top:370px;font-size:96px">ҚАРА ТҮС</div>
+  <div class="pill" data-a="12.0" data-b="16.4" data-fx="pop" style="left:72px;top:486px"><b style="background:#d93a3a">!</b>артық реңк</div>
+  <div class="pill" data-a="17.9" data-b="19.7" data-fx="pop" style="left:72px;top:486px"><b style="background:#e2a412">*</b>ақ киім = рефлектор</div>
+  <div class="pill" data-a="19.75" data-b="22.2" data-fx="pop" style="left:72px;top:486px"><b style="background:#22a65a">+</b>жалғыз болсаң — пайдалы</div>
+  <div class="pill" data-a="26.45" data-b="29.45" data-fx="pop" style="left:72px;top:486px"><b>?</b>жарықты қанша қайтарады</div>
+  <div class="lbl" data-a="22.35" data-b="26.3" data-fx="pop" style="left:600px;top:560px">бет жарығы</div>
+  <div class="lbl yel" data-a="23.2" data-b="26.3" data-fx="blink" style="left:690px;top:700px">ТҰРАҚСЫЗ</div>
+  <div class="lbl" data-a="26.6" data-b="29.45" data-fx="pop" style="left:96px;top:582px">АҚ</div>
+  <div class="lbl red" data-a="26.6" data-b="29.45" data-fx="pop" style="left:96px;top:642px">ТҮСТІ</div>
+  <div class="lbl blue" data-a="26.6" data-b="29.45" data-fx="pop" style="left:96px;top:702px">ҚАРА</div>
+  <div class="tx c red" data-a="15.34" data-b="16.4" data-fx="glitch" style="top:1200px;font-size:96px">КАДР БҮЛІНДІ</div>
+  <div class="tx c green" data-a="29.5" data-fx="pop" style="top:1200px;font-size:96px">✓ ТАЗА КАДР</div>
+</div>
+<!-- WEDDING -->
+<div class="scene" id="s6" data-a="31.15" data-b="40.75">
+  <div class="tx blue" data-a="31.2" data-fx="type" style="left:72px;top:316px;font-size:48px">02 · екіншіден</div>
+  <div class="tx" data-a="31.3" data-fx="type" style="left:72px;top:370px;font-size:96px">КӨЗГЕ ТҮСПЕУ</div>
+  <div class="pill" data-a="34.98" data-fx="pop" style="left:72px;top:486px"><b>?</b>тойдағы алғашқы би</div>
+  <div class="tx c red" data-a="37.0" data-b="39.6" data-fx="pop" style="top:1200px;font-size:88px">✕ АРТЫҚ АДАМ</div>
+  <div class="tx c green" data-a="39.8" data-fx="pop" style="top:1200px;font-size:88px">✓ КӨРІНБЕЙДІ</div>
+</div>
+<!-- CULTURE -->
+<div class="scene" id="s7" data-a="40.75" data-b="48.95">
+  <div class="tx" data-a="40.9" data-b="45.2" data-fx="type" style="left:72px;top:316px;font-size:56px">TOTAL BLACK —</div>
+  <div class="tx blue" data-a="41.4" data-b="45.2" data-fx="type" style="left:72px;top:390px;font-size:96px">кәсіби</div>
+  <div class="tx" data-a="41.9" data-b="45.2" data-fx="type" style="left:72px;top:490px;font-size:112px">МӘДЕНИЕТ</div>
+  <div class="tx c" data-a="46.0" data-fx="type" style="top:1000px;font-size:48px;letter-spacing:4px">MEDIA PRODUCTION</div>
+</div>
+<!-- CTA -->
+<div class="scene" id="s8" data-a="48.95" data-b="99">
+  <div class="tx c" data-a="49.5" data-fx="type" style="top:640px;font-size:40px;letter-spacing:4px">MEDIA PRODUCTION</div>
+  <div class="pill" data-a="49.1" data-fx="pop" style="left:50%;top:720px;transform-origin:left"><b>?</b>сапалы түсірілім керек пе?</div>
+  <div class="tx c yel" data-a="50.8" data-fx="pop" style="top:1000px;font-size:64px">ХАБАРЛАСЫҢЫЗ</div>
+  <div class="tx c" id="phone" data-a="51.2" data-fx="type" style="top:1090px;font-size:96px">8 705 277 48 29</div>
+</div>
+
+<div id="tag"><i></i>SARDARE MEDIA</div>
+<div id="cap"></div>
+<div id="scan"></div>
+<canvas id="fx" width="180" height="320"></canvas>
+
+<script>
+const CAPS=__CAPS__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const lerp=(a,b,x)=>a+(b-a)*x;
+const W=180,H=320;
+const cv=$('cv'), X=cv.getContext('2d'); X.imageSmoothingEnabled=false;
+const FX=$('fx').getContext('2d');
+const IM={}; for(const n of ['hook','hook_2','hook_4','t1','t2','t3','logo']){const i=new Image(); i.src='px/'+n+'.png'; IM[n]=i;}
+const OUT='#07080d';
+const BAYER=[[0,8,2,10],[12,4,14,6],[3,11,1,9],[15,7,13,5]];
+function R(c,x,y,w,h){X.fillStyle=c;X.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));}
+function hex(c){return [parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)]}
+function rgb(a){return '#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('')}
+function sh(c,f){return rgb(hex(c).map(v=>v*f))}
+function mix(a,b,k){const A=hex(a),B=hex(b);return rgb(A.map((v,i)=>lerp(v,B[i],k)))}
+function box(x,y,w,h,c,ol=true){ if(ol) R(OUT,x-1,y-1,w+2,h+2); R(c,x,y,w,h); if(w>4){R(sh(c,0.78),x+w-2,y,2,h); R(sh(c,1.15),x,y,1,h);} }
+function dither(x0,y0,w,h,c,d){ X.fillStyle=c; for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){ if(BAYER[y&3][x&3]<d*16) X.fillRect(x,y,1,1);} }
+function ditherFn(x0,y0,w,h,c,fn){ X.fillStyle=c; for(let y=y0;y<y0+h;y++)for(let x=x0;x<x0+w;x++){ const d=fn(x,y); if(d>0&&BAYER[y&3][x&3]<d*16) X.fillRect(x,y,1,1);} }
+function line(x0,y0,x1,y1,c,dash=0,ph=0,th=1){ x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);
+  const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1; let e=dx+dy,i=0; X.fillStyle=c;
+  while(true){ if(!dash || ((i+ph)%(dash*2))<dash) X.fillRect(x0,y0,th,th); if(x0===x1&&y0===y1)break; const e2=2*e; if(e2>=dy){e+=dy;x0+=sx;} if(e2<=dx){e+=dx;y0+=sy;} i++; } }
+function hsh(x,y){let h=(x*374761393+y*668265263)^0x5bd1e995; h=(h^(h>>>13))*1274126177; return ((h^(h>>>16))>>>0)/4294967295;}
+
+// ---------- sprites
+function person(cx,fy,o){
+  cx=Math.round(cx); fy=Math.round(fy);
+  const f=o.walk>=0?o.walk%4:-1, skin=o.skin||'#e0a47a', hair=o.hair||'#1d140f';
+  // legs
+  const lup=f===1?2:0, rup=f===3?2:0, lx=f===1?-1:(f===3?1:0);
+  box(cx-6+lx,fy-18-lup,5,18,o.pants); box(cx+1-lx,fy-18-rup,5,18,o.pants);
+  R('#0b0c10',cx-7+lx,fy-2-lup,7,2); R('#0b0c10',cx+1-lx,fy-2-rup,7,2);
+  // torso
+  box(cx-8,fy-42,16,25,o.shirt);
+  if(o.vneck){R(o.vneck,cx-1,fy-42,2,7);}
+  // arms
+  const sw = f>=0 ? (f===1?1:(f===3?-1:0)) : 0;
+  box(cx-11,fy-41+sw,3,17,o.shirt);
+  if(o.arm==='cam'){ box(cx+8,fy-37,9,4,o.shirt); R(skin,cx+16,fy-37,2,4); }
+  else box(cx+8,fy-41-sw,3,17,o.shirt);
+  R(skin,cx-11,fy-24+sw,3,2); if(o.arm!=='cam') R(skin,cx+8,fy-24-sw,3,2);
+  // neck/head
+  R(skin,cx-2,fy-45,4,3);
+  box(cx-7,fy-59,14,14,skin);
+  R(hair,cx-8,fy-61,16,5); if(o.dir==='r') R(hair,cx-8,fy-57,3,7); else if(o.dir==='l') R(hair,cx+5,fy-57,3,7); else {R(hair,cx-8,fy-57,2,4);R(hair,cx+6,fy-57,2,4);}
+  if(o.long){R(hair,cx-9,fy-58,4,20);R(hair,cx+5,fy-58,4,20);}
+  const ex = o.dir==='r'?[cx+1,cx+4]:(o.dir==='l'?[cx-5,cx-2]:[cx-4,cx+2]);
+  R('#1b120c',ex[0],fy-53,1,2); R('#1b120c',ex[1],fy-53,1,2);
+  R('#9a5444',(o.dir==='r'?cx+1:(o.dir==='l'?cx-4:cx-1)),fy-48,3,1);
+  if(o.tint && o.tint.a>0){ X.globalAlpha=o.tint.a; R(o.tint.c,cx-7,fy-59,14,14); X.globalAlpha=o.tint.a*0.6; R(o.tint.c,cx-8,fy-42,16,25); X.globalAlpha=1; }
+}
+function camTripod(x,fy,blink,dir=-1){
+  line(x,fy-30,x-7,fy,'#3a4258'); line(x,fy-30,x,fy,'#3a4258'); line(x,fy-30,x+7,fy,'#3a4258');
+  box(x-7,fy-39,14,9,'#1a1d26'); box(dir<0?x-11:x+7,fy-37,4,5,'#262b38'); if(blink) R('#ff3b3b',x+3,fy-38,2,2);
+}
+function lamp(x,fy,t){
+  line(x,fy-48,x,fy,'#3a4258'); line(x,fy,x-6,fy+1,'#3a4258'); line(x,fy,x+6,fy+1,'#3a4258');
+  box(x-8,fy-74,12,26,'#1d2333'); R('#fff4dc',x+4,fy-73,3,24); R('#ffe7b0',x+4,fy-73,1,24);
+  ditherFn(x,fy-100,60,80,'#fff1c9',(px,py)=>{const d=Math.hypot(px-(x+6),py-(fy-61)); return cl(0.45-d/40);});
+}
+function bride(cx,fy,f){
+  cx=Math.round(cx);
+  for(let r=0;r<32;r++){ const w=12+Math.round(r*0.62)*2; R(OUT,cx-w/2-1,fy-32+r,w+2,1); R(r%5===4?'#ddd5c8':'#f4efe6',cx-w/2,fy-32+r,w,1); }
+  R(OUT,cx-17-1,fy,36,1);
+  box(cx-6,fy-44,12,13,'#f8f4ee');
+  box(cx-9,fy-42+(f%2),3,13,'#f8f4ee');
+  R('#e3b597',cx-2,fy-47,4,3);
+  box(cx-7,fy-61,14,14,'#e3b597');
+  R('#3a2012',cx-8,fy-63,16,5); R('#3a2012',cx-9,fy-60,4,18); R('#3a2012',cx+5,fy-60,4,14);
+  R('#1b120c',cx-4,fy-55,1,2); R('#1b120c',cx+1,fy-55,1,2); R('#b45a50',cx-2,fy-50,3,1);
+  X.globalAlpha=.35; R('#ffffff',cx-16,fy-58,6,30); X.globalAlpha=1;
+}
+function phoneIcon(cx,cy,shake){
+  cx+=shake; box(cx-10,cy-10,20,20,'#3f6fe6');
+  const P=['..XX......','.XXX......','.XXX......','.XX.......','.XX.......','.XXX......','..XXX..XX.','...XXXXXX.','....XXXXX.','......XX..'];
+  P.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='X')R('#ffffff',cx-5+i,cy-5+j,1,1);}));
+}
+
+// ---------- scene painters
+function bgStars(t,base,col,seed){ R(base,0,0,W,H); for(let i=0;i<70;i++){const x=Math.floor(hsh(i,seed)*W), y=Math.floor(hsh(seed,i)*H); const on=((Math.floor(t*6)+i)%7)<5; if(on) R(col,x,y,1,1);} }
+function photo(img,t,a,dx,dy){ if(!img.complete) return; X.drawImage(img,Math.round(-10+dx),Math.round(-18+dy)); }
+function dissolve(img,k,dx,dy){ if(k<=0||!img.complete) return; if(k>=1){photo(img,0,0,dx,dy);return;}
+  const tmp=dissolve.c||(dissolve.c=document.createElement('canvas')); tmp.width=W;tmp.height=H; const g=tmp.getContext('2d'); g.clearRect(0,0,W,H); g.drawImage(img,Math.round(-10+dx),Math.round(-18+dy));
+  const d=g.getImageData(0,0,W,H); for(let y=0;y<H;y++)for(let x=0;x<W;x++){ if(hsh(x>>1,y>>1)>k) d.data[(y*W+x)*4+3]=0;} g.putImageData(d,0,0); X.drawImage(tmp,0,0); }
+
+function studio(t){
+  // wall
+  R('#121829',0,0,W,H); ditherFn(0,60,W,140,'#1a2340',(x,y)=>p(y,60,190)*0.9);
+  R('#1d2742',0,196,W,1); R('#0b0e17',0,197,W,H-197);
+  ditherFn(20,197,140,22,'#161c2e',(x,y)=>cl(0.7-Math.abs(x-85)/90-(y-197)/30));
+  // phases
+  const ph = t<16.45?0:(t<26.35?1:2);
+  const f8=Math.floor(t*8);
+  lamp(18,196,t);
+  // operator position
+  let ox=136, walk=-1;
+  if(t<10.9){ const k=p(t,10.1,10.9); ox=Math.round(lerp(200,136,k)); if(k<1&&k>0) walk=f8; }
+  if(ph===1 && t>22.3 && t<26.2){ const s=Math.sin((t-22.3)*2.6); ox=Math.round(136 - 13 + s*-13+13); ox=Math.round(124+ Math.sin((t-22.3)*2.6)*12); walk=f8; }
+  let shirt = ph===0?'#d93a3a':(ph===1?'#ececec':'#202024');
+  // poof on swap
+  // subject
+  let tint={c:'#ff3030',a:0};
+  if(ph===0) tint.a=0.45*p(t,12.0,13.0);
+  if(ph===1){ tint.c='#ffffff'; if(t<22.3) tint.a=0.30*p(t,17.9,18.4); else { const d=Math.abs(ox-124)/12; tint.a=0.08+0.42*(1-d)*((f8%2)?1:0.7);} }
+  person(80,196,{shirt:'#3c5a8c',pants:'#2a2f45',dir:'f',walk:-1,tint});
+  // brackets
+  const bc = (t>15.34&&t<16.45)?'#FF4D4D':(t>29.5?'#4DFF88':'#e9eefc');
+  const bj = (t>15.34&&t<16.45)?((f8%2)*2-1):0;
+  const B=[[58,124],[102,124],[58,200],[102,200]];
+  for(const [bx,by] of B){ const sx=bx<80?1:-1, sy=by<160?1:-1; R(bc,bx+bj,by,sx*7,1); R(bc,bx+bj+(sx<0?-1:0),by,1,sy*7); }
+  // camera + operator
+  camTripod(ox-16,196,(Math.floor(t*3)%2)===0,-1);
+  person(ox,196,{shirt,pants:'#1a1f2b',dir:'l',walk,arm:'cam',skin:'#d2a383'});
+  // swap sparkle
+  for(const ts of [16.45,26.35]){ const k=p(t,ts,ts+0.35); if(k>0&&k<1){ for(let i=0;i<14;i++){const a=i/14*6.28, r=6+k*22; R(ph===2?'#7FA6FF':'#ffffff',ox+Math.cos(a)*r,166+Math.sin(a)*r*1.3,2,2);} } }
+  // rays
+  const ph8=Math.floor(t*12);
+  const rayOn = (t>10.9&&t<16.4)||(t>17.9&&t<19.7)||(t>22.3&&t<26.3)||(t>26.9&&t<31.1);
+  if(rayOn){
+    line(25,135,ox,160,'#fff1c9',3,-ph8,1);
+    if(ph<2 && (t>11.2)){ const rc=ph===0?'#ff4545':'#fff5d0'; line(ox,160,88,140,rc,3,-ph8,2);
+      R(rc,88,139,3,3); }
+    if(ph===2){ const r=(ph8%4)*2+2; for(let i=0;i<8;i++){const a=i/8*6.28; R('#7FA6FF',ox+Math.cos(a)*r,160+Math.sin(a)*r,1,1);} }
+  }
+  // graph card
+  if(t>22.35&&t<26.3){ box(98,92,60,34,'#0e1424'); R('#2a3350',101,113,54,1);
+    const now=cl((t-22.35)/3.2); let px=101,py=112;
+    for(let i=0;i<=54*now;i+=1){ const x=101+i, y=Math.round(112-Math.abs(Math.sin(i*0.42+1.2))*14*(0.6+0.4*Math.sin(i*1.3))); line(px,py,x,y,'#FFD84A'); px=x;py=y; } }
+  // bars
+  if(t>26.6&&t<29.45){ box(12,92,146,36,'#0e1424');
+    const w=[0.86,0.56,0.07], c=['#f2f2f2','#ff6a3d','#5B8CFF'];
+    for(let i=0;i<3;i++){ R('#1c2440',52,98+i*10,100,5); R(c[i],52,98+i*10,Math.round(100*w[i]*p(t,26.9+i*0.35,27.6+i*0.35)),5);} }
+  // glitch on ruin
+  if(t>15.34&&t<16.45 && f8%3===0){ const y=Math.floor(hsh(f8,3)*200); const img=X.getImageData(0,y,W,8); X.putImageData(img,4,y); }
+}
+function wedding(t){
+  R('#1a0f0a',0,0,W,H); ditherFn(0,40,W,160,'#2a180e',(x,y)=>p(y,40,180)*0.8);
+  R('#120a07',0,198,W,H-198);
+  const f8=Math.floor(t*8);
+  for(let i=0;i<34;i++){ const x=Math.floor(hsh(i,11)*W), y=60+Math.floor(hsh(11,i)*120), s=2+Math.floor(hsh(i,5)*3); if(((f8>>1)+i)%5){ X.globalAlpha=0.35+hsh(i,9)*0.4; R(['#ffcf7a','#ffb15a','#ffe4a8'][i%3],x,y,s,s); X.globalAlpha=1;} }
+  ditherFn(40,30,140,175,'#ffe7c0',(x,y)=>{const half=8+(y-30)*0.3; return Math.abs(x-108)<half? 0.28:0;});
+  ditherFn(0,190,W,20,'#cfc6c0',(x,y)=>cl(0.3-Math.abs(y-198)/30));
+  const sway=(Math.floor(t*4)%2);
+  person(96+sway,198,{shirt:'#16161a',pants:'#101014',dir:'r',walk:-1,vneck:'#eeeeee'});
+  bride(120-sway,198,Math.floor(t*4));
+  const black=t>39.7;
+  person(36,198,{shirt:black?'#1b1b1f':'#ececec',pants:'#151518',dir:'r',walk:-1,arm:'cam',skin:'#c79878'});
+  box(50,158,8,6,'#111318'); R('#2a2e38',58,159,3,4);
+  if(t>36.9){ const c = black?'#4DFF88':'#FF4D4D'; const ph=Math.floor(t*10);
+    const pts=[]; for(let x=20;x<=64;x++)pts.push([x,128]); for(let y=128;y<=204;y++)pts.push([64,y]); for(let x=64;x>=20;x--)pts.push([x,204]); for(let y=204;y>=128;y--)pts.push([20,y]);
+    pts.forEach(([x,y],i)=>{ if(((i+ph)%8)<5) R(c,x,y,1,1); }); }
+  // camera viewfinder UI
+  R('#ffffff',8,40,10,1);R('#ffffff',8,40,1,10); R('#ffffff',162,40,10,1);R('#ffffff',171,40,1,10);
+  R('#ffffff',8,222,10,1);R('#ffffff',8,213,1,10); R('#ffffff',162,222,10,1);R('#ffffff',171,213,1,10);
+}
+function culture(t){
+  const lt=t-40.75; const pan=Math.round(lt*1.2);
+  R('#000',0,0,W,H);
+  photo(IM.t2,t,0,-Math.min(pan,10),0);
+  dissolve(IM.t3, p(t,42.6,43.2), 0, -Math.min(Math.round((t-42.6)*2),10));
+  dissolve(IM.t1, p(t,44.2,44.8), 0, Math.min(Math.round((t-44.2)*2),10)-10);
+  ditherFn(0,0,W,110,'#000',(x,y)=>cl(0.75-y/120));
+  ditherFn(0,210,W,110,'#000',(x,y)=>cl((y-210)/110));
+  const dk=p(t,45.2,45.7); if(dk>0) ditherFn(0,0,W,H,'#05070e',()=>dk*0.8);
+  const lk=p(t,45.3,46.0); if(lk>0 && IM.logo.complete){
+    const tmp=document.createElement('canvas'); tmp.width=110; tmp.height=54; const g=tmp.getContext('2d'); g.drawImage(IM.logo,0,0);
+    const d=g.getImageData(0,0,110,54); for(let i=0;i<110*54;i++){ if(hsh(i%110,i/110|0)>lk) d.data[i*4+3]=0;} g.putImageData(d,0,0); X.drawImage(tmp,35,108); }
+}
+function cta(t){
+  bgStars(t,'#0E3473','#7FA6FF',4);
+  ditherFn(0,0,W,H,'#1d4fa8',(x,y)=>cl(0.55-Math.hypot(x-90,y-110)/120));
+  const lk=p(t,49.0,49.4); if(IM.logo.complete){ const y=Math.round(lerp(40,52,lk)); X.globalAlpha=lk>0?1:0; X.drawImage(IM.logo,35,y-8>0?y-6:y); X.globalAlpha=1; }
+  if(t>50.6){ const ring = (t>50.6 && t<52.4) ? ((Math.floor(t*16)%2)*2-1) : 0; phoneIcon(90,150,ring);
+    if(t<52.4 && Math.floor(t*4)%2){ R('#ffffff',103,140,1,3);R('#ffffff',105,138,1,7);R('#ffffff',75,140,1,3);R('#ffffff',73,138,1,7);} }
+  if(t>52.6){ const w=Math.round(120*p(t,52.6,53.1)); R('#FFD84A',90-w/2,203,w,2); }
+}
+function hook(t){
+  R('#000',0,0,W,H);
+  const img = t<0.12?IM.hook_4:(t<0.25?IM.hook_2:IM.hook);
+  const dy=Math.round(-t*3);
+  if(img.complete){ if(img===IM.hook) X.drawImage(img,-10,-18+dy); else X.drawImage(img,-10,-18+dy,200,356); }
+  ditherFn(0,0,W,80,'#000',(x,y)=>cl(0.6-y/100)); ditherFn(0,140,W,180,'#000',(x,y)=>cl((y-150)/130));
+}
+function total(t){
+  bgStars(t,'#05060a','#3a4a78',9);
+  ditherFn(0,40,W,140,'#1a2a5a',(x,y)=>cl(0.5-Math.hypot(x-90,(y-80)*1.4)/110));
+}
+
+// ---------- transitions
+const CUTS=[3.45,8.6,31.15,40.75,48.95];
+function transition(t){
+  FX.clearRect(0,0,W,H);
+  for(const c of CUTS){ const d=Math.abs(t-c); if(d<0.3){ const k=1-d/0.3; FX.fillStyle='#05060a';
+    for(let by=0;by<32;by++)for(let bx=0;bx<18;bx++){ const s=Math.round(cl(k*1.8-((bx+by)/50))*10); if(s>0) FX.fillRect(bx*10+(10-s)/2|0,by*10+(10-s)/2|0,s,s);} } }
+}
+
+// ---------- text layer
+function txFx(el,t){
+  const a=+el.dataset.a, b=el.dataset.b?+el.dataset.b:999, fx=el.dataset.fx;
+  if(t<a||t>b){el.style.visibility='hidden';return;}
+  el.style.visibility='visible';
+  const fr=Math.floor((t-a)*30);
+  const base = el.classList.contains('pill')&&el.style.left==='50%'?'translateX(-50%) ':'';
+  if(fx==='type'){ if(!el.dataset.full) el.dataset.full=el.textContent; const full=el.dataset.full; const n=Math.min(full.length,Math.floor((t-a)*28)+1); el.textContent=full.slice(0,n); el.style.transform=base; }
+  else if(fx==='pop'){ const s=[0.4,0.7,1.15,1.15,1][Math.min(fr,4)]; el.style.transform=base+`scale(${s})`; }
+  else if(fx==='blink'){ el.style.visibility = (Math.floor(t*4)%2)?'visible':'hidden'; }
+  else if(fx==='glitch'){ const j=fr<10?((fr%2)*2-1)*12:0; el.style.transform=`translateX(${j}px)`; }
+  if(b<999 && t>b-0.1){ el.style.visibility = fr%2?'hidden':'visible'; }
+}
+function render(t){
+  X.clearRect(0,0,W,H);
+  let cur=null;
+  for(const s of document.querySelectorAll('.scene')){ const a=+s.dataset.a,b=+s.dataset.b; const on=t>=a&&t<b; s.style.display=on?'block':'none'; if(on){cur=s.id; s.querySelectorAll('[data-a]').forEach(el=>txFx(el,t));} }
+  ({s1:hook,s2:total,st:studio,s6:wedding,s7:culture,s8:cta})[cur](t);
+  // chips strike
+  [['c1',4.8],['c2',5.5],['c3',6.1]].forEach(([id,k])=>{ $(id).querySelector('i').style.width = Math.round(cl((t-k)/0.2)*10)*12+'%'; });
+  // captions
+  const c=CAPS.find(c=>t>=c.t && t<c.e+0.04); const cap=$('cap');
+  if(c){ cap.textContent=c.w; cap.className=c.h?'yel':''; const fr=Math.floor((t-c.t)*30); cap.style.transform=`translateY(${fr<2?12:0}px)`; cap.style.visibility='visible'; } else cap.style.visibility='hidden';
+  $('tag').style.visibility = (t>0.3 && t<48.95)?'visible':'hidden';
+  transition(t);
+}
+window.render=render;
+</script>
+</body></html>
