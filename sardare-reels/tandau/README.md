@@ -1,6 +1,6 @@
 # Sardare Media Production — «Тойға операторды қалай таңдайсыз?» рилсі
 
-**Файл:** `Sardare_OperatorTandau.mp4` — 48 с, 1080×1920, 30 fps, H.264 + AAC, −14 LUFS
+**Файл:** `Sardare_OperatorTandau.mp4` — 53,6 с (тапсырыс берушінің өз озвучкасымен, `source/voice_user.mp3`), 1080×1920, 30 fps, H.264 + AAC, −14 LUFS
 **Обложка:** `Sardare_OperatorTandau_cover.jpg` (+ `_grid_3x4.jpg` — профиль торындағы көрінісі)
 **Стиль:** ақшыл қағаз аппликация / Vox (Total Black v6-пен бірдей), бекітілген зоналар — элементтер қабаттаспайды
 
@@ -23,3 +23,7 @@
 
 ## Қайта рендер
 `cat v7_head.html v7_main.html v7_helpers.js v7_render.js > v7.html` (head/helpers — total-black/source/v6.html-ден) → `SRC=v7.html CAPS=caps7.json DUR=48 node render.js`
+
+## Өз дауысқа қиюластыру
+Анимация ескі таймлайнда жазылған; `v8_render.js` ішіндегі `warp()` оны жаңа дауыстың сөйлем/сөз уақыттарына (whisper word timestamps) созады. Якорьлар — `warp8.json`. SFX те сол warp арқылы жылжиды (`audio8.py`).
+`cat v7_head.html v7_main.html v7_helpers.js v8_render.js > v8.html` → `SRC=v8.html CAPS=caps8.json DUR=53.6 node render.js`
