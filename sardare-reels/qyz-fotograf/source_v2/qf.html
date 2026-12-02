@@ -1,0 +1,317 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/400.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/600.css">
+<style>
+:root{--navy:#0A1C3D;--navy2:#10336F;--ivory:#F4EFE6;--gold:#D2B278;--mute:rgba(244,239,230,.42)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--navy)}
+body{font-family:'Golos Text';color:var(--ivory)}
+.abs{position:absolute}
+.serif{font-family:'Source Serif 4';font-weight:600;letter-spacing:-.5px}
+.lbl{font-family:'Golos Text';font-weight:500;font-size:24px;letter-spacing:6px;text-transform:uppercase;color:var(--gold)}
+.ln{display:block;overflow:hidden;padding:0 4px 8px;margin-bottom:-8px}
+.ln>span{display:inline-block;will-change:transform}
+.gold{color:var(--gold)}
+#bg{position:absolute;inset:0;background:radial-gradient(120% 70% at 50% 35%,#13305F 0%,#0A1C3D 55%,#06122A 100%)}
+#full{position:absolute;inset:0;overflow:hidden;z-index:0}
+#full img{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(6,16,38,.62) 0,rgba(6,16,38,0) 20%,rgba(6,16,38,0) 48%,rgba(6,16,38,.82) 70%,rgba(6,16,38,.94) 100%)}
+#dark{position:absolute;inset:0;background:rgba(6,16,38,.74);opacity:0}
+.scene{position:absolute;inset:0;display:none}
+/* hook cards */
+.card{position:absolute;top:500px;width:430px;height:740px;border-radius:6px;overflow:hidden}
+#cL{left:80px;background:linear-gradient(180deg,#132B57,#0C1F45);border:1.5px solid rgba(244,239,230,.16)}
+#cR{left:570px;border:2px solid var(--gold);background:#000}
+#cR img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;left:0;right:0;bottom:0;padding:90px 30px 34px;background:linear-gradient(transparent,rgba(6,16,38,.92));text-align:left}
+.card .cap b{display:block;font-family:'Source Serif 4';font-weight:600;font-size:52px;line-height:1}
+.card .cap i{display:block;font-style:normal;margin-bottom:14px}
+/* lower third */
+#lt{position:absolute;left:80px;right:140px;top:1080px}
+#lt .idx{display:flex;align-items:center;gap:18px}
+#lt .idx em{font-style:normal;font-family:'Source Serif 4';font-weight:600;font-size:40px;color:var(--gold)}
+#lt .idx i{display:block;height:2px;background:var(--gold);width:0}
+#lt .idx s{text-decoration:none;font-size:24px;letter-spacing:5px;color:var(--mute);text-transform:uppercase;font-weight:500}
+#ltT{font-size:92px;line-height:1.02;margin-top:14px}
+#ltS{font-size:34px;font-weight:400;color:rgba(244,239,230,.86);margin-top:18px;letter-spacing:.3px}
+.pill{display:inline-block;padding:12px 26px;border:1.5px solid var(--gold);border-radius:40px;font-size:30px;font-weight:500;margin-right:14px;color:var(--ivory);background:rgba(10,28,61,.35)}
+#prog{position:absolute;left:80px;right:140px;top:250px;display:flex;gap:10px}
+#prog i{flex:1;height:3px;background:rgba(244,239,230,.22);position:relative;overflow:hidden}
+#prog i b{position:absolute;left:0;top:0;bottom:0;background:var(--gold);width:0}
+/* phone */
+#phone{position:absolute;left:276px;top:440px;width:528px;height:918px;border-radius:58px;background:#05080F;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55),0 0 0 1.5px rgba(244,239,230,.25)}
+#scr{position:relative;width:500px;height:889px;border-radius:44px;overflow:hidden;background:#10336F}
+#scr img{position:absolute;left:0;top:0;width:500px;height:889px}
+#sel{position:absolute;border:4px solid var(--gold);border-radius:10px;box-shadow:0 0 0 9999px rgba(5,10,25,.0)}
+#badge{position:absolute;padding:10px 18px;border-radius:30px;background:var(--gold);color:#0A1C3D;font-weight:600;font-size:24px;white-space:nowrap}
+.cat{font-size:28px;font-weight:500;color:var(--mute);margin-bottom:30px;white-space:nowrap}
+.cat.on{color:var(--ivory)}
+.cat u{text-decoration:none;display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--mute);margin-right:12px;vertical-align:middle}
+.cat.on u{background:var(--gold)}
+/* table */
+.row{position:absolute;left:80px;width:860px;height:118px;display:flex;align-items:center;border-bottom:1px solid rgba(244,239,230,.16)}
+.row .k{flex:1;font-size:40px;font-weight:500}
+.row .m,.row .f{width:170px;text-align:center;font-size:40px}
+.row .m{color:rgba(244,239,230,.3)}
+#cap{position:absolute;left:70px;right:140px;top:1440px;text-align:center;font-weight:600;font-size:50px;line-height:1.15;z-index:50;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+#cap s{text-decoration:none;color:var(--gold)}
+#grain{position:absolute;inset:-60px;background:url(qf/grain.png);background-size:540px 960px;opacity:.07;mix-blend-mode:overlay;z-index:90;pointer-events:none}
+#vig{position:absolute;inset:0;z-index:89;pointer-events:none;background:radial-gradient(140% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.42) 100%)}
+</style></head><body>
+<div id="bg"></div>
+<div id="full"><img id="vA"><img id="vB"></div>
+<div id="dark"></div>
+<div id="shade"></div>
+
+<!-- S1 hook -->
+<div class="scene" id="s1">
+  <div class="abs serif" style="left:80px;right:120px;top:280px;font-size:74px;line-height:1.08">
+    <span class="ln"><span id="h1a">Ұл фотограф па,</span></span>
+    <span class="ln"><span id="h1b">әлде <span class="gold">қыз</span> фотограф па?</span></span>
+  </div>
+  <div class="card" id="cL">
+    <svg class="abs" style="left:95px;top:170px" width="240" height="240" viewBox="0 0 240 240" fill="none" stroke="rgba(244,239,230,.55)" stroke-width="5" stroke-linejoin="round">
+      <rect x="20" y="70" width="200" height="130" rx="18"/><path d="M80 70 L95 42 H145 L160 70"/><circle cx="120" cy="135" r="42"/><circle cx="120" cy="135" r="22"/><rect x="178" y="88" width="22" height="12" rx="3"/>
+    </svg>
+    <div class="cap"><i class="lbl" style="color:var(--mute)">01</i><b>Ұл<br>фотограф</b></div>
+  </div>
+  <div class="card" id="cR"><img id="pv"><div class="cap"><i class="lbl">02</i><b>Қыз<br>фотограф</b></div></div>
+  <div class="abs serif" style="left:80px;right:120px;top:1290px;font-size:60px;line-height:1.12">
+    <span class="ln"><span id="h1c">Айырмашылық — кадрда емес,</span></span>
+    <span class="ln"><span id="h1d" class="gold">сол күнгі сезімде</span></span>
+  </div>
+</div>
+
+<!-- lower third for footage chapters -->
+<div class="scene" id="s2" style="display:block">
+  <div id="prog"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+  <div id="lt">
+    <div class="idx"><em id="ltN">01</em><i id="ltL"></i><s id="ltK">қыз фотограф</s></div>
+    <div class="serif"><span class="ln"><span id="ltT"></span></span></div>
+    <div id="ltS"></div>
+  </div>
+  <svg id="call" class="abs" style="left:0;top:0" width="1080" height="1920"></svg>
+</div>
+
+<!-- S6 catalog -->
+<div class="scene" id="s6">
+  <div id="drift" class="abs" style="inset:0"></div>
+  <div class="abs serif" id="stm" style="left:60px;right:60px;top:640px;text-align:center;font-size:104px;line-height:1.08">
+    <span class="ln"><span id="st1" class="lbl" style="font-size:30px;letter-spacing:9px">Ал біз</span></span>
+    <span class="ln"><span id="st2">тағы бір қадам</span></span>
+    <span class="ln"><span id="st3" class="gold">алға кеттік</span></span>
+    <div id="stl" style="height:2px;background:var(--gold);width:0;margin:40px auto 0"></div>
+  </div>
+  <div class="abs" id="chead" style="left:80px;right:120px;top:270px">
+    <div class="lbl"><span class="ln"><span id="ch1">Sardare Media</span></span></div>
+    <div class="serif" style="font-size:58px;margin-top:6px;white-space:nowrap"><span class="ln"><span id="ch2">Дайын фото каталог</span></span></div>
+  </div>
+  <div id="phone"><div id="scr"><img id="pg0"><img id="pg1"><div id="sel"></div><div id="badge">✓ таңдалды</div></div></div>
+  <div class="abs" id="cats" style="left:44px;top:690px">
+    <div class="cat" id="ca1"><u></u>Сырға<br>&nbsp;&nbsp;&nbsp;&nbsp;салу</div>
+    <div class="cat" id="ca2"><u></u>Қыз<br>&nbsp;&nbsp;&nbsp;&nbsp;ұзату</div>
+    <div class="cat" id="ca3"><u></u>Үйлену<br>&nbsp;&nbsp;&nbsp;&nbsp;той</div>
+    <div class="cat" id="ca4"><u></u>SDE<br>&nbsp;&nbsp;&nbsp;&nbsp;фото</div>
+  </div>
+</div>
+
+<!-- S7 comparison -->
+<div class="scene" id="s7">
+  <div class="abs" style="left:80px;right:120px;top:280px">
+    <div class="lbl"><span class="ln"><span id="t7a">Қорытынды</span></span></div>
+    <div class="serif" style="font-size:84px;margin-top:6px"><span class="ln"><span id="t7b">Айырмашылық</span></span></div>
+  </div>
+  <div class="row" id="rh" style="top:470px;border-bottom:1.5px solid rgba(244,239,230,.3)"><div class="k lbl" style="color:var(--mute);font-size:22px">&nbsp;</div><div class="m lbl" style="font-size:22px;letter-spacing:3px;color:var(--mute)">Ұл</div><div class="f lbl" style="font-size:22px;letter-spacing:3px">Қыз</div></div>
+  <div id="rows"></div>
+  <div class="abs serif" style="left:80px;right:120px;top:1225px;font-size:66px;line-height:1.1">
+    <span class="ln"><span id="t7c">Тойыңыз <span class="gold">жеңіл өтеді</span></span></span>
+  </div>
+</div>
+
+<!-- S8 CTA -->
+<div class="scene" id="s8">
+  <div class="abs serif" style="left:80px;right:120px;top:470px;font-size:104px;line-height:1.05">
+    <span class="ln"><span id="c1">Тойға</span></span>
+    <span class="ln"><span id="c2">фотограф</span></span>
+    <span class="ln"><span id="c3" class="gold">іздесеңіз —</span></span>
+  </div>
+  <div class="abs" id="ccard" style="left:80px;width:840px;top:930px;padding:40px 44px;border:1.5px solid var(--gold);border-radius:8px;background:rgba(10,28,61,.55)">
+    <div class="lbl">Sardare Media · Жаркент</div>
+    <div style="font-weight:600;font-size:72px;margin-top:14px">@sardare_media</div>
+    <div style="font-size:32px;color:rgba(244,239,230,.8);margin-top:10px">қыз фотограф · дайын поза каталогы</div>
+  </div>
+  <div class="abs" id="cbtn" style="left:80px;top:1250px;padding:24px 44px;border-radius:60px;background:var(--gold);color:#0A1C3D;font-weight:600;font-size:40px">Директке жазыңыз →</div>
+</div>
+
+<div id="cap"></div>
+<div id="vig"></div>
+<div id="grain"></div>
+<script>
+const CAPS=__CAPS__;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const p=(t,a,b)=>cl((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3), eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const lerp=(a,b,k)=>a+(b-a)*k;
+const CL={room:90,screen:71,hallA:68,hall:104,red:114,train:39,pose:194};
+let PR=[];
+function setImg(el,src){ if(el.dataset.s!==src){ el.dataset.s=src; el.src=src; PR.push(el.decode().catch(()=>{})); } }
+function fsrc(c,sec,pp=true){ const n=CL[c]; let i=Math.floor(Math.max(0,sec)*30); if(pp){const per=2*n-2;i%=per;if(i>=n)i=per-i;} else i=Math.min(n-1,i); return `qf/clips/${c}/${String(i+1).padStart(4,'0')}.jpg`; }
+function line(id,t,a,d=.7){ const e=$(id); const k=eo(p(t,a,a+d)); e.style.transform=`translateY(${((1-k)*110).toFixed(1)}%)`; e.style.opacity=k>0?1:0; return k; }
+function fade(e,t,a,b,d=.35){ const k=Math.min(p(t,a,a+d),1-p(t,b-d,b)); e.style.opacity=k; return k; }
+function show(id,on){ $(id).style.display=on?'block':'none'; }
+
+// ---------- footage shots
+const SH=[
+ {c:'hallA',a:7.0,b:8.4,o:0,sp:1,z:[1.06,1.13],org:'50% 60%'},
+ {c:'train',a:8.4,b:10.15,o:0,sp:.75,z:[1.12,1.04],org:'50% 70%'},
+ {c:'room',a:10.15,b:15.0,o:0,sp:.45,z:null,org:'45% 14%'},
+ {c:'pose',a:15.0,b:22.2,o:0,sp:.9,z:[1.04,1.14],org:'50% 45%'},
+ {c:'pose',a:32.9,b:36.2,o:4.0,sp:.7,z:[1.16,1.05],org:'45% 45%'},
+ {c:'hall',a:40.0,b:45.2,o:0,sp:.55,z:[1.0,1.08],org:'50% 40%',pp:true},
+];
+function footage(t){
+  const vA=$('vA'),vB=$('vB'); let cur=-1; SH.forEach((s,i)=>{ if(t>=s.a&&t<s.b) cur=i; });
+  if(cur<0){ $('full').style.opacity=0; return; }
+  const s=SH[cur]; const lt=t-s.a;
+  setImg(vA,fsrc(s.c,s.o+lt*s.sp,s.pp!==false));
+  let z; if(s.z) z=lerp(s.z[0],s.z[1],eio(p(t,s.a,s.b))); else z=t<12.5?lerp(1.04,1.09,p(t,10.15,12.5)):lerp(1.09,1.25,eio(p(t,12.5,13.8)));
+  vA.style.transformOrigin=s.org; vA.style.transform=`scale(${z.toFixed(4)})`;
+  const prev=SH[cur-1]; const contig=prev&&Math.abs(prev.b-s.a)<.01;
+  const fk=p(t,s.a,s.a+.35);
+  if(contig&&fk<1){ const lp=t-prev.a; setImg(vB,fsrc(prev.c,prev.o+lp*prev.sp,prev.pp!==false)); vB.style.display='block'; vB.style.zIndex=1; vA.style.zIndex=2; vA.style.opacity=fk; vB.style.transformOrigin=prev.org; vB.style.transform=vA.style.transform; $('full').style.opacity=1; }
+  else { vB.style.display='none'; vA.style.opacity=1; vA.style.zIndex=2; $('full').style.opacity=contig?1:eo(fk); }
+}
+
+// ---------- chapters
+const CH=[
+ {a:7.0,b:10.15,n:'01',t:'Көйлек',s:'Етегін өзі түзейді',sa:8.6},
+ {a:10.15,b:15.0,n:'02',t:'Шаш пен макияж',s:'Бір тал шаш та назарда',sa:12.6},
+ {a:15.0,b:18.9,n:'03',t:'Еркін сөйлесу',s:'<span class="pill" id="p1">ұялмайсыз</span><span class="pill" id="p2">қысылмайсыз</span>',sa:16.7},
+ {a:18.9,b:22.2,n:'04',t:'Жеңіл идея',s:'Ойыңызды еркін айтасыз',sa:20.6},
+ {a:32.9,b:36.2,n:'+',t:'«Не істеймін?» — жоқ',s:'Поза алдын ала таңдалған',sa:34.0,k:'каталог'},
+];
+let lastCh=-1;
+function chapters(t){
+  let ci=-1; CH.forEach((c,i)=>{ if(t>=c.a&&t<c.b) ci=i; });
+  const s2=$('s2'); if(ci<0){ s2.style.opacity=0; return; } s2.style.opacity=1;
+  const c=CH[ci];
+  if(ci!==lastCh){ $('ltN').textContent=c.n; $('ltT').innerHTML=c.t; $('ltS').innerHTML=c.s; $('ltK').textContent=c.k||'қыз фотограф'; lastCh=ci; }
+  const lt=$('lt'); const out=1-p(t,c.b-.25,c.b); lt.style.opacity=out;
+  $('ltL').style.width=(eo(p(t,c.a+.1,c.a+.7))*90)+'px';
+  $('ltN').style.opacity=p(t,c.a+.05,c.a+.3);
+  line('ltT',t,c.a+.15,.7);
+  if(c.n==='03'){ $('ltS').style.opacity=1; [['p1',16.84],['p2',17.79]].forEach(([id,a])=>{const e=$(id),k=eo(p(t,a,a+.4)); e.style.opacity=k; e.style.transform=`translateY(${(1-k)*16}px)`; e.style.display='inline-block';}); }
+  else { const k=eo(p(t,c.sa,c.sa+.5)); $('ltS').style.opacity=k; $('ltS').style.transform=`translateY(${(1-k)*14}px)`; }
+  // progress
+  const bars=[...document.querySelectorAll('#prog b')];
+  $('prog').style.opacity= (t<22.2)?1:0;
+  bars.forEach((b,i)=>{ const c2=CH[i]; b.style.width=(cl(p(t,c2.a,c2.b))*100)+'%'; });
+  // callouts on room shot
+  let g='';
+  if(t>=10.15&&t<12.6){
+    const ring=(x,y,r,a,lx,ly,txt,anchor)=>{ if(t<a) return ''; const k=eo(p(t,a,a+.5)), k2=eo(p(t,a+.3,a+.8)); const C=2*Math.PI*r;
+      return `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#D2B278" stroke-width="3" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-k)}"/>
+      <line x1="${x+(lx>x?r:-r)*.72}" y1="${y-r*.7}" x2="${lerp(x+(lx>x?r:-r)*.72,lx,k2)}" y2="${lerp(y-r*.7,ly,k2)}" stroke="#D2B278" stroke-width="2.5"/>
+      <circle cx="${lx}" cy="${ly}" r="${6*k2}" fill="#D2B278"/>
+      <text x="${lx+(anchor==='start'?18:-18)}" y="${ly+12}" font-family="Golos Text" font-weight="500" font-size="34" letter-spacing="4" fill="#F4EFE6" opacity="${k2}" text-anchor="${anchor}" style="text-transform:uppercase">${txt}</text>`; };
+    const fo=1-p(t,12.3,12.6);
+    g=`<g opacity="${fo}">`+ring(640,650,125,10.25,900,400,'МАКИЯЖ','end')+ring(440,860,80,11.05,120,990,'ШАШ','start')+`</g>`;
+  }
+  $('call').innerHTML=g;
+}
+
+// ---------- hook
+function hook(t){
+  const on=t<7.0; show('s1',on); if(!on) return;
+  $('s1').style.opacity=1-p(t,6.75,7.0);
+  line('h1a',t,-.3,.6); line('h1b',t,1.2,.7);
+  const L=$('cL'), R=$('cR');
+  const kl=eo(p(t,-.3,.4)); L.style.opacity=kl;
+  const kr=eio(p(t,1.24,1.9)); R.style.clipPath=`inset(0 ${(1-kr)*100}% 0 0)`; R.style.opacity=kr>0?1:0;
+  setImg($('pv'),fsrc('red',Math.max(0,t-1.24)*.8));
+  const dim=eo(p(t,5.2,5.9)); L.style.filter=`saturate(${1-dim}) brightness(${1-.55*dim})`; L.style.transform=`scale(${1-.04*dim})`;
+  R.style.transform=`scale(${1+.03*dim})`; R.style.boxShadow=`0 0 ${60*dim}px rgba(210,178,120,${.45*dim})`;
+  line('h1c',t,3.2,.7); line('h1d',t,5.2,.7);
+}
+
+// ---------- catalog
+const PAGES=[[25.1,'p-01'],[27.76,'p-02'],[28.72,'p-03'],[29.64,'p-07'],[30.8,'p-11']];
+const DR=[['p-04',-120,300,-8],['p-08',760,1150,7],['p-12',820,120,-5],['p-05',-160,1250,6]];
+$('drift').innerHTML=DR.map(([pg,x,y,r],i)=>`<img id="dr${i}" src="cat/${pg}.jpg" style="position:absolute;left:${x}px;top:${y}px;width:420px;transform:rotate(${r}deg);opacity:.13;filter:blur(3px)">`).join('');
+function catalog(t){
+  const on=t>=22.2&&t<33.2; show('s6',on); if(!on) return;
+  $('s6').style.opacity=1-p(t,32.9,33.2);
+  // drifting background pages
+  DR.forEach(([pg,x,y,r],i)=>{ const dy=(t-22.2)*(i%2?-14:12); $('dr'+i).style.top=(y+dy)+'px'; });
+  // statement
+  const so=1-p(t,24.85,25.2); $('stm').style.opacity=so;
+  line('st1',t,22.24,.6); line('st2',t,23.0,.7); line('st3',t,24.2,.7);
+  $('stl').style.width=(eo(p(t,24.3,25.0))*260)+'px';
+  // header
+  const hk=t>=24.9; $('chead').style.display=hk?'block':'none';
+  if(hk){ line('ch1',t,25.04,.6);
+    const h2=$('ch2'); if(t<30.8){ h2.textContent='Дайын фото каталог'; line('ch2',t,26.0,.7);} else { h2.textContent='Позаны алдын ала таңдайсыз'; line('ch2',t,30.8,.6);} }
+  // phone
+  const ph=$('phone'); const pk=eo(p(t,25.0,25.8)); ph.style.display=t>=25.0?'block':'none';
+  ph.style.transform=`translateY(${(1-pk)*1200}px)`;
+  let cur=0; PAGES.forEach((q,i)=>{ if(t>=q[0]) cur=i; });
+  const a=PAGES[cur], b=PAGES[cur-1]; const sk=eio(p(t,a[0],a[0]+.4));
+  setImg($('pg1'),`cat/${a[1]}.jpg`); $('pg1').style.transform=`translateX(${(cur===0?0:(1-sk)*500)}px)`; $('pg1').style.zIndex=2;
+  if(b&&sk<1){ setImg($('pg0'),`cat/${b[1]}.jpg`); $('pg0').style.display='block'; $('pg0').style.transform=`translateX(${-sk*160}px)`; $('pg0').style.filter=`brightness(${1-.5*sk})`; } else $('pg0').style.display='none';
+  // categories
+  const act=t>=30.8?4:t>=29.64?3:t>=28.72?2:t>=27.76?1:0;
+  $('cats').style.opacity=eo(p(t,27.5,28.0));
+  for(let i=1;i<=4;i++) $('ca'+i).className='cat'+(i===act?' on':'');
+  // select cell (top-right of page 11). page 1125x2000 -> 500x889 scale .4444
+  const s=500/1125; const sel=$('sel'), bd=$('badge');
+  if(t>=31.84){ const k=eo(p(t,31.84,32.3)); const x=567*s,y=360*s,w=473*s,h=515*s; const pad=(1-k)*30;
+    sel.style.display='block'; sel.style.left=(x-pad)+'px'; sel.style.top=(y-pad)+'px'; sel.style.width=(w+2*pad)+'px'; sel.style.height=(h+2*pad)+'px'; sel.style.opacity=k;
+    sel.style.boxShadow=`0 0 0 9999px rgba(5,10,25,${.55*k})`;
+    const kb=eo(p(t,32.1,32.5)); bd.style.display='block'; bd.style.left=(x+w/2-80)+'px'; bd.style.top=(y+h+14)+'px'; bd.style.opacity=kb; bd.style.transform=`translateY(${(1-kb)*10}px)`; sel.style.zIndex=3; bd.style.zIndex=4;
+  } else { sel.style.display='none'; bd.style.display='none'; }
+}
+
+// ---------- comparison
+const ROWS=['Көйлек түзеу','Шаш пен макияж','Еркін сөйлесу','Жеңіл идея','Дайын поза каталогы'];
+$('rows').innerHTML=ROWS.map((r,i)=>`<div class="row" id="r${i}" style="top:${590+i*118}px"><div class="k">${r}</div><div class="m">—</div><div class="f"><svg width="44" height="44" viewBox="0 0 44 44"><path id="ck${i}" d="M8 23 L18 33 L37 11" fill="none" stroke="#D2B278" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="44" stroke-dashoffset="44"/></svg></div></div>`).join('');
+function compare(t){
+  const on=t>=36.2&&t<40.3; show('s7',on); if(!on) return;
+  $('s7').style.opacity=Math.min(p(t,36.2,36.5),1-p(t,40.0,40.3));
+  line('t7a',t,36.2,.5); line('t7b',t,36.3,.7);
+  $('rh').style.opacity=p(t,36.4,36.8);
+  ROWS.forEach((r,i)=>{ const a=36.55+i*.3; const k=eo(p(t,a,a+.45)); const e=$('r'+i); e.style.opacity=k; e.style.transform=`translateX(${(1-k)*40}px)`;
+    $('ck'+i).setAttribute('stroke-dashoffset',44*(1-p(t,a+.25,a+.6))); });
+  line('t7c',t,38.2,.7);
+}
+
+// ---------- CTA
+function cta(t){
+  const on=t>=40.0; show('s8',on); $('dark').style.opacity=on?.72*eo(p(t,40.0,40.5)):0; if(!on) return;
+  line('c1',t,40.05,.6); line('c2',t,40.4,.6); line('c3',t,40.88,.6);
+  const k=eo(p(t,41.76,42.4)); const c=$('ccard'); c.style.opacity=k; c.style.transform=`translateY(${(1-k)*40}px)`;
+  const kb=eo(p(t,42.64,43.1)); const b=$('cbtn'); b.style.opacity=kb; b.style.transform=`translateY(${(1-kb)*30}px) scale(${t>43.6&&t<43.85?.96:1})`;
+}
+
+// ---------- captions
+const RE={'Сардар':'Sardare','Медиада':'Media-да','Медиаға':'Media-ға'};
+function caps(t){
+  const cap=$('cap'); const hide=t<7.0||(t>=22.2&&t<25.0)||t>=38.2;
+  const c=CAPS.find(c=>t>=c.t&&t<c.e+.05);
+  if(!c||hide){ cap.style.opacity=0; return; }
+  cap.innerHTML=c.w.map(([w,s])=>{ w=RE[w]||w; return t>=s?`<s>${w}</s>`.replace('<s>','<s>'):`${w}`; }).map((h,i)=>{ const [w,s]=c.w[i]; return (t>=s&&(i===c.w.length-1||t<c.w[i+1][1]))?h:h.replace(/<\/?s>/g,''); }).join(' ');
+  const k=eo(p(t,c.t,c.t+.15)); cap.style.opacity=k; cap.style.transform=`translateY(${(1-k)*10}px)`;
+}
+
+async function render(t){
+  PR=[];
+  footage(t); hook(t); chapters(t); catalog(t); compare(t); cta(t); caps(t);
+  const g=$('grain'); const f=Math.floor(t*24); g.style.transform=`translate(${(f*37)%60-30}px,${(f*53)%60-30}px)`;
+  await Promise.all(PR);
+}
+window.render=render;
+</script></body></html>
