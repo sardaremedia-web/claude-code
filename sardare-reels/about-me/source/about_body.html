@@ -1,0 +1,128 @@
+<style>
+html,body{width:1080px;height:auto;overflow:visible}
+.sl{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--paper);
+  background-image:linear-gradient(rgba(31,28,24,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(31,28,24,.045) 2px,transparent 2px);background-size:60px 60px;background-position:30px 30px}
+.sl .tex{position:absolute;inset:0;background:url(v6/paper.png);mix-blend-mode:multiply;opacity:.38;pointer-events:none;z-index:50}
+.tag{position:absolute;left:72px;top:290px;font-weight:700;font-size:32px;color:var(--teal);letter-spacing:1px}
+.tag b{color:var(--ink)}
+.h{position:absolute;left:72px;right:72px;font-family:'Source Serif 4';font-weight:800;color:var(--ink);letter-spacing:-2px;line-height:1.02}
+.mk{background-image:linear-gradient(transparent 58%,var(--hl) 58%,var(--hl) 92%,transparent 92%);padding:0 10px;margin:0 -10px}
+.card{position:absolute;background:#fffdf7;border:3px solid var(--ink);border-radius:20px;box-shadow:8px 10px 0 rgba(31,28,24,.85)}
+.pc{display:inline-flex;align-items:center;gap:12px;padding:14px 28px;background:#fff;border:3px solid var(--ink);border-radius:14px;font-weight:800;font-size:40px;box-shadow:5px 6px 0 rgba(31,28,24,.85);white-space:nowrap}
+.tape{position:absolute;width:160px;height:44px;background:rgba(232,178,58,.8)}
+.dots{position:absolute;left:72px;top:1640px;display:flex;gap:12px}
+.dots i{display:block;width:44px;height:10px;border-radius:5px;background:#d8cfbf}
+.dots i.on{background:var(--ink)}
+.small{font-weight:700;color:#5b544b}
+.ic{width:84px;height:84px;border-radius:18px;border:3px solid var(--ink);display:grid;place-items:center;flex:none}
+.ic svg{width:46px;height:46px;fill:none;stroke:#1f1c18;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+
+<!-- 1 · INTRO -->
+<div class="sl" id="a1">
+  <div class="tag">ПРО СЕБЯ · <b>1/6</b></div>
+  <div class="h" style="top:350px;font-size:150px">Сәлем!</div>
+  <div class="h" style="top:510px;font-size:110px">Мен — <span class="mk">Сартай</span></div>
+  <div id="ava" style="position:absolute;left:190px;top:720px;width:700px;height:700px"></div>
+  <div style="position:absolute;left:0;right:0;top:1460px;display:flex;justify-content:center;gap:24px"><span class="pc" style="transform:rotate(-2deg)">🎥 видеограф</span><span class="pc" style="transform:rotate(2deg);background:#FFF0B8">оператор</span></div>
+  <div class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="tex"></div>
+</div>
+
+<!-- 2 · WHAT I DO -->
+<div class="sl" id="a2">
+  <div class="tag">ПРО СЕБЯ · <b>2/6</b></div>
+  <div class="h" style="top:370px;font-size:90px;white-space:nowrap">Немен <span class="mk">айналысамын</span></div>
+  <div class="small" style="position:absolute;left:72px;top:540px;font-size:36px">ҚАЗІР</div>
+  <div class="card" style="left:72px;top:600px;width:440px;height:250px;padding:34px;background:#FFF0B8;transform:rotate(-1.5deg)">
+    <div class="ic" style="background:#fff"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="14" height="11" rx="2"/><path d="M16 11l6-3v9l-6-3"/></svg></div>
+    <div style="font-family:'Source Serif 4';font-weight:800;font-size:56px;margin-top:22px">Видеограф</div></div>
+  <div class="card" style="left:568px;top:600px;width:440px;height:250px;padding:34px;background:#FFF0B8;transform:rotate(1.5deg)">
+    <div class="ic" style="background:#fff"><svg viewBox="0 0 24 24"><path d="M3 7h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="4"/></svg></div>
+    <div style="font-family:'Source Serif 4';font-weight:800;font-size:56px;margin-top:22px">Оператор</div></div>
+  <div class="small" style="position:absolute;left:72px;top:930px;font-size:36px">ТАҒЫ ҚЫЗМЕТ ЕТКЕН САЛАЛАРЫМ</div>
+  <div style="position:absolute;left:72px;right:72px;top:1000px;display:grid;grid-template-columns:1fr 1fr;gap:28px">
+    <div class="card" style="position:relative;padding:26px;display:flex;align-items:center;gap:20px"><div class="ic" style="background:#E7F1EF"><svg viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z"/><circle cx="12" cy="12" r="2.5"/></svg></div><div style="font-weight:800;font-size:38px;line-height:1.1">Графикалық<br>дизайн</div></div>
+    <div class="card" style="position:relative;padding:26px;display:flex;align-items:center;gap:20px"><div class="ic" style="background:#F9DCD6"><svg viewBox="0 0 24 24"><path d="M4 18V6l14-3v18L4 18z"/><path d="M18 9h3v6h-3"/></svg></div><div style="font-weight:800;font-size:38px;line-height:1.1">SMM</div></div>
+    <div class="card" style="position:relative;padding:26px;display:flex;align-items:center;gap:20px"><div class="ic" style="background:#EDE3F2"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><circle cx="12" cy="18" r="1"/></svg></div><div style="font-weight:800;font-size:38px;line-height:1.1">Мобилограф</div></div>
+    <div class="card" style="position:relative;padding:26px;display:flex;align-items:center;gap:20px"><div class="ic" style="background:#FFF0B8"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M10 20v-6h4v6"/></svg></div><div style="font-weight:800;font-size:38px;line-height:1.1">Продюсер</div></div>
+  </div>
+  <div class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+  <div class="tex"></div>
+</div>
+
+<!-- 3 · STORY -->
+<div class="sl" id="a3">
+  <div class="tag">ПРО СЕБЯ · <b>3/6</b></div>
+  <div class="h" style="top:350px;font-size:100px">Жолым қалай <span class="mk">басталды</span></div>
+  <div style="position:absolute;left:150px;top:600px;width:6px;height:980px;background:repeating-linear-gradient(#1f1c18 0 22px,transparent 22px 36px)"></div>
+  <div style="position:absolute;left:72px;top:600px;width:1000px">
+    <div style="position:relative;height:300px">
+      <div style="position:absolute;left:28px;top:6px;width:52px;height:52px;border-radius:50%;background:var(--red);border:4px solid #fffdf7;box-shadow:0 0 0 3px #1f1c18"></div>
+      <div class="card" style="left:130px;top:0;width:760px;padding:28px 32px;transform:rotate(-1deg)"><div style="font-family:'Source Serif 4';font-weight:800;font-size:64px;color:var(--red)">2023</div><div style="font-weight:800;font-size:40px;margin-top:6px;line-height:1.2">Алғашқы ресми түсірілімдерім басталды</div></div>
+    </div>
+    <div style="position:relative;height:370px">
+      <div style="position:absolute;left:28px;top:6px;width:52px;height:52px;border-radius:50%;background:var(--mus);border:4px solid #fffdf7;box-shadow:0 0 0 3px #1f1c18"></div>
+      <div class="card" style="left:130px;top:0;width:760px;padding:28px 32px;transform:rotate(1deg)"><div class="tape" style="right:40px;top:-22px;transform:rotate(4deg)"></div><div class="small" style="font-size:32px">алғашқы ақылы курсым</div><div style="font-weight:800;font-size:42px;margin-top:8px;line-height:1.2">Қыран Талапбек — «Мобилография 4»</div><div style="display:inline-block;margin-top:16px;padding:6px 18px;border-radius:10px;background:#FFF0B8;border:3px solid #1f1c18;font-weight:800;font-size:38px">бар болғаны 540 ₸</div></div>
+    </div>
+    <div style="position:relative;height:300px">
+      <div style="position:absolute;left:28px;top:6px;width:52px;height:52px;border-radius:50%;background:var(--teal);border:4px solid #fffdf7;box-shadow:0 0 0 3px #1f1c18"></div>
+      <div class="card" style="left:130px;top:0;width:760px;padding:28px 32px;transform:rotate(-1deg)"><div style="font-family:'Source Serif 4';font-weight:800;font-size:64px;color:var(--teal)">2025</div><div style="font-weight:800;font-size:40px;margin-top:6px;line-height:1.2">Мобилографиядан видеографияға ауыстым</div></div>
+    </div>
+  </div>
+  <div class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i></div>
+  <div class="tex"></div>
+</div>
+
+<!-- 4 · AWARD -->
+<div class="sl" id="a4">
+  <div class="tag">ПРО СЕБЯ · <b>4/6</b></div>
+  <div class="h" style="top:350px;font-size:104px"><span class="mk">Жетістігім</span></div>
+  <svg id="medal" style="position:absolute;left:140px;top:500px" width="800" height="760" viewBox="0 0 800 760"></svg>
+  <div style="position:absolute;left:0;right:0;top:1270px;text-align:center">
+    <div style="font-family:'Source Serif 4';font-weight:800;font-size:80px;line-height:1.05">Жылдың ең үздік<br><span class="mk">видеографы</span></div>
+    <div style="margin-top:28px;display:inline-flex" class="pc">📍 Жаркент қаласы · 2025</div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></div>
+  <div class="tex"></div>
+</div>
+
+<!-- 5 · NUMBERS -->
+<div class="sl" id="a5">
+  <div class="tag">ПРО СЕБЯ · <b>5/6</b></div>
+  <div class="h" style="top:350px;font-size:104px">Сандармен</div>
+  <div class="card" style="left:72px;top:560px;width:936px;height:400px;padding:40px 48px;background:#FFF0B8;transform:rotate(-1deg)">
+    <div style="font-family:'Source Serif 4';font-weight:800;font-size:230px;line-height:.9;letter-spacing:-6px">4500+</div>
+    <div style="font-weight:800;font-size:46px;margin-top:14px">видеоның авторымын</div></div>
+  <div class="card" style="left:72px;top:1010px;width:450px;height:420px;padding:36px;transform:rotate(1.2deg)">
+    <div style="font-family:'Source Serif 4';font-weight:800;font-size:140px;line-height:.9;color:var(--red)">~400</div>
+    <div style="font-weight:800;font-size:38px;margin-top:18px;line-height:1.2">видео жылына түсіріп, монтаждаймын</div></div>
+  <div class="card" style="left:558px;top:1010px;width:450px;height:420px;padding:36px;transform:rotate(-1.2deg)">
+    <div style="font-family:'Source Serif 4';font-weight:800;font-size:140px;line-height:.9;color:var(--teal)">2023</div>
+    <div style="font-weight:800;font-size:38px;margin-top:18px;line-height:1.2">жылдан бері кадр артында</div></div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i></div>
+  <div class="tex"></div>
+</div>
+
+<!-- 6 · CONTACT -->
+<div class="sl" id="a6">
+  <div class="tag">ПРО СЕБЯ · <b>6/6</b></div>
+  <div class="h" style="top:350px;font-size:120px">Бірге<br><span class="mk">түсірейік!</span></div>
+  <div id="ava2" style="position:absolute;left:290px;top:690px;width:500px;height:500px"></div>
+  <div class="card" style="left:120px;top:1240px;width:840px;padding:30px 34px;display:flex;align-items:center;gap:28px">
+    <div style="width:112px;height:112px;flex:none;border-radius:24px;background:var(--hl);border:3px solid var(--ink);display:grid;place-items:center">
+      <svg width="58" height="58" viewBox="0 0 24 24" fill="none" stroke="#1f1c18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div>
+    <div><div style="font-weight:700;font-size:30px;color:#5b544b;white-space:nowrap">Тапсырыс пен сұрақтар үшін</div>
+    <div style="font-weight:800;font-size:70px;letter-spacing:-1px;white-space:nowrap;margin-top:4px">8 705 277 48 29</div></div>
+  </div>
+  <div class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+  <div class="tex"></div>
+</div>
+
+<!-- HIGHLIGHT COVER -->
+<div class="sl" id="a0">
+  <div style="position:absolute;left:240px;top:660px;width:600px;height:600px;border-radius:50%;background:var(--hl);border:6px solid var(--ink);box-shadow:12px 14px 0 rgba(31,28,24,.85);display:grid;place-items:center">
+    <svg width="300" height="300" viewBox="0 0 24 24" fill="none" stroke="#1f1c18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+  </div>
+  <div class="tex"></div>
+</div>
