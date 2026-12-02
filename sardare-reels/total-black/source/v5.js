@@ -324,11 +324,10 @@ function render(t){
   }
   if(cur==='s7'){
     photo('s7ph',t,45.1,53,1.1,1.0);
-    pop('s7logo',t,45.15,99,{from:0.9,ty:-20}); pop('p7',t,45.3,99,{base:'translateX(-50%)'});
-    pop('c1',t,46.0,99); pop('c2',t,46.15,99);
-    const g=$('c1').querySelector('.gl'); g.className='gl'+(t>48.4?' on':'');
-    g.style.transform=(t>48.4&&t<50.2)?`rotate(${Math.sin(t*40)*8}deg)`:'';
-    pop('hab',t,48.3,99); pop('num',t,48.6,99,{from:0.7,ty:40});
+    pop('s7logo',t,45.15,99,{from:0.9,ty:-20});
+    pop('p7',t,45.4,99,{from:0.9,ty:40});
+    pop('c1',t,48.4,99,{from:0.8,ty:40});
+    const g=$('c1g'); g.style.transform=(t>48.8&&t<50.6)?`rotate(${Math.sin(t*40)*8}deg)`:'';
   }
   const c=CAPS.find(c=>t>=c.t&&t<c.e+0.04); const cap=$('cap');
   if(c){ cap.textContent=c.w; cap.className=c.h?'h':''; const x=p(t,c.t,c.t+0.12); cap.style.opacity=1; cap.style.transform=`scale(${lerp(0.82,1,back(x))})`; } else cap.style.opacity=0;
