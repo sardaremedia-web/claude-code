@@ -1,0 +1,542 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/500.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/800.css">
+<style>
+:root{--ink:#1f1c18;--paper:#F3EDE2;--red:#D9483B;--mus:#E8B23A;--teal:#2E6E73;--navy:#0E3473;--hl:#FFD54A;--green:#3E9B5C;--mute:#6d655a}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--paper)}
+body{font-family:'Golos Text';color:var(--ink)}
+#bg{position:absolute;inset:0;background:var(--paper);background-image:linear-gradient(rgba(31,28,24,.05) 2px,transparent 2px),linear-gradient(90deg,rgba(31,28,24,.05) 2px,transparent 2px);background-size:60px 60px;background-position:30px 30px}
+#tex{position:absolute;inset:0;z-index:3000;background:url(v6/paper.png);background-size:1080px 1920px;mix-blend-mode:multiply;opacity:.34;pointer-events:none}
+.sc{position:absolute;inset:0;opacity:0}
+.a{position:absolute}
+.serif{font-family:'Source Serif 4';font-weight:800;letter-spacing:-1px;line-height:1.02}
+.kick{font-weight:800;font-size:26px;letter-spacing:3px;color:var(--teal);text-transform:uppercase}
+.hl{background-image:linear-gradient(transparent 56%,var(--hl) 56%,var(--hl) 92%,transparent 92%);background-repeat:no-repeat;background-size:0% 100%;padding:0 8px;margin:0 -8px}
+.card{background:#fffdf8;border:3px solid var(--ink);border-radius:14px;box-shadow:6px 7px 0 rgba(31,28,24,.85)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 24px;background:#fff;border:3px solid var(--ink);border-radius:12px;font-weight:800;font-size:30px;white-space:nowrap;box-shadow:5px 6px 0 rgba(31,28,24,.85)}
+.chip.no{background:#F9DCD6}.chip.ok{background:#DDF2E2}.chip.y{background:var(--hl)}
+.stamp{display:inline-block;padding:10px 26px;border:5px solid var(--red);color:var(--red);border-radius:10px;font-weight:800;font-size:36px;transform:rotate(-3deg);background:rgba(255,255,255,.55)}
+.price{font-weight:800;color:var(--ink);white-space:nowrap}
+.mute{color:var(--mute)}
+.red{color:var(--red)} .green{color:var(--green)} .teal{color:var(--teal)}
+.tape{position:absolute;width:120px;height:34px;background:rgba(232,178,58,.8);transform:rotate(-4deg)}
+svg text{font-family:'Golos Text';font-weight:700}
+/* header */
+#hd{position:absolute;left:110px;top:44px;font-weight:800;font-size:24px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;z-index:50}
+#prog{position:absolute;right:110px;top:46px;display:flex;gap:8px;z-index:50}
+#prog i{display:block;width:34px;height:14px;border:2.5px solid var(--ink);border-radius:4px;background:#fff}
+/* chapter card */
+#cc{position:absolute;inset:0;z-index:500;background:var(--paper);opacity:0}
+#cc .num{position:absolute;left:150px;top:200px;font-family:'Source Serif 4';font-weight:800;font-size:300px;color:var(--red);line-height:1}
+#cc .tt{position:absolute;left:150px;top:540px;font-family:'Source Serif 4';font-weight:800;font-size:112px;letter-spacing:-2px;line-height:1.02;max-width:1600px}
+#cc .sb{position:absolute;left:156px;top:700px;font-weight:700;font-size:36px;color:var(--teal)}
+/* subtitles */
+#sub{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);max-width:1600px;text-align:center;z-index:2500;font-weight:700;font-size:33px;line-height:1.3;color:#fffdf8;background:rgba(31,28,24,.88);padding:10px 26px 12px;border-radius:10px;opacity:0;width:max-content}
+/* misc */
+.row{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.list li{list-style:none}
+.ic{width:70px;height:70px;flex:none}
+</style></head>
+<body>
+<div id="bg"></div>
+<div id="hd"></div>
+<div id="prog"></div>
+<div id="root"></div>
+<div id="cc"><div class="num"></div><div class="tt"></div><div class="sb"></div><div class="tape" style="left:140px;top:180px"></div></div>
+<div id="sub"></div>
+<div id="tex"></div>
+<script>
+const TM=__CAPS__;
+const CHS=TM.chapters;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const rnd=(i,j=0)=>{let h=(i*374761393+j*668265263)^0x5bd1e995;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
+const fmt=v=>Math.round(v).toLocaleString('ru-RU').replace(/ | /g,' ');
+const T=['Кіріспе','Бөлме және аймақтар','Фотозал жабдығы','Жарық схемалары','Подкаст-студия','Қосымша аймақтар','Іске қосу бюджеті','Прайс және қаржы моделі','10 қателік пен тәуекел','Қорытынды және 90 күн'];
+const SB=['','70–90 м² · төбе · 5 аймақ · электрика','жарық · фон · реквизит · бағасы','портрет · ақ фон · бьюти','дыбыс · камера · жарық · акустика','тек сағатпен емес табыс табу','оптимум · қор · үнемді нұсқа','баға · шығын · 3 сценарий · шығынсыздық','студияларды не құртады','ашу керек пе, жоқ па?'];
+
+/* ---------- svg helpers ---------- */
+let gid=0;
+function cone(sx,sy,tx,ty,w,col='232,178,58',op=.55){
+  const dx=tx-sx,dy=ty-sy,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L,id='g'+(gid++),sw=w*.3;
+  return `<defs><radialGradient id="${id}" gradientUnits="userSpaceOnUse" cx="${sx}" cy="${sy}" r="${L*1.08}"><stop offset="0" stop-color="rgb(${col})" stop-opacity="${op}"/><stop offset="1" stop-color="rgb(${col})" stop-opacity="0"/></radialGradient></defs><polygon points="${sx+nx*sw},${sy+ny*sw} ${tx+nx*w},${ty+ny*w} ${tx-nx*w},${ty-ny*w} ${sx-nx*sw},${sy-ny*sw}" fill="url(#${id})"/>`;
+}
+const ang=(sx,sy,tx,ty)=>Math.atan2(ty-sy,tx-sx)*180/Math.PI;
+function fix(kind,x,y,tx,ty,s=1){ // fixture facing target
+  const r=ang(x,y,tx,ty); let g='';
+  if(kind==='octa') g=`<polygon points="-30,-16 0,-58 0,58 -30,16" fill="#fff" stroke="#1f1c18" stroke-width="4"/><line x1="0" y1="-58" x2="0" y2="58" stroke="#E8B23A" stroke-width="8"/>`;
+  if(kind==='strip') g=`<polygon points="-22,-10 0,-20 0,20 -22,10" fill="#fff" stroke="#1f1c18" stroke-width="4"/><line x1="0" y1="-20" x2="0" y2="20" stroke="#E8B23A" stroke-width="7"/>`;
+  if(kind==='refl') g=`<path d="M-6,-52 Q8,0 -6,52" fill="none" stroke="#1f1c18" stroke-width="14" stroke-linecap="round"/><path d="M-6,-52 Q8,0 -6,52" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>`;
+  if(kind==='head') g=`<rect x="-26" y="-24" width="30" height="48" rx="6" fill="#fff" stroke="#1f1c18" stroke-width="4"/><path d="M4,-30 A34,34 0 0 1 4,30" fill="#fff" stroke="#1f1c18" stroke-width="4"/><line x1="4" y1="-30" x2="4" y2="30" stroke="#E8B23A" stroke-width="7"/>`;
+  if(kind==='soft') g=`<polygon points="-22,-14 0,-36 0,36 -22,14" fill="#fff" stroke="#1f1c18" stroke-width="4"/><line x1="0" y1="-36" x2="0" y2="36" stroke="#E8B23A" stroke-width="6"/>`;
+  if(kind==='cam') g=`<rect x="-34" y="-22" width="44" height="44" rx="6" fill="#1f1c18"/><rect x="10" y="-13" width="22" height="26" rx="3" fill="#1f1c18"/><circle cx="-12" cy="0" r="8" fill="#E8B23A"/>`;
+  return `<g transform="translate(${x},${y}) rotate(${r}) scale(${s})">${g}</g>`;
+}
+function person(x,y,r=0,lab='',col='#2E6E73'){ // top-down, facing angle r (deg)
+  return `<g transform="translate(${x},${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="20" ry="38" fill="${col}" stroke="#1f1c18" stroke-width="4"/><circle cx="2" cy="0" r="17" fill="#f3d2b5" stroke="#1f1c18" stroke-width="4"/><path d="M18,-5 L27,0 L18,5" fill="#1f1c18"/></g>`+(lab?`<text x="${x}" y="${y+66}" text-anchor="middle" font-size="22" fill="#1f1c18">${lab}</text>`:'');
+}
+const lab=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" font-size="${o.s||22}" fill="${o.c||'#1f1c18'}" ${o.w?`font-weight="${o.w}"`:''}>${t}</text>`;
+function dim(x1,y1,x2,y2,t,off=-14){const mx=(x1+x2)/2,my=(y1+y2)/2;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#D9483B" stroke-width="3" marker-start="url(#ar)" marker-end="url(#ar)"/>`+lab(mx,my+off,t,{c:'#D9483B',s:22,w:800});}
+const DEFS=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#D9483B"/></marker></defs>`;
+const circ=(cx,cy,rx,ry,a,d=0)=>`<path class="" data-a="${a}" data-d="${d}" data-an="draw" d="M${cx+rx},${cy} C${cx+rx},${cy-ry*1.1} ${cx-rx*1.05},${cy-ry*1.05} ${cx-rx},${cy+ry*.1} C${cx-rx*.95},${cy+ry*1.1} ${cx+rx*1.1},${cy+ry} ${cx+rx*.92},${cy-ry*.25}" fill="none" stroke="#D9483B" stroke-width="5" stroke-linecap="round"/>`;
+
+/* ---------- sections ---------- */
+const S=[];
+/* 0 intro */
+S[0]=`
+<div class="a kick" data-a="0" style="left:110px;top:200px">Талдау · тек саған</div>
+<div class="a serif" data-a="0" style="left:110px;top:250px;width:1050px;font-size:112px">Фотостудия<br>+ <span class="hl" data-a="0" data-d=".7" data-an="hl">подкаст-студия</span></div>
+<div class="a" data-a="1" style="left:110px;top:520px;width:1000px;font-size:34px;font-weight:600;line-height:1.35">не керек · жарық · аймақтар · бағасы · табысы · <span class="red">ақшаны қай жерде жоғалтасың</span></div>
+<div class="a" data-a="2" style="left:110px;top:660px"><span class="chip y">● Жаркент · 2026 соңы · ±15%</span></div>
+<div class="a" data-a="3" style="left:120px;top:770px"><span class="stamp">Соңында — қорытынды: ашу керек пе?</span></div>
+<div class="a card" data-a="1" data-an="pop" style="left:1200px;top:170px;width:610px;height:700px;padding:26px 34px">
+ <div class="kick" style="margin-bottom:12px">мазмұны</div>
+ ${T.slice(1).map((t,i)=>`<div data-a="1" data-d="${.3+i*.14}" data-an="left" style="display:flex;gap:18px;align-items:center;height:66px;border-bottom:2px dashed rgba(31,28,24,.18);font-size:29px;font-weight:700"><b style="font-family:'Source Serif 4';color:var(--red);width:48px">${String(i+1).padStart(2,'0')}</b><span ${i==8?'class="hl" data-a="3" data-an="hl"':''}>${t}</span></div>`).join('')}
+</div>`;
+
+/* 1 floor plan */
+S[1]=`
+<svg class="a" style="left:100px;top:150px;width:1060px;height:740px" viewBox="-60 -70 1080 760">${DEFS}
+ <g data-a="4" data-an="fade">
+  <g data-a="5" data-an="fade"><rect x="0" y="0" width="600" height="400" fill="rgba(232,178,58,.28)"/>${lab(24,44,'ФОТОЗАЛ · 37 м²',{a:'start',s:30,w:800})}${lab(24,78,'бағансыз · ұзындығы ≥ 6 м',{a:'start',s:22,c:'#6d655a'})}</g>
+  <g data-a="7" data-an="fade"><rect x="600" y="0" width="360" height="240" fill="rgba(46,110,115,.22)"/>${lab(780,110,'ПОДКАСТ',{s:30,w:800})}${lab(780,142,'13 м² · жеке есік',{s:22,c:'#6d655a'})}<path d="M640,240 A60,60 0 0 1 700,180" fill="none" stroke="#1f1c18" stroke-width="3" stroke-dasharray="6 6"/></g>
+  <g data-a="8" data-an="fade"><rect x="340" y="400" width="260" height="200" fill="rgba(217,72,59,.16)"/>${lab(470,490,'ГРИМЕРКА',{s:26,w:800})}${lab(470,520,'≈ 8 м²',{s:22,c:'#6d655a'})}</g>
+  <g data-a="9" data-an="fade"><rect x="0" y="400" width="340" height="200" fill="rgba(14,52,115,.14)"/>${lab(170,490,'РЕСЕПШН',{s:26,w:800})}${lab(170,520,'күту аймағы',{s:22,c:'#6d655a'})}<rect x="600" y="440" width="200" height="160" fill="rgba(14,52,115,.08)"/>${lab(700,528,'ҚОЙМА',{s:24,w:800})}${lab(780,350,'КІРЕБЕРІС',{s:24,w:800,c:'#6d655a'})}</g>
+  <g data-a="10" data-an="fade"><rect x="800" y="440" width="160" height="160" fill="rgba(62,155,92,.2)"/>${lab(880,528,'Д/Х',{s:26,w:800})}</g>
+ </g>
+ <rect data-a="0" data-an="draw" x="0" y="0" width="960" height="600" fill="none" stroke="#1f1c18" stroke-width="8"/>
+ <g data-a="4" data-an="fade" stroke="#1f1c18" stroke-width="5"><line x1="600" y1="0" x2="600" y2="600"/><line x1="0" y1="400" x2="600" y2="400"/><line x1="340" y1="400" x2="340" y2="600"/><line x1="600" y1="240" x2="960" y2="240"/><line x1="600" y1="440" x2="960" y2="440"/><line x1="800" y1="440" x2="800" y2="600"/></g>
+ <g data-a="1" data-an="fade">${dim(0,-34,960,-34,'≈ 12 м',-12)}${dim(-34,0,-34,600,'',0)}<text x="-44" y="300" transform="rotate(-90 -44 300)" text-anchor="middle" font-size="22" fill="#D9483B" font-weight="800">7,5 м</text></g>
+ <g data-a="6" data-an="fade"><line x1="16" y1="110" x2="16" y2="330" stroke="#fff" stroke-width="14"/><line x1="16" y1="110" x2="16" y2="330" stroke="#1f1c18" stroke-width="3"/>${lab(40,130,'фон',{a:'start',s:20,c:'#6d655a'})}${person(216,220,180,'')}${lab(216,180,'модель',{s:20})}${fix('cam',496,220,216,220)}${lab(496,180,'фотограф',{s:20})}${dim(16,300,216,300,'2–3 м',-12)}${dim(216,300,496,300,'+3–4 м',-12)}</g>
+ <g data-a="11" data-an="pop"><circle cx="930" cy="280" r="26" fill="var(--hl)" stroke="#1f1c18" stroke-width="4"/><path d="M934,262 L920,284 L932,284 L926,300 L942,276 L930,276 Z" fill="#1f1c18"/></g>
+</svg>
+<div class="a" data-a="1" data-x="4" style="left:1230px;top:180px;width:580px">
+ <div class="kick">аудан</div>
+ <div class="serif" style="font-size:120px">70–90 м²</div>
+ <div class="card" data-a="2" style="margin-top:26px;padding:20px 26px">
+  <div style="font-size:34px;font-weight:800">Төбе <span class="hl" data-a="2" data-d=".5" data-an="hl">≥ 3 м</span> <span class="mute" style="font-size:26px">(3,5 м — жақсы)</span></div>
+  <svg viewBox="0 0 520 250" style="width:100%;height:220px;margin-top:6px">
+   <line x1="10" y1="230" x2="510" y2="230" stroke="#1f1c18" stroke-width="5"/>
+   <line x1="10" y1="20" x2="510" y2="20" stroke="#6d655a" stroke-width="3" stroke-dasharray="10 8"/>${lab(500,14,'3,5 м',{a:'end',s:20,c:'#6d655a'})}
+   <line x1="10" y1="50" x2="510" y2="50" stroke="#2E6E73" stroke-width="5"/>${lab(500,78,'3 м',{a:'end',s:22,c:'#2E6E73'})}
+   <line x1="150" y1="230" x2="150" y2="84" stroke="#1f1c18" stroke-width="4"/><g transform="translate(150,84) rotate(25)"><polygon points="-10,-6 40,-26 40,26 -10,6" fill="#fff" stroke="#1f1c18" stroke-width="4"/></g>
+   <circle cx="330" cy="118" r="16" fill="#f3d2b5" stroke="#1f1c18" stroke-width="4"/><path d="M330,134 L330,190 M330,150 L305,175 M330,150 L355,175 M330,190 L312,230 M330,190 L348,230" stroke="#1f1c18" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </svg>
+ </div>
+ <div class="a" data-a="3" style="left:0;top:560px;width:580px;font-size:28px;font-weight:700;line-height:1.3" ><span class="red">✗ Төмен болса</span> — жарық көтерілмейді, төбе кадрға түседі</div>
+</div>
+<div class="a" data-a="4" data-x="11" style="left:1230px;top:180px;width:580px">
+ <div class="kick">5 аймақ</div>
+ ${[['5','Фотозал','35–40 м²','rgba(232,178,58,.5)'],['7','Подкаст','12–15 м²','rgba(46,110,115,.4)'],['8','Гримерка','≈ 8 м²','rgba(217,72,59,.3)'],['9','Ресепшн + қойма','≈ 8 м²','rgba(14,52,115,.25)'],['10','Дәретхана','міндетті','rgba(62,155,92,.35)']].map(([a,n,v,c],i)=>`<div data-a="${a}" data-an="left" class="row" style="height:92px;border-bottom:2px dashed rgba(31,28,24,.2);align-items:center"><div style="display:flex;gap:16px;align-items:center"><i style="display:block;width:30px;height:30px;border:3px solid #1f1c18;border-radius:6px;background:${c}"></i><div><div style="font-size:32px;font-weight:800">${n}</div></div></div><b style="font-size:30px">${v}</b></div>`).join('')}
+</div>
+<div class="a" data-a="11" style="left:1230px;top:180px;width:580px">
+ <div class="kick">электрика</div>
+ <div class="serif" style="font-size:120px"><span class="hl" data-a="12" data-an="hl">5–7 кВт</span></div>
+ <div class="mute" data-a="12" style="font-size:28px;font-weight:600;margin-top:6px">жарық + кондиционерлер бірге</div>
+ <div style="margin-top:30px;display:flex;flex-direction:column;gap:16px">
+  ${['жеке желі','сапалы автоматтар','жерге тұйықтау'].map((x,i)=>`<div data-a="13" data-d="${i*.35}" data-an="left"><span class="chip ok">✓ ${x}</span></div>`).join('')}
+ </div>
+ <div data-a="13" data-d="1.4" style="margin-top:34px"><span class="stamp">әйтпесе түсірілім ортасында сөнеді</span></div>
+</div>`;
+
+/* 2 photo equipment */
+function eq(a,t,s,p,o={}){return `<div class="card" data-a="${a}" data-an="pop" style="position:absolute;left:${o.x}px;top:${o.y}px;width:${o.w||555}px;height:118px;padding:16px 22px;${o.dash?'border-style:dashed;background:#f7f2e8;box-shadow:none;':''}"><div class="row" style="align-items:flex-start"><div><div style="font-size:30px;font-weight:800;line-height:1.1">${t}</div><div style="font-size:22px;font-weight:600;color:var(--mute);margin-top:8px">${s}</div></div><div class="price" style="font-size:30px;${o.dash?'color:var(--teal)':''}">${p}</div></div></div>`}
+S[2]=`
+${eq(2,'3 × Godox 400 Дж','импульстік моноблоктар','225 000 ₸',{x:110,y:170})}
+${eq(3,'Синхронизатор','радио, камераға','25 000 ₸',{x:695,y:170})}
+${eq(4,'Октобокс 120 см','жұмсақ портрет','≈ 45 000 ₸',{x:110,y:304})}
+${eq(5,'2 × стрипбокс','контур, фоннан бөлу','≈ 50 000 ₸',{x:695,y:304})}
+${eq(6,'Параболик + тарелка','бьюти','≈ 65 000 ₸',{x:110,y:438})}
+${eq(7,'Стойка + журавль','соталар, бекіту','≈ 50 000 ₸',{x:695,y:438})}
+${eq(10,'Ілу жүйесі + 4 фон','<span style="display:inline-flex;gap:8px;vertical-align:middle">'+['#fff','#9a9a96','#1f1c18','#D9483B'].map(c=>`<i style="display:inline-block;width:34px;height:22px;border:2.5px solid #1f1c18;border-radius:4px;background:${c}"></i>`).join('')+'</span>','145 000 ₸',{x:110,y:572})}
+${eq(12,'Циклорама — кейін','келесі қадам · деңгей ↑','+500 000 ₸',{x:695,y:572,dash:1})}
+${eq(13,'Реквизит','кресло · пуф · драпировка · жарықты айна · отпариватель','250 000 ₸',{x:110,y:706,w:1140})}
+<div class="a" data-a="1" style="left:1340px;top:170px"><span class="chip y">⚡ Негізі — импульстік жарық</span></div>
+<div class="a card" data-a="2" data-an="pop" style="left:1340px;top:270px;width:470px;padding:24px 28px">
+ <div class="kick">фотозал барлығы</div>
+ <div class="serif run" data-steps="2:225000,3:250000,8:460000,11:605000,14:855000" style="font-size:84px;margin-top:6px">0</div>
+ <div style="font-size:26px;font-weight:700;margin-top:4px">теңге</div>
+ <div style="margin-top:18px;font-size:25px;font-weight:700;line-height:1.9">
+  <div data-a="8" class="row"><span>Жарық + насадка</span><span>460 000</span></div>
+  <div data-a="11" class="row"><span>Фон жүйесі</span><span>145 000</span></div>
+  <div data-a="14" class="row"><span>Реквизит</span><span>250 000</span></div>
+  <div data-a="12" class="row teal"><span>Циклорама — кейін</span><span>+500 000</span></div>
+ </div>
+</div>`;
+
+/* 3 lighting */
+const BG3=`<rect x="300" y="40" width="420" height="22" fill="#fff" stroke="#1f1c18" stroke-width="4"/>`;
+S[3]=`
+<div class="a" data-a="0" data-x="2" style="left:0;top:300px;width:1920px;text-align:center">
+ <div style="display:flex;gap:40px;justify-content:center">${['01 Портрет','02 Ақ фон','03 Бьюти'].map((x,i)=>`<span class="chip" data-a="0" data-d="${.4+i*.3}" data-an="pop" style="font-size:44px;padding:20px 36px">${x}</span>`).join('')}</div>
+ <div class="serif" data-a="1" style="font-size:120px;margin-top:70px">≈ <span class="hl" data-a="1" data-d=".4" data-an="hl">90%</span> түсірілім</div>
+</div>
+<div class="a" data-a="2" data-x="6" style="left:0;top:0;width:1920px;height:1080px">
+ <svg class="a" style="left:110px;top:150px;width:1020px;height:740px" viewBox="0 0 1020 740">${DEFS}
+  ${BG3}${lab(510,96,'фон',{c:'#6d655a'})}
+  <g data-a="3" data-an="fade">${cone(330,480,510,330,90)}</g>
+  <g data-a="5" data-an="fade">${cone(720,150,520,320,40,'46,110,115',.5)}</g>
+  ${person(510,330,90)}${lab(600,336,'модель',{a:'start'})}
+  ${fix('cam',510,640,510,330)}${lab(510,700,'камера')}
+  <g data-a="3" data-an="pop">${fix('octa',330,480,510,330)}${lab(240,560,'октобокс · 45°',{s:24,w:800})}</g>
+  <g data-a="4" data-an="pop">${fix('refl',700,480,510,330)}${lab(780,560,'отражатель',{s:24,w:800})}</g>
+  <g data-a="5" data-an="pop">${fix('strip',720,150,520,320)}${lab(790,130,'стрипбокс',{s:24,w:800,a:'start'})}</g>
+  <g data-a="3" data-an="fade"><path d="M510,640 L510,520" stroke="#6d655a" stroke-width="2" stroke-dasharray="6 6"/><path d="M420,330 A90,90 0 0 1 446,394" fill="none" stroke="#D9483B" stroke-width="4"/>${lab(440,300,'45°',{c:'#D9483B',s:26,w:800})}</g>
+ </svg>
+ <div class="a" style="left:1200px;top:180px;width:610px">
+  <div class="kick">схема 01</div><div class="serif" style="font-size:64px;margin:6px 0 26px">Классикалық портрет</div>
+  ${[['3','<b>Негізгі — октобокс</b>: 45°, көзден сәл жоғары'],['4','<b>Қарсы — отражатель</b>: көлеңкені жұмсартады'],['5','<b>Артта — стрипбокс</b>: шаш пен иықты фоннан бөледі']].map(([a,x])=>`<div data-a="${a}" data-an="left" style="font-size:29px;font-weight:600;line-height:1.3;padding:16px 0;border-bottom:2px dashed rgba(31,28,24,.2)">${x}</div>`).join('')}
+ </div>
+</div>
+<div class="a" data-a="6" data-x="10" style="left:0;top:0;width:1920px;height:1080px">
+ <svg class="a" style="left:110px;top:150px;width:1020px;height:740px" viewBox="0 0 1020 740">${DEFS}
+  <g data-a="7" data-an="fade">${cone(250,280,420,60,110,'255,255,255',.95)}${cone(770,280,600,60,110,'255,255,255',.95)}</g>
+  <rect x="200" y="40" width="620" height="26" fill="#fff" stroke="#1f1c18" stroke-width="4"/>${lab(510,30,'АҚ ФОН',{s:22,w:800})}
+  <g data-a="7" data-an="pop">${fix('strip',250,280,420,60,1.3)}${fix('strip',770,280,600,60,1.3)}${lab(190,330,'фонға · 45°',{s:22,w:800})}${lab(830,330,'фонға · 45°',{s:22,w:800})}</g>
+  ${person(510,360,90)}${lab(600,366,'модель',{a:'start'})}
+  ${fix('cam',510,650,510,360)}${lab(510,710,'камера')}
+  <g data-a="9" data-an="fade">${dim(380,66,380,360,'',0)}${lab(370,220,'2–3 м',{a:'end',c:'#D9483B',s:26,w:800})}</g>
+ </svg>
+ <div class="a" style="left:1200px;top:180px;width:610px">
+  <div class="kick">схема 02</div><div class="serif" style="font-size:64px;margin:6px 0 4px">Таза ақ фон</div><div class="mute" style="font-size:26px;font-weight:600;margin-bottom:20px">каталог пен жарнама</div>
+  ${[['7','<b>2 жарық — тек фонға</b>, екі жақтан 45°'],['8','Фон модельден <span class="hl" data-a="8" data-d=".4" data-an="hl"><b>1–1,5 стоп</b></span> жарық'],['9','<b>Модель фоннан 2–3 м</b>: шағылыс пен көлеңке жоқ']].map(([a,x])=>`<div data-a="${a}" data-an="left" style="font-size:29px;font-weight:600;line-height:1.3;padding:16px 0;border-bottom:2px dashed rgba(31,28,24,.2)">${x}</div>`).join('')}
+ </div>
+</div>
+<div class="a" data-a="10" data-x="14" style="left:0;top:0;width:1920px;height:1080px">
+ <svg class="a" style="left:110px;top:150px;width:1020px;height:740px" viewBox="0 0 1020 740">${DEFS}
+  ${lab(510,40,'бүйірден көрініс',{c:'#6d655a'})}
+  <g data-a="11" data-an="fade">${cone(420,170,600,330,70)}</g>
+  <g data-a="12" data-an="fade">${cone(430,560,600,380,55,'232,178,58',.3)}</g>
+  <path d="M640,300 C640,240 700,220 740,240 C790,262 790,340 760,380 L760,420 C800,430 860,460 880,560 L560,560 C580,470 640,440 690,420 L690,400 C660,400 630,390 628,370 L606,352 L626,340 C622,326 630,312 640,300 Z" fill="#f3d2b5" stroke="#1f1c18" stroke-width="5"/>
+  <path d="M640,300 C650,230 760,210 790,280 C800,310 790,350 780,370 C770,330 740,290 640,300 Z" fill="#1f1c18"/>
+  <circle cx="650" cy="322" r="5" fill="#1f1c18"/>
+  <g data-a="11" data-an="pop">${fix('head',420,170,600,330,1.2)}${lab(330,110,'параболик / тарелка',{s:24,w:800})}</g>
+  <g data-a="12" data-an="pop">${fix('refl',430,560,600,380,1.1)}${lab(360,640,'отражатель',{s:24,w:800})}</g>
+  ${fix('cam',250,350,640,330)}${lab(230,420,'камера')}
+  <g data-a="13" data-an="pop"><circle cx="654" cy="318" r="12" fill="none" stroke="#E8B23A" stroke-width="4"/>${lab(560,250,'блик',{c:'#D9483B',s:24,w:800,a:'end'})}</g>
+ </svg>
+ <div class="a" style="left:1200px;top:180px;width:610px">
+  <div class="kick">схема 03</div><div class="serif" style="font-size:64px;margin:6px 0 26px">Бьюти «ракушка»</div>
+  ${[['11','<b>Параболик / тарелка</b> — жоғарыда, бет алдында, төмен қаратып'],['12','<b>Астында</b> — отражатель не әлсіз 2-жарық'],['13','<span class="hl" data-a="13" data-d=".4" data-an="hl"><b>Тегіс тері + көздегі жылтыр</b></span>']].map(([a,x])=>`<div data-a="${a}" data-an="left" style="font-size:29px;font-weight:600;line-height:1.3;padding:16px 0;border-bottom:2px dashed rgba(31,28,24,.2)">${x}</div>`).join('')}
+ </div>
+</div>
+<div class="a" data-a="14" style="left:0;top:220px;width:1920px;text-align:center">
+ <div class="kick">барлық схемаға ереже</div>
+ <div class="serif" style="font-size:100px;margin-top:14px">Кадрда жарықтың <span class="hl" data-a="14" data-d=".6" data-an="hl">бір ғана</span> түрі</div>
+ <div style="display:flex;gap:40px;justify-content:center;margin-top:70px">
+  <span class="chip ok" data-a="15" data-an="pop" style="font-size:40px">✓ Импульс</span>
+  <span class="chip no" data-a="15" data-d=".4" data-an="pop" style="font-size:40px">✗ Жылы шам</span>
+  <span class="chip no" data-a="15" data-d=".8" data-an="pop" style="font-size:40px">✗ Терезе</span>
+ </div>
+ <div data-a="15" data-d="1.6" style="margin-top:60px"><span class="stamp" style="font-size:40px">араластырсаң — терінің түсі бұзылады</span></div>
+</div>`;
+
+/* 4 podcast */
+function pc(a,t,s,p,y,o={}){return `<div class="card" data-a="${a}" data-an="pop" style="position:absolute;left:110px;top:${y}px;width:940px;height:118px;padding:16px 24px;${o.bad?'background:#F9DCD6;':''}"><div class="row" style="align-items:flex-start"><div><div style="font-size:31px;font-weight:800">${t}</div><div style="font-size:23px;font-weight:600;color:var(--mute);margin-top:8px">${s}</div></div><div class="price" style="font-size:31px" ${o.pa?`data-a="${o.pa}"`:''}>${p}</div></div></div>`}
+S[4]=`
+<div class="a" data-a="0" data-x="3" style="left:0;top:250px;width:1920px;text-align:center">
+ <div class="kick">ең бастысы</div>
+ <div class="serif" data-a="1" style="font-size:150px;margin-top:10px"><span class="hl" data-a="1" data-d=".5" data-an="hl">Дыбыс</span> &gt; сурет</div>
+ <div data-a="2" style="font-size:44px;font-weight:700;margin-top:60px">Нашар суретті — <span class="green">көреді</span>. &nbsp; Нашар дыбысты — <span class="red">өшіреді</span>.</div>
+</div>
+<div class="a card" data-a="3" data-an="pop" style="left:1430px;top:140px;width:380px;padding:16px 22px;background:var(--hl)">
+ <div class="kick" style="color:var(--ink)">подкаст барлығы</div>
+ <div class="serif run" data-steps="4:165000,6:545000,8:780000,10:1770000,14:2080000,18:2360000,19:2760000" style="font-size:62px">0</div>
+</div>
+<div class="a" data-a="3" data-x="9" style="left:0;top:0;width:1920px;height:1080px">
+ ${pc(3,'Динамикалық микрофон','Rode PodMic не ұқсас','3 × ≈ 165 000 ₸',170,{pa:4})}
+ ${pc(5,'✗ Конденсаторлық','қарапайым бөлмеде жаңғырық пен көше шуын жазады','',304,{bad:1})}
+ ${pc(6,'RODECaster Pro II','әр микрофон — жеке жол','≈ 380 000 ₸',438)}
+ ${pc(7,'Пантограф · құлаққап · кабель','3 қонаққа','≈ 235 000 ₸',572)}
+ <div class="a" data-a="8" style="left:1140px;top:430px;width:680px">
+  <div class="kick">бүкіл дыбыс</div>
+  <div class="serif" style="font-size:110px"><span class="hl" data-a="8" data-d=".4" data-an="hl">≈ 780 000 ₸</span></div>
+ </div>
+</div>
+<div class="a" data-a="9" data-x="15" style="left:0;top:0;width:1920px;height:1080px">
+ <svg class="a" style="left:110px;top:150px;width:1000px;height:740px" viewBox="0 0 1000 740">${DEFS}
+  <rect x="20" y="20" width="960" height="700" fill="rgba(46,110,115,.08)" stroke="#1f1c18" stroke-width="6"/>
+  <g data-a="13" data-an="fade">${[[200,'217,72,59'],[500,'46,110,115'],[800,'232,178,58']].map(([x,c])=>`<defs><radialGradient id="rg${x}"><stop offset="0" stop-color="rgb(${c})" stop-opacity=".75"/><stop offset="1" stop-color="rgb(${c})" stop-opacity="0"/></radialGradient></defs><ellipse cx="${x}" cy="44" rx="120" ry="60" fill="url(#rg${x})"/><rect x="${x-50}" y="32" width="100" height="14" rx="7" fill="rgb(${c})" stroke="#1f1c18" stroke-width="3"/>`).join('')}${lab(500,100,'RGB-түтікшелер',{s:22,w:800})}</g>
+  <g data-a="9" data-an="fade">${cone(500,640,500,260,250,'31,28,24',.12)}</g>
+  <g data-a="10" data-an="fade">${cone(200,600,700,250,70,'31,28,24',.14)}${cone(800,600,300,250,70,'31,28,24',.14)}</g>
+  <g data-a="12" data-an="fade">${cone(120,420,300,250,60)}${cone(500,470,500,230,50,'232,178,58',.45)}${cone(880,420,700,250,60)}</g>
+  <path d="M220,330 Q500,400 780,330 L780,380 Q500,450 220,380 Z" fill="#c9a67a" stroke="#1f1c18" stroke-width="4"/>
+  ${person(300,250,90)}${person(500,230,90)}${person(700,250,90)}
+  ${[300,500,700].map(x=>`<circle cx="${x}" cy="${x==500?295:315}" r="9" fill="#1f1c18"/>`).join('')}
+  <g data-a="12" data-an="pop">${fix('soft',120,420,300,250)}${fix('soft',500,470,500,230,.9)}${fix('soft',880,420,700,250)}</g>
+  <g data-a="9" data-an="pop">${fix('cam',500,640,500,260)}${lab(500,700,'жалпы план',{s:22,w:800})}</g>
+  <g data-a="10" data-an="pop">${fix('cam',200,600,700,250)}${fix('cam',800,600,300,250)}${lab(200,670,'ірі план',{s:22,w:800})}${lab(800,670,'ірі план',{s:22,w:800})}</g>
+ </svg>
+ <div class="a" style="left:1180px;top:290px;width:630px">
+  ${[['9','<b>3 ракурс</b>: жалпы + 2 ірі план'],['10','<b>2 × Sony ZV-E10 II</b> + қуат + штатив <b class="price">≈ 990 000 ₸</b>'],['11','3-камера — <span class="hl" data-a="11" data-d=".3" data-an="hl"><b>өзіңдікі</b></span>'],['12','<b>Әр қонаққа софтбокс</b>: алдынан-бүйірден, 45°, көзден сәл жоғары'],['13','<b>Артта RGB</b> — тереңдік + фирмалық түс'],['14','Бүкіл жарық <b class="price">≈ 310 000 ₸</b>']].map(([a,x])=>`<div data-a="${a}" data-an="left" style="font-size:26px;font-weight:600;line-height:1.28;padding:11px 0;border-bottom:2px dashed rgba(31,28,24,.2)">${x}</div>`).join('')}
+ </div>
+</div>
+<div class="a" data-a="15" data-x="20" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a serif" style="left:110px;top:150px;font-size:66px;width:1250px">Акустика: <span class="hl" data-a="16" data-an="hl">екі түрлі</span> ұғым</div>
+ <div class="a card" data-a="16" data-an="pop" style="left:110px;top:270px;width:830px;height:440px;padding:26px 30px">
+  <div class="kick">жұту</div><div style="font-size:34px;font-weight:800;margin-top:6px">поролон · панель · кілем</div>
+  <svg viewBox="0 0 760 170" style="width:100%;height:170px;margin-top:10px"><rect x="10" y="10" width="740" height="150" fill="none" stroke="#1f1c18" stroke-width="5"/>${[0,1,2,3,4,5,6,7,8,9,10,11].map(i=>`<polygon points="${10+i*62},10 ${41+i*62},34 ${72+i*62},10" fill="#2E6E73" opacity=".55"/><polygon points="${10+i*62},160 ${41+i*62},136 ${72+i*62},160" fill="#2E6E73" opacity=".55"/>`).join('')}<path d="M80,85 L220,40 L360,120 L480,60" fill="none" stroke="#D9483B" stroke-width="5" stroke-dasharray="12 8"/>${lab(560,94,'жаңғырық ↓',{a:'start',c:'#D9483B',s:26,w:800})}</svg>
+  <div style="font-size:28px;font-weight:700;margin-top:10px">бөлме <span class="hl" data-a="16" data-d=".6" data-an="hl">ІШІНДЕГІ</span> жаңғырықты кетіреді</div>
+  <div class="red" style="font-size:26px;font-weight:800;margin-top:12px">✗ көше шуынан құтқармайды</div>
+ </div>
+ <div class="a card" data-a="17" data-an="pop" style="left:980px;top:270px;width:830px;height:440px;padding:26px 30px">
+  <div class="kick">оқшаулау</div><div style="font-size:34px;font-weight:800;margin-top:6px">тығыз есік · тығыздағыш · көшеге терезе жоқ</div>
+  <svg viewBox="0 0 760 170" style="width:100%;height:170px;margin-top:10px"><path d="M20,85 q30,-40 60,0 t60,0 t60,0 t60,0" fill="none" stroke="#D9483B" stroke-width="5"/>${lab(60,40,'шу',{c:'#D9483B',s:26,w:800})}<rect x="290" y="10" width="44" height="150" fill="#1f1c18"/><rect x="380" y="10" width="360" height="150" fill="none" stroke="#1f1c18" stroke-width="5"/>${lab(560,94,'тыныштық ✓',{c:'#3E9B5C',s:28,w:800})}</svg>
+  <div style="font-size:28px;font-weight:700;margin-top:10px"><span class="hl" data-a="17" data-d=".6" data-an="hl">СЫРТТАҒЫ</span> шудан қорғайды</div>
+ </div>
+ <div class="a" data-a="18" data-an="left" style="left:110px;top:760px"><span class="chip">Панель · кілем · бас-тұзақ &nbsp;<b>≈ 280 000 ₸</b></span></div>
+ <div class="a" data-a="19" data-an="left" style="left:980px;top:760px"><span class="chip">Жиһаз бен декор &nbsp;<b>≈ 400 000 ₸</b></span></div>
+</div>
+<div class="a" data-a="20" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a card" data-an="pop" data-a="20" style="left:160px;top:280px;width:760px;height:480px;padding:30px">
+  <div class="kick">микрофон</div>
+  <svg viewBox="0 0 700 260" style="width:100%;height:260px;margin-top:10px">${DEFS}<circle cx="140" cy="130" r="80" fill="#f3d2b5" stroke="#1f1c18" stroke-width="5"/><path d="M210,145 q14,8 0,16" stroke="#1f1c18" stroke-width="5" fill="none"/><rect x="440" y="95" width="160" height="70" rx="35" fill="#1f1c18"/>${dim(232,210,440,210,'5–10 см',-16)}</svg>
+  <div class="serif" style="font-size:56px;margin-top:10px">ауыздан <span class="hl" data-a="20" data-d=".6" data-an="hl">5–10 см</span></div>
+ </div>
+ <div class="a card" data-an="pop" data-a="21" style="left:1000px;top:280px;width:760px;height:480px;padding:30px">
+  <div class="kick">жазба кезінде</div>
+  <svg viewBox="0 0 700 260" style="width:100%;height:260px;margin-top:10px"><rect x="170" y="60" width="360" height="110" rx="14" fill="#fff" stroke="#1f1c18" stroke-width="5"/><line x1="200" y1="140" x2="500" y2="140" stroke="#1f1c18" stroke-width="4"/><path d="M220,200 q20,20 0,40 M300,200 q20,20 0,40 M380,200 q20,20 0,40 M460,200 q20,20 0,40" stroke="#6d655a" stroke-width="4" fill="none"/><line x1="140" y1="30" x2="560" y2="250" stroke="#D9483B" stroke-width="12" stroke-linecap="round"/></svg>
+  <div class="serif" style="font-size:56px;margin-top:10px">Кондиционер — <span class="red">OFF</span></div>
+ </div>
+</div>`;
+
+/* 5 extra zones */
+const Z=[['1','01','Киім прокаты','көйлек пен камзол: сырға салу, қыз ұзату, Наурыз','<path d="M35,8 L25,22 L12,26 L20,64 L50,64 L58,26 L45,22 Z" fill="#E8B23A" stroke="#1f1c18" stroke-width="4"/>'],['3','02','Визажист-серіктес','пайызға жұмыс істейді — клиент бәрін бір жерден алады','<ellipse cx="35" cy="34" rx="22" ry="28" fill="#fff" stroke="#1f1c18" stroke-width="4"/><path d="M52,10 L62,0" stroke="#D9483B" stroke-width="7" stroke-linecap="round"/>'],['4','03','Рилс контент-аймағы','неон · сақиналы жарық · штативтегі телефон — арзанырақ, блогер мен бизнеске','<circle cx="35" cy="30" r="24" fill="none" stroke="#E8B23A" stroke-width="7"/><rect x="27" y="18" width="16" height="26" rx="3" fill="#1f1c18"/><line x1="35" y1="54" x2="35" y2="70" stroke="#1f1c18" stroke-width="4"/>'],['5','04','Мерекелік мини-сессия','20 минут · дайын сет · бір күнде клиент ағыны','<rect x="8" y="14" width="54" height="50" rx="6" fill="#fff" stroke="#1f1c18" stroke-width="4"/><rect x="8" y="14" width="54" height="14" fill="#D9483B"/><text x="35" y="56" text-anchor="middle" font-size="22" font-weight="800">20′</text>']];
+S[5]=`
+<div class="a serif" data-a="0" style="left:110px;top:160px;width:1700px;font-size:76px">Табысты <span class="hl" data-a="0" data-d=".8" data-an="hl">тек сағаттан емес</span> табу</div>
+${Z.map(([a,n,t,s,ic],i)=>`<div class="a card" data-a="${a}" data-an="pop" style="left:${110+i*435}px;top:330px;width:405px;height:430px;padding:28px 26px">
+ <div class="row" style="align-items:flex-start"><b class="serif" style="font-size:64px;color:var(--red)">${n}</b><svg class="ic" viewBox="0 0 70 72">${ic}</svg></div>
+ <div style="font-size:36px;font-weight:800;line-height:1.1;margin-top:20px">${t}</div>
+ <div style="font-size:25px;font-weight:600;line-height:1.35;color:var(--mute);margin-top:16px">${s}</div>
+ ${i==0?'<div data-a="2" style="margin-top:22px;font-size:24px;font-weight:800;color:var(--teal);line-height:1.3">→ той тапсырыстарыңмен тікелей байланыс</div>':''}
+</div>`).join('')}`;
+
+/* 6 budget */
+const BR=[['1','Жөндеу + электрика',2.4],['2','Кондиционер × 2',0.5],['3','Фотозал',0.85],['4','Подкаст',2.76],['5','Маңдайша · депозит · жарнама',0.85]];
+S[6]=`
+<div class="a kick" data-a="0" style="left:110px;top:150px">бюджет · «оптимум» нұсқасы</div>
+${BR.map(([a,n,v],i)=>`<div class="a" data-a="${a}" style="left:110px;top:${200+i*96}px;width:1150px;height:80px;display:flex;align-items:center">
+ <div style="width:420px;font-size:29px;font-weight:800">${n}</div>
+ <div data-a="${a}" data-an="bar" style="height:46px;width:${v/2.76*520}px;background:${i==3?'var(--teal)':'var(--mus)'};border:3px solid #1f1c18;border-radius:6px;box-shadow:4px 5px 0 rgba(31,28,24,.85);transform-origin:left"></div>
+ <div style="margin-left:18px;font-size:30px;font-weight:800">${String(v).replace('.',',')} млн</div></div>`).join('')}
+<div class="a" data-a="6" style="left:110px;top:690px;width:1150px;border-top:4px solid #1f1c18;padding-top:14px;font-size:36px;font-weight:800" >Барлығы <span class="hl" data-a="6" data-d=".3" data-an="hl">≈ 7,37 млн ₸</span></div>
+<div class="a card" data-a="12" data-an="pop" style="left:110px;top:780px;width:1150px;padding:16px 24px;background:#DDF2E2">
+ <div class="row"><div style="font-size:30px;font-weight:800">Үнемді нұсқа ≈ 5,6 млн <span class="mute">+ қор 1,3</span></div></div>
+ <div style="font-size:23px;font-weight:600;margin-top:4px">өз камераң · косметикалық жөндеу · 1 кондиционер · қарапайым жиһаз</div>
+</div>
+<div class="a card" data-a="1" data-an="pop" style="left:1340px;top:150px;width:470px;padding:26px 28px">
+ <div class="kick">жинақталған сома</div>
+ <div class="serif run" data-m="1" data-steps="1:2.40,2:2.90,3:3.75,4:6.51,5:7.37,8:8.10,9:9.40" style="font-size:88px;margin-top:4px">0</div>
+ <div style="font-size:26px;font-weight:700">млн теңге</div>
+ <div style="margin-top:20px;font-size:25px;font-weight:700;line-height:1.5">
+  <div data-a="7" class="row"><span>+10% күтпеген шығын</span><span>8,1</span></div>
+  <div data-a="9" class="row"><span>+ 3 айлық қор</span><span>1,3</span></div>
+  <div data-a="10" class="red" style="font-size:22px;margin-top:6px">онсыз алғашқы бос айлар жеп қояды</div>
+ </div>
+</div>
+<div class="a" data-a="11" style="left:1340px;top:640px;width:470px">
+ <div class="kick">толық бюджет</div>
+ <div class="serif" style="font-size:96px"><span class="hl" data-a="11" data-d=".3" data-an="hl">≈ 9,5 млн</span></div>
+</div>`;
+
+/* 7 finance */
+const PR=[['1','Фотозал жалдау','4 000 ₸ / сағ'],['2','Подкаст бөлмесі (операторсыз)','6 000 ₸ / сағ'],['3','Подкаст кілтімен: 3 камера, дыбыс, монтаж','35 000 ₸ / шығ.'],['4','Студия фотографымен фотосессия','25 000 ₸']];
+const FX=[['6','Жалдау 80 м² × 2 500','200 000'],['7','Коммуналдық','60 000'],['8','Жарнама','100 000'],['9','Қызмет + шығын материалы','40 000'],['10','Интернет + сервистер','20 000'],['11','Өзіңе жарналар','25 000']];
+const SC=[['15','Жаман','650 000','≈ 0','—','#F9DCD6',.26,0,''],['16','Шынайы','1 370 000','≈ 550 000','~15 ай','#fffdf8',.55,.49,''],['17','Жақсы','≈ 2 475 000','≈ 1 130 000','7–8 ай','#DDF2E2',1,1,'әкімшісімен']];
+S[7]=`
+<div class="a card" data-a="0" data-x="5" data-an="pop" style="left:360px;top:170px;width:1200px;padding:30px 40px">
+ <div class="kick">прайс · Жаркент</div>
+ ${PR.map(([a,n,p])=>`<div data-a="${a}" data-an="left" class="row" style="height:104px;border-bottom:2px dashed rgba(31,28,24,.2)"><span style="font-size:33px;font-weight:700">${n}</span><span class="price" style="font-size:40px">${p}</span></div>`).join('')}
+ <div data-a="1" data-d="1.2" class="mute" style="font-size:23px;font-weight:600;margin-top:16px">салыстыру үшін: Алматыда 4 800–8 000 ₸/сағ</div>
+</div>
+<div class="a" data-a="5" data-x="14" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a card" style="left:110px;top:160px;width:930px;padding:24px 32px" data-a="5" data-an="pop">
+  <div class="kick" style="margin-bottom:8px">тұрақты шығын / ай</div>
+  ${FX.map(([a,n,p])=>`<div data-a="${a}" data-an="left" class="row" style="height:72px;border-bottom:2px dashed rgba(31,28,24,.2)"><span style="font-size:29px;font-weight:700">${n}</span><span class="price" style="font-size:31px">${p}</span></div>`).join('')}
+  <div data-a="12" class="row" style="height:84px"><span style="font-size:34px;font-weight:800">Барлығы</span><span class="serif" style="font-size:52px"><span class="hl" data-a="12" data-d=".3" data-an="hl">≈ 445 000 ₸</span></span></div>
+  <div data-a="12" data-d=".8" class="red" style="font-size:23px;font-weight:700">әкімшісіз · әкімші ≈ +215 000</div>
+ </div>
+ <div class="a" data-a="13" style="left:1120px;top:170px;width:690px">
+  <div class="kick">өзгермелі шығын</div>
+  <div style="display:flex;flex-direction:column;gap:20px;margin-top:20px">
+   ${['Салық (оңайлатылған) ≈ 4%','Эквайринг — 1%','Фотографқа — фотосессияның 40%','Монтажерге — подкасттың 30%'].map((x,i)=>`<div data-a="13" data-d="${i*.6}" data-an="left"><span class="chip">${x}</span></div>`).join('')}
+  </div>
+ </div>
+</div>
+<div class="a" data-a="14" data-x="18" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a serif" style="left:110px;top:150px;font-size:66px">3 сценарий · ай сайын</div>
+ ${SC.map(([a,n,r,p,b,bg,rw,pw,note],i)=>`<div class="a card" data-a="${a}" data-an="pop" style="left:${110+i*580}px;top:270px;width:540px;height:580px;padding:26px 30px;background:${bg}">
+  <div class="serif" style="font-size:58px">${n}</div><div class="teal" style="font-size:22px;font-weight:800;height:28px">${note}</div>
+  <div class="kick" style="margin-top:16px;color:var(--mute)">түсім</div><div style="font-size:42px;font-weight:800">${r}</div>
+  <div data-a="${a}" data-an="bar" style="height:22px;width:${rw*470}px;background:var(--mus);border:2.5px solid #1f1c18;border-radius:4px;margin-top:8px;transform-origin:left"></div>
+  <div class="kick" style="margin-top:24px;color:var(--mute)">пайда</div><div style="font-size:42px;font-weight:800" class="${i==0?'red':'green'}">${p}</div>
+  <div data-a="${a}" data-d=".3" data-an="bar" style="height:22px;width:${Math.max(pw*470,4)}px;background:var(--green);border:2.5px solid #1f1c18;border-radius:4px;margin-top:8px;transform-origin:left"></div>
+  <div class="kick" style="margin-top:24px;color:var(--mute)">өзін ақтау</div><div class="serif" style="font-size:54px">${b}</div>
+ </div>`).join('')}
+</div>
+<div class="a" data-a="18" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a kick" style="left:110px;top:160px">шығынсыздық нүктесі</div>
+ <div class="a" data-a="19" style="left:110px;top:210px;font-size:46px;font-weight:800">445 000 ÷ (4 000 ₸ − 5%) ≈ <span class="hl" data-a="19" data-d=".8" data-an="hl">117 сағ / ай</span></div>
+ <div class="a" data-a="20" style="left:110px;top:330px;width:1700px">
+  <div class="row" style="font-size:24px;font-weight:700;color:var(--mute);width:1700px"><span>0</span><span>6 сағ</span><span>12 сағ / күн</span></div>
+  <div style="position:relative;height:70px;border:3px solid #1f1c18;border-radius:10px;background:#fff;margin-top:6px;overflow:hidden">
+   <div data-a="20" data-an="bar" style="position:absolute;left:0;top:0;bottom:0;width:${4/12*100}%;background:var(--red);transform-origin:left"></div>
+  </div>
+  <div style="font-size:38px;font-weight:800;margin-top:16px">≈ 4 сағат <span class="red">күн сайын</span></div>
+ </div>
+ <div class="a" data-a="21" style="left:1180px;top:480px"><span class="stamp" style="font-size:44px">Жаркент үшін — көп</span></div>
+ <div class="a card" data-a="22" data-an="pop" style="left:110px;top:640px;width:1700px;padding:28px 36px;background:var(--hl)">
+  <div class="serif" style="font-size:60px">Ақшаны сағаттық жалдау емес — <u>сенің қызметтерің</u> табады</div>
+ </div>
+</div>`;
+
+/* 8 risks */
+const RK=[[1,'Нарық шағын','≈ 50 мың тұрғын — студия сағатына төлейтіндер аз. Өз тапсырысың болмаса — студия бос.','Алдымен — өз тапсырыс ағының',''],
+[4,'Маусымдылық','Шың: тойлар, Наурыз, бітіру, Жаңа жыл. Қаңтар–ақпан — құлдырау.','3 айлық қор — дәл осыған','season'],
+[8,'Жалдау шарты','2,5 млн — бөтеннің бөлмесін жөндеуге. Иесі бағаны көтерсе не шығарса — ақша соның қолында.','Шарт 2–3 жыл · бекітілген баға · ұзарту құқығы',''],
+[12,'Бөлменің өзі','','Қол қоймас бұрын бәрін тексер','check'],
+[14,'Дыбыс','Жұқа қабырға не кафе жанында = әр шығарылымда ақау.','Подкастты фотозал мен көшеден алыс қой',''],
+[16,'Бүліну мен кір','Ақ фон кірлейді · стойка құлайды · техника бұзылады.','Ережелер · бахила · құм қаптар · жауапкершілік шарты',''],
+[19,'Келмей қалу','','Алдын ала төлем 50% · бас тарту — 24 сағат бұрын','noshow'],
+[21,'Подкаст өзін сатпайды','Клиент жаза алмайды: оператор керек, ал монтаж — сенің уақытың.','Аптасына неше шығарылым монтаждайтыныңды есепте',''],
+[24,'Сенің уақытың','Сен видеографсың. Әкімші болып отырсаң — түсірмейсің, негізгі табысыңды жоғалтасың.','Әкімшіні фотозал пайдаға шыққанда ал',''],
+[27,'Валюта бағамы','Техника импорттық, қымбаттайды. Шағын қалада студия бағасын көтеру қиын.','Бағаға қор қос · техниканы алдын ала ал','']];
+function rkExtra(k){
+ if(k==='season'){const H=[.2,.15,.8,.5,.55,.8,.5,.85,.9,.6,.45,.9],M=['Қ','А','Н','С','М','М','Ш','Т','Қ','Қ','Қ','Ж'];return `<div style="display:flex;align-items:flex-end;gap:14px;height:200px;margin-top:20px">${H.map((h,i)=>`<div style="text-align:center"><div data-a="5" data-d="${i*.06}" data-an="barv" style="width:62px;height:${h*170}px;background:${i<2?'var(--red)':'var(--mus)'};border:2.5px solid #1f1c18;border-radius:4px;transform-origin:bottom"></div><div style="font-size:20px;font-weight:800;margin-top:4px">${M[i]}</div></div>`).join('')}</div>`}
+ if(k==='check') return `<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">${['аласа төбе','бағандар','шулы көшеге терезе','әлсіз электрика'].map((x,i)=>`<span class="chip no" data-a="12" data-d="${.3+i*.35}" data-an="pop">✗ ${x}</span>`).join('')}</div>`;
+ if(k==='noshow') return `<div style="display:flex;gap:16px;margin-top:20px">${[0,1,2,3,4].map(i=>`<div data-a="20" data-d="${i*.2}" data-an="pop" style="width:120px;height:90px;border:3px solid #1f1c18;border-radius:10px;background:${i==4?'#F9DCD6':'#fff'};display:grid;place-items:center;font-size:40px;font-weight:800;color:var(--red)">${i==4?'✗':''}</div>`).join('')}</div><div style="font-size:30px;font-weight:800;margin-top:16px">әр <span class="red">5-сағат</span> жоғалады</div>`;
+ return '';
+}
+S[8]=`
+<div class="a" style="left:110px;top:160px;width:500px" data-a="0">
+ ${RK.map(([a,t],i)=>`<div data-a="0" data-d="${.2+i*.1}" data-an="left" style="height:68px;display:flex;align-items:center;gap:14px;border-bottom:2px dashed rgba(31,28,24,.18)"><div data-hl="${a},${i<9?RK[i+1][0]:99}" style="display:flex;align-items:center;gap:14px;font-size:27px;font-weight:800"><b style="font-family:'Source Serif 4';color:var(--red);width:44px">${String(i+1).padStart(2,'0')}</b>${t}</div></div>`).join('')}
+</div>
+<div class="a" data-a="0" data-x="1" style="left:660px;top:330px;width:1150px">
+ <div class="serif" style="font-size:96px">Студияларды жиі <span class="hl" data-a="0" data-d=".6" data-an="hl">құртатын</span> қателіктер</div>
+</div>
+${RK.map(([a,t,b,f,k],i)=>`<div class="a card" data-a="${a}" ${i<9?`data-x="${RK[i+1][0]}"`:''} data-an="pop" style="left:660px;top:160px;width:1150px;height:700px;padding:36px 44px">
+ <div class="row" style="align-items:flex-start"><div class="serif" style="font-size:130px;color:var(--red);line-height:.9">${String(i+1).padStart(2,'0')}</div><div class="kick" style="color:var(--red)">тәуекел</div></div>
+ <div class="serif" style="font-size:72px;margin-top:10px">${t}</div>
+ ${b?`<div style="font-size:31px;font-weight:600;line-height:1.35;margin-top:20px;max-width:1040px">${b}</div>`:''}
+ ${rkExtra(k)}
+ <div data-a="${a+(i==9?1:1)}" data-an="left" style="position:absolute;left:44px;right:44px;bottom:36px;background:#DDF2E2;border:3px solid #1f1c18;border-radius:12px;padding:16px 24px"><div class="kick" style="color:var(--green);font-size:22px">не істеу керек</div><div style="font-size:31px;font-weight:800;margin-top:4px">${f}</div></div>
+</div>`).join('')}`;
+
+/* 9 verdict */
+const CND=[['2','Өз тапсырыс ағының бар','студия — той, контент және клиент подкасттарына база'],['3','Жалдау ≤ 200 000 ₸','шарт 2–3 жыл · төбе ≥ 3 м'],['4','Үнемді нұсқадан баста','подкаст — фотозал пайдаға шыққанда']];
+const PL=[['6','І ай','шарт · жөндеу · электрика · акустика'],['7','ІІ ай','жарық · фон · сынақ түсірілім · портфолио · бизнеске тегін сынақ подкаст'],['8','ІІІ ай','ашылу · мерекелік мини-сессия · онлайн-жазылу · 1-күннен алдын ала төлем']];
+S[9]=`
+<div class="a" data-a="0" data-x="5" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a kick" style="left:110px;top:160px">қорытынды</div>
+ <div class="a serif" data-a="1" style="left:110px;top:200px;font-size:84px;width:1700px">Ашуға тұрарлық — <span class="hl" data-a="1" data-d=".6" data-an="hl">тек 3 шартпен</span></div>
+ ${CND.map(([a,t,s],i)=>`<div class="a card" data-a="${a}" data-an="pop" style="left:${110+i*580}px;top:400px;width:540px;height:400px;padding:30px">
+  <div style="width:84px;height:84px;border-radius:50%;background:var(--green);border:4px solid #1f1c18;display:grid;place-items:center;color:#fff;font-size:50px;font-weight:800">✓</div>
+  <div style="font-size:40px;font-weight:800;line-height:1.1;margin-top:24px">${t}</div>
+  <div style="font-size:27px;font-weight:600;line-height:1.35;color:var(--mute);margin-top:16px">${s}</div></div>`).join('')}
+</div>
+<div class="a" data-a="5" data-x="9" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a serif" style="left:110px;top:160px;font-size:84px">90 күндік <span class="hl" data-a="5" data-d=".5" data-an="hl">жоспар</span></div>
+ <div class="a" data-a="6" data-an="bar" style="left:110px;top:372px;width:1700px;height:8px;background:#1f1c18;transform-origin:left"></div>
+ ${PL.map(([a,t,s],i)=>`<div class="a" data-a="${a}" data-an="pop" style="left:${110+i*580}px;top:340px;width:540px">
+  <div style="width:72px;height:72px;border-radius:50%;background:var(--mus);border:4px solid #1f1c18;display:grid;place-items:center;font-weight:800;font-size:26px">${i+1}</div>
+  <div class="card" style="margin-top:24px;padding:26px;height:380px"><div class="serif" style="font-size:56px;color:var(--red)">${t}</div><div style="font-size:30px;font-weight:700;line-height:1.4;margin-top:14px">${s.split(' · ').map(x=>'• '+x).join('<br>')}</div></div></div>`).join('')}
+</div>
+<div class="a" data-a="9" style="left:0;top:0;width:1920px;height:1080px">
+ <div class="a" style="left:0;width:1920px;top:200px;text-align:center"><span class="stamp" style="font-size:46px">бір шарт орындалмаса — күте тұр</span></div>
+ <div class="a serif" data-a="10" style="left:160px;top:400px;width:1600px;text-align:center;font-size:84px">Студия — әдемі бөлме туралы емес.</div>
+ <div class="a serif" data-a="11" style="left:160px;top:540px;width:1600px;text-align:center;font-size:84px">Ол — оны <span class="hl" data-a="11" data-d=".8" data-an="hl">күн сайын кім толтыратыны</span> туралы.</div>
+</div>`;
+
+const root=$('root');
+S.forEach((h,i)=>{const d=document.createElement('div');d.className='sc';d.dataset.ch=i;d.innerHTML=h;root.appendChild(d)});
+$('prog').innerHTML=[...Array(9)].map(()=>'<i></i>').join('');
+
+/* ---------- init timings ---------- */
+const cue=(ch,k)=>{const s=CHS[ch].sents;return k>=s.length? (ch<9?CHS[ch+1].t0:TM.total):s[k].t};
+const ELS=[];
+document.querySelectorAll('.sc').forEach(sc=>{
+  const ch=+sc.dataset.ch;
+  sc._in=CHS[ch].vo-.5; sc._out= ch<9? CHS[ch+1].t0 : TM.total-1.2;
+  sc.querySelectorAll('[data-a]').forEach(el=>{
+    el._a=cue(ch,+el.dataset.a)+(+el.dataset.d||0)-.12;
+    if(el.dataset.x!=null) el._x=cue(ch,+el.dataset.x)-.5;
+    el._an=el.dataset.an||'up';
+    if(el._an==='draw'){ el._len=el.getTotalLength?el.getTotalLength():1000; el.style.strokeDasharray=el._len; }
+    el._j=Math.floor(Math.random()*1e6);
+    ELS.push(el);
+  });
+  sc.querySelectorAll('.run').forEach(el=>{el._steps=el.dataset.steps.split(',').map(s=>{const [k,v]=s.split(':');return [cue(ch,+k),+v]})});
+  sc.querySelectorAll('[data-hl]').forEach(el=>{const [a,b]=el.dataset.hl.split(',').map(Number);el._h=[cue(ch,a)-.15,b>=99?1e9:cue(ch,b)-.3]});
+});
+/* subtitles */
+const CAP=[];
+CHS.forEach(c=>c.sents.forEach(s=>{
+  const parts=s.x.split(/(?<=[,:;—])\s+/); const ch=[];let cur='';
+  parts.forEach(p=>{ if((cur+' '+p).trim().length>68 && cur){ch.push(cur);cur=p}else cur=(cur?cur+' ':'')+p}); if(cur)ch.push(cur);
+  const tot=ch.reduce((a,b)=>a+b.length,0); let t=s.t;
+  ch.forEach((x,i)=>{const d=(s.e-s.t)*x.length/tot; CAP.push({a:t,b:i==ch.length-1?s.e+.25:t+d,x}); t+=d;});
+}));
+for(let i=0;i<CAP.length-1;i++){ if(CAP[i+1].a-CAP[i].b<.5) CAP[i].b=Math.min(CAP[i].b+.5,CAP[i+1].a); }
+
+const env=(t,a,b,f=.5)=>cl((t-a)/f)*cl((b-t)/f);
+let lastCap=-1;
+window.render=function(t){
+  const FR=Math.floor(t*12);
+  // chapters
+  document.querySelectorAll('.sc').forEach(sc=>{const o=env(t,sc._in,sc._out,.45); sc.style.opacity=o; sc.style.display=o>0?'block':'none';});
+  // chapter card
+  let ci=0; for(let i=0;i<CHS.length;i++) if(t>=CHS[i].t0) ci=i;
+  const C=CHS[ci], cc=$('cc'); const co=ci==0? env(t,-1,C.vo-.2,.4) : env(t,C.t0,C.vo-.15,.35);
+  cc.style.opacity=co; cc.style.display=co>0?'block':'none';
+  if(co>0){
+    cc.querySelector('.num').textContent= ci==0?'':String(ci).padStart(2,'0');
+    cc.querySelector('.tt').innerHTML= ci==0?'Фотостудия<br>+ подкаст':T[ci];
+    cc.querySelector('.tt').style.top= ci==0?'300px':'540px';
+    cc.querySelector('.sb').textContent= ci==0?'Жаркент · 2026 · толық талдау':SB[ci];
+    cc.querySelector('.sb').style.top= ci==0?'560px':'700px';
+    const k=eo((t-(ci==0?0:C.t0))/.6);
+    cc.querySelector('.num').style.transform=`translateY(${(1-k)*40}px) rotate(${(rnd(FR,1)-.5)*1}deg)`;
+    cc.querySelector('.tt').style.transform=`translateY(${(1-eo((t-(ci==0?0.1:C.t0+.15))/.6))*40}px)`;
+    cc.querySelector('.tt').style.opacity=eo((t-(ci==0?0.1:C.t0+.15))/.5);
+    cc.querySelector('.sb').style.opacity=eo((t-(ci==0?0.4:C.t0+.5))/.5);
+  }
+  // header
+  $('hd').textContent= ci==0?'Талдау · Жаркент 2026':`${String(ci).padStart(2,'0')} · ${T[ci]}`;
+  $('prog').querySelectorAll('i').forEach((el,i)=>{el.style.background= i+1<ci?'#1f1c18': i+1==ci?'var(--mus)':'#fff'});
+  // elements
+  for(const el of ELS){
+    if(t<el._a-.05 && el._an!=='hl'){ if(el._an==='draw'){el.style.strokeDashoffset=el._len;} else el.style.opacity=0; continue;}
+    const p=cl((t-el._a)/.55), e=eo(p), q= el._x!=null? 1-cl((t-el._x)/.4):1;
+    const jit=(rnd(FR,el._j)-.5);
+    switch(el._an){
+      case 'up': el.style.opacity=e*q; el.style.transform=`translateY(${(1-e)*28}px)`; break;
+      case 'left': el.style.opacity=e*q; el.style.transform=`translateX(${(1-e)*-40}px)`; break;
+      case 'fade': el.style.opacity=e*q; break;
+      case 'pop': {const b=back(cl((t-el._a)/.45)); el.style.opacity=cl(p*2.5)*q; el.style.transform=`scale(${.85+.15*b}) rotate(${jit*.5}deg)`; break;}
+      case 'bar': {const k=eio(cl((t-el._a)/.9)); el.style.transform=`scaleX(${k})`; el.style.opacity=q; break;}
+      case 'barv': {const k=eio(cl((t-el._a)/.6)); el.style.transform=`scaleY(${k})`; el.style.opacity=q; break;}
+      case 'draw': {const k=eio(cl((t-el._a)/1.1)); el.style.strokeDashoffset=el._len*(1-k); el.style.opacity=q; break;}
+      case 'hl': {const k=eio(cl((t-el._a)/.5)); el.style.backgroundSize=`${k*100}% 100%`; break;}
+    }
+  }
+  document.querySelectorAll('.run').forEach(el=>{
+    let v=0,pv=0,ts=-1; for(const [tt,val] of el._steps){ if(t>=tt-.1){pv=v;v=val;ts=tt;} }
+    const k= ts<0?1:eio(cl((t-ts+.1)/.9)); const x=pv+(v-pv)*k;
+    el.textContent= el.dataset.m? x.toFixed(2).replace('.',','): fmt(x);
+  });
+  document.querySelectorAll('[data-hl]').forEach(el=>{const [a,b]=el._h; const h=cl((t-a)/.3)*cl((b-t)/.3); el.style.opacity=.38+.62*h; el.style.transform=`translateX(${h*12}px)`; el.style.color=h>.5?'#1f1c18':''});
+  // subtitle
+  const s=$('sub'); let cur=null; for(const c of CAP){ if(t>=c.a && t<c.b){cur=c;break;} }
+  if(cur){ if(s._x!==cur.x){s.textContent=cur.x;s._x=cur.x;} s.style.opacity=cl((t-cur.a)/.12)*cl((cur.b-t)/.12);} else s.style.opacity=0;
+  const fo=cl((TM.total-t)/1.0); document.body.style.filter= fo<1?`brightness(${fo})`:'';
+};
+</script></body></html>
