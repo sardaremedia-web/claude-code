@@ -29,14 +29,14 @@ body{font-family:'Golos Text';color:var(--ink)}
 #tex{position:absolute;inset:0;z-index:3000;background:url(v6/paper.png);mix-blend-mode:multiply;opacity:.38;pointer-events:none}
 .el{opacity:0}
 </style><style>
-#k1,#t1,#z1,#cap{display:none!important}
-#st1{top:930px!important}
-#cov{position:absolute;inset:0;z-index:2500}
-#cov .logo{position:absolute;left:50%;top:290px;height:120px;transform:translateX(-50%)}
-#cov .kick{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:700;font-size:40px;color:#2E6E73}
-#cov .t{position:absolute;left:60px;right:60px;top:530px;text-align:center;font-family:'Source Serif 4';font-weight:800;font-size:124px;line-height:1.0;letter-spacing:-2px;color:#1f1c18}
+.scene,#cap{display:none!important}
+#cov{position:absolute;inset:0;z-index:2500;background:var(--paper);
+ background-image:linear-gradient(rgba(31,28,24,.045) 2px,transparent 2px),linear-gradient(90deg,rgba(31,28,24,.045) 2px,transparent 2px);background-size:60px 60px;background-position:30px 30px}
+#cov .kick{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:700;font-size:40px;color:#2E6E73}
+#cov .t{position:absolute;left:50px;right:50px;top:365px;text-align:center;font-family:'Source Serif 4';font-weight:800;font-size:128px;line-height:1.0;letter-spacing:-2px;color:#1f1c18}
 #cov .t span{background-image:linear-gradient(transparent 58%,#FFD54A 58%,#FFD54A 92%,transparent 92%);padding:0 10px;margin:0 -10px}
-#cov .chip{position:absolute;left:50%;top:1580px;transform:translateX(-50%) rotate(-2deg)}
+#cov svg{position:absolute;left:0;top:760px}
+#cov .chip{position:absolute;left:50%;top:1540px;transform:translateX(-50%) rotate(-2deg);display:inline-flex;align-items:center;gap:12px;padding:14px 32px;background:#fff;border:3px solid #1f1c18;border-radius:14px;font-weight:800;font-size:42px;white-space:nowrap;box-shadow:5px 6px 0 rgba(31,28,24,.85)}
 </style></head>
 <body>
 <div class="scene" id="s1" data-a="0" data-b="5.6">
@@ -92,9 +92,10 @@ body{font-family:'Golos Text';color:var(--ink)}
   </div>
 </div>
 <div id="cap"></div>
-<div id="cov"><img class="logo" src="v6/logo_navy.png"><div class="kick">түсірілім тобының ережесі</div>
-<div class="t">Неге біз<br><span>қара</span> киінеміз?</div>
-<div class="chip" style="display:inline-flex;align-items:center;gap:12px;padding:14px 30px;background:#fff;border:3px solid #1f1c18;border-radius:14px;font-weight:800;font-size:40px;white-space:nowrap;box-shadow:5px 6px 0 rgba(31,28,24,.85)">3 кәсіби себеп →</div></div><div id="tex"></div>
+<div id="cov"><div class="kick">түсірілім тобының ережесі</div>
+<div class="t">Оператор неге<br><span>қара</span> киінеді?</div>
+<svg id="cs" width="1080" height="720" viewBox="0 0 1080 720"></svg>
+<div class="chip">3 кәсіби себеп →</div></div><div id="tex"></div>
 
 <script>
 const CAPS=[{"t": 0.3, "e": 1.179, "w": "Тойдағы видеодан", "h": false}, {"t": 1.179, "e": 1.781, "w": "операторды", "h": true}, {"t": 1.781, "e": 2.382, "w": "байқадыңыз", "h": false}, {"t": 2.382, "e": 2.66, "w": "ба?", "h": false}, {"t": 3.12, "e": 3.858, "w": "Байқамасаңыз", "h": false}, {"t": 3.858, "e": 4.252, "w": "ол өз", "h": false}, {"t": 4.252, "e": 5.039, "w": "жұмысын жақсы", "h": true}, {"t": 5.039, "e": 5.58, "w": "істеген", "h": false}, {"t": 5.68, "e": 6.558, "w": "Өйткені кәсіби", "h": false}, {"t": 6.558, "e": 7.178, "w": "түсірілім", "h": false}, {"t": 7.178, "e": 7.953, "w": "тобы әрқашан", "h": false}, {"t": 7.953, "e": 8.78, "w": "қара киінеді", "h": true}, {"t": 9.02, "e": 9.691, "w": "Бұл сән", "h": false}, {"t": 9.691, "e": 10.496, "w": "емес, бұл", "h": false}, {"t": 10.496, "e": 11.1, "w": "ереже", "h": true}, {"t": 11.3, "e": 11.758, "w": "Оның үш", "h": true}, {"t": 11.758, "e": 12.4, "w": "себебі бар", "h": false}, {"t": 12.72, "e": 13.52, "w": "Біріншісі", "h": false}, {"t": 13.52, "e": 14.12, "w": "жарық", "h": true}, {"t": 14.14, "e": 14.718, "w": "Кез келген", "h": false}, {"t": 14.718, "e": 15.384, "w": "киім жарықты", "h": false}, {"t": 15.384, "e": 16.14, "w": "шағылыстырады", "h": false}, {"t": 16.28, "e": 16.818, "w": "Қызыл киім", "h": true}, {"t": 16.818, "e": 17.398, "w": "кейіпкердің", "h": false}, {"t": 17.398, "e": 18.019, "w": "бетіне қызыл", "h": true}, {"t": 18.019, "e": 18.64, "w": "реңк береді", "h": true}, {"t": 18.64, "e": 19.175, "w": "ақ киім", "h": true}, {"t": 19.175, "e": 20.3, "w": "жарықты құбылтады", "h": true}, {"t": 20.46, "e": 20.974, "w": "Ал қара", "h": true}, {"t": 20.974, "e": 21.694, "w": "түс жарықты", "h": false}, {"t": 21.694, "e": 22.26, "w": "сіңіреді", "h": true}, {"t": 22.36, "e": 22.949, "w": "кадр таза", "h": true}, {"t": 22.949, "e": 23.44, "w": "қалады", "h": false}, {"t": 23.58, "e": 25.2, "w": "Екіншісі көрінбеу", "h": true}, {"t": 25.3, "e": 25.928, "w": "Залда жарық", "h": true}, {"t": 25.928, "e": 26.466, "w": "сөнгенде", "h": false}, {"t": 26.466, "e": 27.004, "w": "қара киім", "h": true}, {"t": 27.004, "e": 27.542, "w": "көлеңкеге", "h": false}, {"t": 27.542, "e": 28.26, "w": "сіңіп кетеді", "h": false}, {"t": 28.42, "e": 29.373, "w": "Қонақтар камераны", "h": false}, {"t": 29.373, "e": 30.23, "w": "ұмытып, өздерін", "h": false}, {"t": 30.23, "e": 31.04, "w": "еркін ұстайды", "h": true}, {"t": 31.26, "e": 32.242, "w": "Үшіншісі айна", "h": true}, {"t": 32.242, "e": 33.04, "w": "мен әйнек", "h": true}, {"t": 33.2, "e": 34.061, "w": "Терезе, айна", "h": true}, {"t": 34.061, "e": 35.029, "w": "көліктің жылтыр", "h": false}, {"t": 35.029, "e": 35.674, "w": "беті қара", "h": true}, {"t": 35.674, "e": 36.643, "w": "киімді оператор", "h": false}, {"t": 36.643, "e": 37.88, "w": "оларда шағылыспайды", "h": true}, {"t": 37.88, "e": 38.452, "w": "Сондықтан", "h": false}, {"t": 38.452, "e": 39.216, "w": "Sardare Media", "h": true}, {"t": 39.216, "e": 39.836, "w": "Production", "h": false}, {"t": 39.836, "e": 40.409, "w": "командасы", "h": false}, {"t": 40.409, "e": 41.076, "w": "түсірілімге", "h": false}, {"t": 41.076, "e": 41.601, "w": "тек қара", "h": true}, {"t": 41.601, "e": 42.46, "w": "киіммен шығады", "h": false}, {"t": 42.6, "e": 43.274, "w": "Кадрда тек", "h": false}, {"t": 43.274, "e": 43.895, "w": "сіздің ең", "h": false}, {"t": 43.895, "e": 44.88, "w": "маңызды сәтіңіз", "h": true}, {"t": 45.2, "e": 45.804, "w": "Тойыңызды", "h": false}, {"t": 45.804, "e": 46.761, "w": "немесе жобаңызды", "h": false}, {"t": 46.761, "e": 47.769, "w": "сапалы түсіргіңіз", "h": false}, {"t": 47.769, "e": 48.474, "w": "келсе бізге", "h": false}, {"t": 48.474, "e": 49.28, "w": "хабарласыңыз", "h": true}];
@@ -278,5 +279,11 @@ function render(t){
   if(c){ cap.innerHTML=c.h?`<span>${c.w}</span>`:c.w; const x=p(st(t),c.t,c.t+.12); cap.style.opacity=1; cap.style.transform=`translateY(${(1-eo(x))*14}px)`; } else cap.style.opacity=0;
 }
 window.render=render;
+window.drawCover=function(){ FR=3; let g=P(rr(60,20,960,680,900),'#E9E1D3')+P(rr(60,600,960,100,901),'#D6CBB8');
+  const ops=[[230,'#D9483B',910],[540,'#ffffff',920],[850,'#1d1d1f',930]];
+  for(const [x,c,sd] of ops){ g+=tripod(x+80,668,.9,sd+1)+person(x,668,1.18,{shirt:c,pants:c==='#1d1d1f'?'#1d1d1f':'#2b2b33',cam:true,la:-75,ra:-75},sd); }
+  g+=tag(230,105,'✕ рефлекс','#D9483B',940)+tag(540,105,'✕ көзге түседі','#D9483B',941)+tag(850,105,'✓ кәсіби','#3E9B5C',942);
+  g+=ring(850,410,135,250,1,'#3E9B5C');
+  document.getElementById('cs').innerHTML=g; };
 </script>
 </body></html>
