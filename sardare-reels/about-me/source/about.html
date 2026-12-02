@@ -213,15 +213,12 @@ function hl(id,t,a,d=.45){ $(id).style.backgroundSize=`${(100*eo(p(st(t),a,a+d))
 function header(n,t,a){ show('k'+n,t,a,1e9,{dy:20}); show('t'+n,t,a+.12,1e9,{dy:30}); }
 
 
-function avatarSVG(size,seed){ FR=2;
-  let g=`<svg width="${size}" height="${size}" viewBox="0 0 700 700">`;
-  g+=`<defs><clipPath id="cc${seed}"><circle cx="350" cy="350" r="330"/></clipPath></defs>`;
-  g+=`<circle cx="350" cy="350" r="342" fill="#1f1c18"/><circle cx="350" cy="350" r="330" fill="#E9E1D3"/>`;
-  g+=`<g clip-path="url(#cc${seed})">${P(rr(0,470,700,240,seed),'#D6CBB8')}`+tripod(470,690,1.5,seed+1)+person(330,700,1.7,{shirt:'#1d1d1f',pants:'#1d1d1f',hair:'#1a1410',cam:true,la:-75,ra:-75},seed+2)+`</g>`;
-  g+=`<circle cx="350" cy="350" r="330" fill="none" stroke="#fffaf0" stroke-width="8"/>`;
-  return g+'</svg>'; }
-document.getElementById('ava').innerHTML=avatarSVG(700,500);
-document.getElementById('ava2').innerHTML=avatarSVG(500,600);
+function avatarHTML(size,rot){ return `<div style="position:relative;width:${size}px;height:${size}px;transform:rotate(${rot}deg)">
+  <div style="position:absolute;inset:0;border-radius:50%;background:#1f1c18;transform:translate(10px,12px);opacity:.85"></div>
+  <div style="position:absolute;inset:0;border-radius:50%;border:${Math.round(size*0.025)}px solid #fffdf7;outline:4px solid #1f1c18;background:url(about/ava.jpg) 52% 32%/118% auto no-repeat"></div>
+  <div style="position:absolute;left:50%;top:-18px;width:${Math.round(size*0.26)}px;height:44px;transform:translateX(-50%) rotate(-6deg);background:rgba(232,178,58,.82)"></div></div>`; }
+document.getElementById('ava').innerHTML=avatarHTML(700,-2);
+document.getElementById('ava2').innerHTML=avatarHTML(500,2);
 // medal
 (function(){ FR=1; let g='';
   g+=`<g class="cut">${P(poly([[300,380],[230,740],[320,690],[380,760],[400,420]],701),'#D9483B')}${P(poly([[500,380],[570,740],[480,690],[420,760],[400,420]],702),'#2E6E73')}</g>`;
