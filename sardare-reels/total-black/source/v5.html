@@ -1,0 +1,142 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/inter-tight/900.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/600.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/800.css">
+<style>
+:root{--gold1:#FFE9AE;--gold2:#E2B65C;--navy:#0E3473}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+body{font-family:'Golos Text';color:#fff}
+.scene{position:absolute;inset:0;overflow:hidden;display:none}
+.ph{position:absolute;left:-100px;top:0;width:1280px;height:1920px;transform-origin:50% 40%}
+.ph img{position:absolute;left:0;top:0;width:1280px;height:1920px}
+.lay{position:absolute;inset:0}
+.cond{font-family:'Inter Tight';font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-3px}
+.acc{font-family:'Golos Text';font-weight:700;color:var(--gold1)}
+.el{position:absolute;opacity:0}
+.pill{display:flex;align-items:center;gap:14px;padding:10px 26px 10px 10px;border-radius:50px;background:rgba(18,28,52,.78);
+  border:1.5px solid rgba(255,255,255,.18);backdrop-filter:blur(14px);font-weight:600;font-size:32px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pill .q{width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,var(--gold1),var(--gold2));color:#2a2108;display:grid;place-items:center;font-weight:800;font-size:28px}
+.gl{width:128px;height:128px;border-radius:34px;display:grid;place-items:center;position:relative;
+  background:linear-gradient(160deg,rgba(70,92,140,.75),rgba(28,40,70,.75));border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 18px 40px rgba(0,0,0,.4), inset 0 2px 0 rgba(255,255,255,.25);backdrop-filter:blur(12px)}
+.gl svg{width:62px;height:62px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gl.on{background:linear-gradient(170deg,var(--gold1),var(--gold2));border-color:rgba(255,255,255,.6)} .gl.on svg{stroke:#2a2108}
+.gl.bad{background:linear-gradient(170deg,#ff8a7a,#d9302b)} .gl.good{background:linear-gradient(170deg,#9cf5c2,#22a861)} .gl.good svg{stroke:#05361b}
+.gl.dim{opacity:.45}
+.gl .mk{position:absolute;right:-12px;top:-12px;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:28px;opacity:0;border:3px solid rgba(0,0,0,.25)}
+.lab{position:absolute;top:142px;left:-60px;width:248px;text-align:center;font-size:27px;font-weight:700;line-height:1.15;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.card{border-radius:34px;background:rgba(14,22,42,.74);border:1.5px solid rgba(255,255,255,.16);backdrop-filter:blur(16px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:12px 26px;border-radius:40px;font-size:36px;font-weight:800;background:rgba(18,28,52,.85);border:1.5px solid rgba(255,255,255,.2);white-space:nowrap}
+.neon{position:absolute;border:5px solid #4DFF9A;border-radius:14px;box-shadow:0 0 24px #4DFF9A, inset 0 0 18px rgba(77,255,154,.35);opacity:0}
+.neon.r{border-color:#FF5A4D;box-shadow:0 0 24px #FF5A4D, inset 0 0 18px rgba(255,90,77,.35)}
+.neon .t{position:absolute;left:50%;top:-58px;transform:translateX(-50%);padding:6px 16px;border-radius:10px;background:#4DFF9A;color:#062a14;font-weight:800;font-size:28px;white-space:nowrap}
+.neon.r .t{background:#FF5A4D;color:#fff}
+#cap{position:absolute;left:60px;right:120px;top:1260px;text-align:center;font-weight:800;font-size:74px;line-height:1.05;z-index:50;
+  text-shadow:0 4px 18px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.85)}
+#cap.h{color:var(--gold1)}
+#flash{position:absolute;inset:0;background:#fff;z-index:60;opacity:0}
+#vig{position:absolute;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 45%,transparent 60%,rgba(0,0,0,.45) 100%)}
+.rec{position:absolute;inset:0}
+.rec .c{position:absolute;width:70px;height:70px;border:5px solid rgba(255,255,255,.9)}
+</style>
+</head><body>
+<canvas id="gl" width="1080" height="1920" style="position:absolute;left:0;top:0;width:1080px;height:1920px"></canvas>
+
+<!-- S1 HOOK overlay -->
+<div class="scene" id="s1" data-a="0" data-b="5.6" style="background:transparent">
+  <div class="el rec" id="s1rec">
+    <div class="c" style="left:70px;top:270px;border-right:0;border-bottom:0"></div><div class="c" style="left:890px;top:270px;border-left:0;border-bottom:0"></div>
+    <div class="c" style="left:70px;top:1420px;border-right:0;border-top:0"></div><div class="c" style="left:890px;top:1420px;border-left:0;border-top:0"></div>
+    <div style="position:absolute;left:110px;top:300px;font-weight:800;font-size:34px;display:flex;align-items:center;gap:12px"><span id="recdot" style="width:22px;height:22px;border-radius:50%;background:#ff3b30;display:inline-block"></span>REC</div>
+    <div id="tc" style="position:absolute;right:130px;top:300px;font-weight:700;font-size:34px">00:00:00</div>
+  </div>
+  <div class="el pill" id="s1pill" style="left:50%;top:380px"><div class="q">?</div>тойдағы видео</div>
+  <div class="el cond" id="s1q" style="left:0;right:0;top:470px;text-align:center;font-size:120px;letter-spacing:-3px">ОПЕРАТОР ҚАЙДА?</div>
+  <div class="neon" id="scan" style="width:150px;height:330px;border-style:dashed"><div class="t" style="background:#fff;color:#111">оператор?</div></div>
+  <div class="neon" id="found" style="width:150px;height:330px"><div class="t">мұнда</div></div>
+  <div class="el chip" id="s1ok" style="left:50%;top:1100px;background:linear-gradient(170deg,#9cf5c2,#22a861);color:#05361b">✓ көрінбеді — жақсы жұмыс</div>
+</div>
+
+<!-- S2 RULE overlay -->
+<div class="scene" id="s2" data-a="5.6" data-b="12.6" style="background:transparent">
+  <div class="el" id="h2" style="left:70px;top:280px"><div class="acc" style="font-size:44px">кәсіби түсірілім тобы</div><div class="cond" style="font-size:112px;white-space:nowrap">ӘРҚАШАН ҚАРА</div></div>
+  <div class="el" id="ch1" style="left:110px;top:470px"><span class="chip" style="background:#d9302b">✕ сән</span></div>
+  <div class="el" id="ch2" style="left:360px;top:470px"><span class="chip" style="background:linear-gradient(170deg,#9cf5c2,#22a861);color:#05361b">✓ ереже</span></div>
+  <div class="lay" id="s2dk" style="background:rgba(4,8,18,0)"></div>
+  <div class="el card" id="s2list" style="left:110px;top:430px;width:860px;padding:34px 40px">
+    <div style="display:flex;align-items:flex-end;gap:20px;margin-bottom:22px"><div class="cond" style="font-size:170px;color:var(--gold1);line-height:.8">3</div><div class="cond" style="font-size:90px;letter-spacing:-1px">себеп</div></div>
+    <div id="li1" style="display:flex;gap:22px;align-items:center;font-size:44px;font-weight:800;padding:14px 0;border-top:1.5px solid rgba(255,255,255,.12)"><span class="cond" style="font-size:44px;color:var(--gold1);letter-spacing:0">01</span>жарық</div>
+    <div id="li2" style="display:flex;gap:22px;align-items:center;font-size:44px;font-weight:800;padding:14px 0;border-top:1.5px solid rgba(255,255,255,.12)"><span class="cond" style="font-size:44px;color:var(--gold1);letter-spacing:0">02</span>көрінбеу</div>
+    <div id="li3" style="display:flex;gap:22px;align-items:center;font-size:44px;font-weight:800;padding:14px 0;border-top:1.5px solid rgba(255,255,255,.12)"><span class="cond" style="font-size:44px;color:var(--gold1);letter-spacing:0">03</span>айна мен әйнек</div>
+  </div>
+</div>
+
+<!-- S3 LIGHT overlay -->
+<div class="scene" id="s3" data-a="12.6" data-b="23.5" style="background:transparent">
+  <div class="el" id="h3" style="left:70px;top:280px;display:flex;align-items:flex-end;gap:24px"><div class="cond" style="font-size:150px;color:var(--gold1);letter-spacing:-6px">01</div><div><div class="acc" style="font-size:40px">біріншісі</div><div class="cond" style="font-size:110px">ЖАРЫҚ</div></div></div>
+  <div class="el pill" id="p3" style="left:70px;top:460px"><div class="q">?</div>киім жарықты қайтарады</div>
+  <div class="el" id="k1" style="left:110px;top:560px"><div class="gl"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z" style="fill:#ff4a3d;stroke:#fff"/></svg><div class="mk" style="background:#FF5A4D">✕</div></div><div class="lab">қызыл</div></div>
+  <div class="el" id="k2" style="left:290px;top:560px"><div class="gl"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z" style="fill:#fff;stroke:#fff"/></svg><div class="mk" style="background:#FF5A4D">✕</div></div><div class="lab">ақ</div></div>
+  <div class="el" id="k3" style="left:470px;top:560px"><div class="gl"><svg viewBox="0 0 24 24"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3c0 2-2 3-4 3S8 5 8 3z" style="fill:#111;stroke:#fff"/></svg><div class="mk" style="background:#22c55e">✓</div></div><div class="lab">қара</div></div>
+  <div class="el chip" id="t3r" style="background:#d9302b">бетке қызыл реңк</div>
+  <div class="el chip" id="t3w" style="background:#fff;color:#111">жарық құбылады</div>
+  <div class="el" id="ok3" style="left:0;right:0;top:1110px;display:flex;justify-content:center;align-items:center;gap:22px">
+    <div class="gl good" style="width:110px;height:110px"><svg viewBox="0 0 24 24" style="stroke-width:3"><path d="M5 12l5 5 9-10"/></svg></div>
+    <div class="cond" style="font-size:130px;letter-spacing:-2px">ТАЗА КАДР</div>
+  </div>
+</div>
+
+<!-- S4 INVISIBLE overlay -->
+<div class="scene" id="s4" data-a="23.5" data-b="31.15" style="background:transparent">
+  <div class="el" id="h4" style="left:70px;top:280px;display:flex;align-items:flex-end;gap:24px"><div class="cond" style="font-size:150px;color:var(--gold1);letter-spacing:-6px">02</div><div><div class="acc" style="font-size:40px">екіншісі</div><div class="cond" style="font-size:110px">КӨРІНБЕУ</div></div></div>
+  <div class="el pill" id="p4" style="left:70px;top:460px"><div class="q">?</div>залда жарық сөнгенде</div>
+  <div class="neon r" id="n41" style="width:150px;height:330px"><div class="t">көзге түседі</div></div>
+  <div class="neon" id="n42" style="width:150px;height:330px"><div class="t">сіңіп кетті</div></div>
+  <div class="el card" id="g4" style="left:110px;top:540px;width:860px;height:400px;padding:30px">
+    <div class="pill" style="display:inline-flex;position:relative"><div class="q">?</div>камераны ұмытады</div>
+    <div style="position:absolute;left:0;right:0;top:140px;display:flex;justify-content:center;gap:150px">
+      <div style="position:relative" id="q1"><div class="gl"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 14.5c3 0 6 1.5 6 4.5"/></svg><div class="mk" style="background:#22c55e">✓</div></div><div class="lab">қонақтар · еркін</div></div>
+      <div style="position:relative" id="q2"><div class="gl"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg><div class="mk" style="background:#22c55e">✓</div></div><div class="lab">сәт · табиғи</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- S5 MIRROR overlay -->
+<div class="scene" id="s5" data-a="31.15" data-b="37.85" style="background:transparent">
+  <div class="el" id="h5" style="left:70px;top:280px;display:flex;align-items:flex-end;gap:24px"><div class="cond" style="font-size:150px;color:var(--gold1);letter-spacing:-6px">03</div><div><div class="acc" style="font-size:40px">үшіншісі</div><div class="cond" style="font-size:100px">АЙНА · ӘЙНЕК</div></div></div>
+  <div class="el pill" id="p5" style="left:70px;top:460px"><div class="q">?</div>терезе · айна · көлік</div>
+  <div class="neon r" id="n51" style="width:150px;height:330px"><div class="t">шағылысады</div></div>
+  <div class="neon" id="n52" style="width:150px;height:330px"><div class="t">шағылыспайды</div></div>
+</div>
+<!-- S6 CLOSE -->
+<div class="scene" id="s6" data-a="37.85" data-b="45.1">
+  <div class="ph" id="m1"><img src="ref/team1.jpg" style="filter:grayscale(1) contrast(1.1)"></div>
+  <div class="ph" id="m2"><img src="ref/team2.jpg"></div>
+  <div class="ph" id="m3"><img src="ref/team3.jpg"></div>
+  <div class="ph" id="m4"><img src="ref/team4.jpg"></div>
+  <div class="lay" id="m1dk" style="background:rgba(6,12,28,.0)"></div>
+  <img class="el" id="logo6" src="ref/logo.png" style="left:190px;width:700px;top:560px">
+  <div class="el acc" id="r1" style="left:0;right:0;top:330px;text-align:center;font-size:56px">кадрда — тек</div>
+  <div class="el cond" id="r2" style="left:0;right:0;top:400px;text-align:center;font-size:170px;letter-spacing:-5px">СІЗДІҢ СӘТІҢІЗ</div>
+  <div class="ph" id="m4c"><img src="ref/cut4.png"></div>
+  <div class="lay" style="background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 30%,transparent 70%,rgba(0,0,0,.45))"></div>
+</div>
+
+<!-- S7 CTA -->
+<div class="scene" id="s7" data-a="45.1" data-b="99">
+  <div class="ph" id="s7ph"><img src="ref/team4.jpg" style="filter:blur(18px) brightness(.6)"></div>
+  <div class="lay" style="background:linear-gradient(180deg,rgba(14,52,115,.82),rgba(8,26,64,.92))"></div>
+  <img class="el" id="s7logo" src="ref/logo.png" style="left:290px;width:500px;top:290px">
+  <div class="el pill" id="p7" style="left:50%;top:640px"><div class="q">?</div>той · жоба · жарнама</div>
+  <div class="el" id="c1" style="left:330px;top:760px"><div class="gl"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></div><div class="lab">қоңырау</div></div>
+  <div class="el" id="c2" style="left:622px;top:760px"><div class="gl"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></div><div class="lab">жазу</div></div>
+  <div class="el acc" id="hab" style="left:0;right:0;top:990px;text-align:center;font-weight:800;font-size:48px">Хабарласыңыз</div>
+  <div class="el cond" id="num" style="left:0;right:0;top:1060px;text-align:center;font-size:132px;letter-spacing:-2px">8 705 277 48 29</div>
+</div>
+
+<div id="cap"></div><div id="vig"></div><div id="flash"></div>
+<script>const CAPS=__CAPS__;</script>
+<script src="v5.bundle.js"></script>
+</body></html>

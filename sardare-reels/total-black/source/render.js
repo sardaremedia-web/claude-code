@@ -11,7 +11,7 @@ const only = process.env.TIMES ? process.env.TIMES.split(',').map(Number) : null
   let idx=0;
   async function worker(){
     const pg=await browser.newPage({viewport:{width:1080,height:1920}});
-    await pg.goto('file://'+path.resolve('page.html')); await pg.evaluate(()=>document.fonts.ready);
+    await pg.goto('file://'+path.resolve('page.html')); await pg.waitForFunction(()=>window.render,null,{timeout:60000}); await pg.evaluate(()=>document.fonts.ready);
     await pg.waitForTimeout(500);
     while(idx<frames.length){ const i=idx++; const t=frames[i];
       await pg.evaluate(t=>render(t),t);
