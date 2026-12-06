@@ -1,0 +1,7 @@
+import {Config} from '@remotion/cli/config';
+Config.setChromiumOpenGlRenderer('swangle');
+Config.setVideoImageFormat('jpeg');
+Config.setJpegQuality(92);
+Config.setCodec('h264');
+Config.setX264Preset('veryfast');
+Config.setConcurrency(4);
