@@ -1,0 +1,23 @@
+{
+  "name": "studio-renovation-video",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render Renovation out/sardare-studio-zhondeu.mp4 --gl=swangle --codec=h264 --x264-preset=veryfast"
+  },
+  "dependencies": {
+    "@fontsource/manrope": "^5.3.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/three": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "@types/three": "^0.187.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "three": "^0.187.0",
+    "typescript": "^7.0.2"
+  }
+}
