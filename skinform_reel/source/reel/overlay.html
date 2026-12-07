@@ -178,7 +178,7 @@ function tiles(el,t,a,b,acts,checks){const ts=[...el.children];
     const ck=tl.querySelector('.ck');if(ck){const cp=checks?(t-checks[i])/.25:-1;ck.style.opacity=checks&&t>=checks[i]?1:0;ck.style.transform=`scale(${eb(cp)})`}})}
 
 function render(t){
-  snow(t, t<37.2?1:0.6);
+  snow(t, 0);
   // top logo at start
   { const p=win(t,0.15,1.5,.4,.4); setT($('logoTop'),p*0.95,(1-p)*-20,.95+.05*p) }
   show($("h1"),t,2.68,3.95);
