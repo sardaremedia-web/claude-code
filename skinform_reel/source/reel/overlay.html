@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Giorgio;src:url(assets/GiorgioSansLCG-Bold.otf)}
+@font-face{font-family:Script;src:url(assets/KZSignPainter.ttf)}
+:root{--gold:#F2D3A2;--wine:#5E1726;--wine2:#861818;}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+#snow{left:0;top:0}
+/* caption */
+#cap{top:1290px;height:120px;display:flex;justify-content:center;align-items:center}
+#cap span{font-size:76px;letter-spacing:-0.5px;text-shadow:0 4px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5);display:inline-block;white-space:nowrap}
+#cap span.hl{color:var(--gold)}
+/* pill */
+.pill{top:150px;display:flex;justify-content:center}
+.pill .in{display:flex;align-items:center;gap:16px;padding:12px 30px 12px 12px;border-radius:60px;background:rgba(40,8,16,.62);border:2px solid rgba(242,211,162,.55);backdrop-filter:blur(6px);font-size:38px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.pill .q{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--wine);display:flex;align-items:center;justify-content:center;font-size:34px}
+.tiles{top:250px;display:flex;justify-content:center;gap:34px}
+.tile{width:150px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.tile .box{width:128px;height:128px;border-radius:32px;background:rgba(40,8,16,.6);border:2px solid rgba(242,211,162,.45);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.tile .box svg{width:70px;height:70px;stroke:var(--gold);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.tile.on .box{background:var(--gold);border-color:#fff}
+.tile.on .box svg{stroke:var(--wine)}
+.tile .lb{font-size:30px;text-align:center;line-height:1.05;text-shadow:0 2px 10px rgba(0,0,0,.7);opacity:.75}
+.tile.on .lb{opacity:1;color:var(--gold)}
+.tile .ck{position:absolute;margin:-12px 0 0 100px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.tile .ck svg{width:28px;height:28px;stroke:var(--wine);stroke-width:7}
+/* hero type */
+.hero{text-align:center;left:0;right:0}
+.sans{font-size:78px;letter-spacing:6px;text-shadow:0 6px 30px rgba(0,0,0,.55)}
+.script{font-family:Script;color:var(--gold);text-shadow:0 6px 30px rgba(0,0,0,.55);line-height:1}
+#counter .num{font-size:400px;line-height:1;color:var(--gold);letter-spacing:-10px;text-shadow:0 10px 60px rgba(0,0,0,.5)}
+#price .num{font-size:170px;line-height:1;color:var(--gold);letter-spacing:-4px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:10px 26px;border-radius:40px;background:var(--gold);color:var(--wine);font-size:34px}
+.chip.dark{background:rgba(40,8,16,.75);color:#fff;border:2px solid rgba(242,211,162,.55)}
+.chip svg{width:38px;height:38px;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#grid{top:930px;left:140px;width:800px;display:grid;grid-template-columns:repeat(20,1fr);gap:8px}
+#grid i{display:block;aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.18)}
+#grid i.f{background:var(--gold)}
+/* end card */
+#card{left:70px;right:70px;top:560px;border-radius:56px;background:#5C1526;padding:70px 50px 66px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.5)}
+#card .logo{width:330px;height:330px;margin:-90px auto -70px;}
+#card .t1{font-size:100px;line-height:1.08;margin-top:6px}
+#card hr{border:0;height:2px;background:rgba(242,211,162,.45);margin:44px 0}
+#card .t2{font-size:68px;color:var(--gold)}
+#card .t3{font-size:44px;margin-top:26px;opacity:.95}
+#card .t4{font-size:58px;color:var(--gold);margin-top:30px}
+#logoTop{top:120px;left:390px;width:300px;height:300px}
+.spark{position:absolute;width:40px;height:40px}
+</style></head><body>
+<canvas id="snow" class="abs" width="1080" height="1920"></canvas>
+
+<img id="logoTop" class="abs" src="assets/logo.svg">
+
+<!-- hero: новогодний подарок -->
+<div id="h1" class="abs hero" style="top:1060px">
+  <div class="sans">НОВОГОДНИЙ</div>
+  <div class="script" style="font-size:210px;margin-top:-10px">подарок</div>
+</div>
+<!-- hero: фея -->
+<div id="h2" class="abs hero" style="top:1080px">
+  <div class="sans" style="font-size:64px">НОВОГОДНЯЯ</div>
+  <div class="script" style="font-size:240px;margin-top:-20px">фея</div>
+  <div id="sparks"></div>
+</div>
+<!-- counter -->
+<div id="counter" class="abs hero" style="top:640px">
+  <div class="sans" style="font-size:60px">ЦЕЛЫХ</div>
+  <div class="num">200</div>
+  <div class="script" style="font-size:150px;color:#fff;margin-top:-30px">подарков</div>
+</div>
+
+<!-- pill + tiles A -->
+<div id="pillA" class="abs c pill"><div class="in"><div class="q">?</div>что внутри конверта?</div></div>
+<div id="tilesA" class="abs c tiles">
+  <div class="tile"><div class="box"><svg viewBox="0 0 80 80"><rect x="12" y="32" width="56" height="38" rx="4"/><rect x="8" y="22" width="64" height="12" rx="3"/><path d="M40 22v48M40 22c-6-12-20-12-18-2 2 6 18 2 18 2zM40 22c6-12 20-12 18-2-2 6-18 2-18 2z"/></svg></div><div class="lb">подарок</div></div>
+  <div class="tile"><div class="box"><svg viewBox="0 0 80 80"><rect x="16" y="36" width="48" height="34" rx="6"/><path d="M26 36V26a14 14 0 0 1 28 0v10"/><circle cx="40" cy="52" r="4"/></svg></div><div class="lb">секрет</div></div>
+  <div class="tile"><div class="box"><svg viewBox="0 0 80 80"><path d="M40 8l7 21 21 7-21 7-7 21-7-21-21-7 21-7z"/><path d="M64 54l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></svg></div><div class="lb">сюрприз</div></div>
+</div>
+
+<!-- pill + tiles B (steps) -->
+<div id="pillB" class="abs c pill"><div class="in"><div class="q">?</div>как получить подарок?</div></div>
+<div id="tilesB" class="abs c tiles">
+  <div class="tile"><div class="box"><svg viewBox="0 0 80 80"><rect x="14" y="20" width="52" height="46" rx="8"/><path d="M14 34h52M28 20v-6M52 20v-6"/><text x="40" y="58" text-anchor="middle" font-size="22" font-family="Giorgio" stroke="none" fill="currentColor">6</text></svg></div><div class="lb">6 масок<br>10 000 ₸</div><div class="ck"><svg viewBox="0 0 40 40"><path d="M9 21l7 7 15-16"/></svg></div></div>
+  <div class="tile"><div class="box"><svg viewBox="0 0 80 80"><rect x="10" y="20" width="60" height="42" rx="5"/><path d="M10 24l30 22 30-22"/></svg></div><div class="lb">выбираешь<br>конверт</div><div class="ck"><svg viewBox="0 0 40 40"><path d="M9 21l7 7 15-16"/></svg></div></div>
+  <div class="tile"><div class="box"><svg viewBox="0 0 80 80"><rect x="12" y="32" width="56" height="38" rx="4"/><rect x="8" y="22" width="64" height="12" rx="3"/><path d="M40 22v48M40 22c-6-12-20-12-18-2 2 6 18 2 18 2zM40 22c6-12 20-12 18-2-2 6-18 2-18 2z"/></svg></div><div class="lb">подарок<br>сразу</div><div class="ck"><svg viewBox="0 0 40 40"><path d="M9 21l7 7 15-16"/></svg></div></div>
+</div>
+
+<!-- price -->
+<div id="price" class="abs hero" style="top:1010px">
+  <div class="chip dark" style="margin-bottom:18px">гидрогелевые маски · 6 шт</div>
+  <div class="num">10 000 ₸</div>
+</div>
+
+<!-- no waiting -->
+<div id="nowait" class="abs hero" style="top:1150px">
+  <span class="chip dark"><svg viewBox="0 0 40 40" style="stroke:#ff8f8f"><path d="M10 10l20 20M30 10L10 30"/></svg>ожидание</span>
+  &nbsp;
+  <span class="chip"><svg viewBox="0 0 40 40" style="stroke:#5E1726"><path d="M9 21l7 7 15-16"/></svg>сразу на месте</span>
+</div>
+
+<!-- grid 200 -->
+<div id="g200" class="abs" style="left:0;top:0;width:1080px;height:1920px">
+  <div class="hero abs" style="top:700px"><span class="script" style="font-size:120px;color:#fff">всего</span> <span id="gnum" style="font-size:180px;color:var(--gold);letter-spacing:-4px">200</span></div>
+  <div id="grid" class="abs"></div>
+  <div class="hero abs" style="top:1460px"><span class="chip">каждому покупателю — сюрприз</span></div>
+</div>
+
+<!-- question -->
+<div id="h3" class="abs hero" style="top:1030px">
+  <div class="sans" style="font-size:62px;letter-spacing:4px">А ЧТО ДОСТАНЕТСЯ</div>
+  <div class="script" style="font-size:250px;margin-top:-10px">тебе?</div>
+</div>
+<div id="pillC" class="abs c pill"><div class="in"><div class="q"><svg viewBox="0 0 40 40" width="30" height="30" style="fill:none;stroke:#5E1726;stroke-width:4"><path d="M20 36s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19z"/><circle cx="20" cy="17" r="4"/></svg></div>приходи — узнаем вместе</div></div>
+
+<!-- end card -->
+<div id="card" class="abs">
+  <img class="logo" src="assets/logo.svg">
+  <div class="t1">200 НОВОГОДНИХ<br>ПОДАРКОВ</div>
+  <hr>
+  <div class="t2">6 масок — 10 000 ₸</div>
+  <div class="t3">Каждому покупателю — сюрприз</div>
+  <div class="t4">А что достанется тебе?</div>
+</div>
+
+<div id="cap" class="abs c"><span></span></div>
+
+<script src="words.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+// window in/out progress
+function win(t,a,b,fi=.3,fo=.25){return Math.min(eo((t-a)/fi), 1-eo((t-(b-fo))/fo))}
+function setT(el,op,ty=0,sc=1,blur=0){el.style.opacity=op;el.style.transform=`translateY(${ty}px) scale(${sc})`;el.style.filter=blur>0.05?`blur(${blur}px)`:'none';el.style.visibility=op<=0.001?'hidden':'visible'}
+// standard appear: rise + fade + overshoot scale
+function show(el,t,a,b,dy=40){const p=(t-a)/.35, q=(t-(b-.25))/.25;
+  if(t<a||t>b){setT(el,0);return}
+  const inn=eb(p), out=eo(q);
+  setT(el,cl(Math.min(p*2.5,1)-out),(1-cl(inn))*dy+out*-20, .9+.1*inn-0.04*out, (1-cl(p*2))*10+out*8)}
+
+// grid
+const g=$('grid');for(let i=0;i<200;i++){const e=document.createElement('i');g.appendChild(e)}
+const cells=[...g.children];
+// sparkles
+const sp=$('sparks');const SP=[];
+for(let i=0;i<14;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 40 40');s.setAttribute('class','spark');s.innerHTML='<path d="M20 0l4 16 16 4-16 4-4 16-4-16-16-4 16-4z" fill="#F2D3A2"/>';sp.appendChild(s);const a=i/14*Math.PI*2+0.3*Math.sin(i*7);SP.push({s,a,r:220+80*((i*37)%5)/5,d:(i%4)*.05})}
+// snow
+const sn=$('snow').getContext('2d');
+function rnd(i){const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)}
+const FL=[...Array(70)].map((_,i)=>({x:rnd(i)*1080,y:rnd(i+99)*1920,r:2+rnd(i+7)*5,v:40+rnd(i+3)*90,w:rnd(i+11)*6.28,o:.25+rnd(i+5)*.45}));
+function snow(t,amt){sn.clearRect(0,0,1080,1920);if(amt<=0)return;
+  for(const f of FL){const y=(f.y+t*f.v)%1960-20;const x=f.x+Math.sin(t*0.8+f.w)*30;
+    sn.globalAlpha=f.o*amt;sn.fillStyle='#fff';sn.shadowColor='#fff';sn.shadowBlur=f.r*2;
+    sn.beginPath();sn.arc(x,y,f.r,0,7);sn.fill()}}
+
+const HL=new Set(['подарок','подарок.','подарков.','феей','200','конвертов?','сюрпризы','крутые.','10','тысяч','тенге','конверт.','сразу','никто.','вам?','вместе.']);
+// periods where captions are hidden (hero graphics replace them)
+const HIDE=[[2.6,3.95],[6.4,7.75],[8.25,10.9],[21.4,22.95],[31.7,33.3],[33.95,35.2],[37.2,99]];
+const W=window.WORDS;
+function caption(t){const span=$('cap').firstChild;
+  if(HIDE.some(([a,b])=>t>=a&&t<b)){span.style.opacity=0;return}
+  let k=-1;for(let i=0;i<W.length;i++){const end=(i+1<W.length)?Math.min(W[i+1].s,W[i].e+0.35):W[i].e+0.4;if(t>=W[i].s-0.03&&t<end){k=i;break}}
+  if(k<0){span.style.opacity=0;return}
+  const w=W[k];let txt=w.w.replace(/[.,!]$/,'');
+  span.textContent=txt;span.className=HL.has(w.w)?'hl':'';
+  const p=(t-(w.s-0.03))/.14;span.style.opacity=cl(p*2);span.style.transform=`scale(${.82+.18*eb(p)}) translateY(${(1-eo(p))*14}px)`}
+
+function tiles(el,t,a,b,acts,checks){const ts=[...el.children];
+  ts.forEach((tl,i)=>{const d=a+i*.09;const p=(t-d)/.4;const out=eo((t-(b-.25))/.25);
+    const on=t>=acts[i]&&t<b;tl.classList.toggle('on',on);
+    const pulse=on?(1+.12*Math.exp(-((t-acts[i])*6))*Math.sin(cl((t-acts[i])*10,0,3.14))):1;
+    if(t<d||t>b){setT(tl,0);return}
+    setT(tl,cl(p*2)-out,(1-eb(p))*-30,(.8+.2*eb(p))*pulse);
+    const ck=tl.querySelector('.ck');if(ck){const cp=checks?(t-checks[i])/.25:-1;ck.style.opacity=checks&&t>=checks[i]?1:0;ck.style.transform=`scale(${eb(cp)})`}})}
+
+function render(t){
+  snow(t, t<37.2?1:0.6);
+  // top logo at start
+  { const p=win(t,0.15,1.5,.4,.4); setT($('logoTop'),p*0.95,(1-p)*-20,.95+.05*p) }
+  show($("h1"),t,2.68,3.95);
+  show($('h2'),t,6.45,7.75);
+  // sparks
+  SP.forEach(o=>{const p=cl((t-6.5-o.d)/.9);const vis=t>6.45&&t<7.75;o.s.style.opacity=vis?(p<.2?p*5:1-(p-.2)/.8):0;
+    o.s.style.transform=`translate(${520+Math.cos(o.a)*o.r*eo(p)}px,${130+Math.sin(o.a)*o.r*.6*eo(p)}px) rotate(${p*180}deg) scale(${.4+.8*(1-p)})`;});
+  // counter 0->200
+  show($('counter'),t,8.3,10.85,60);
+  { const p=eo((t-8.35)/1.0); $('counter').querySelector('.num').textContent=Math.round(200*p) }
+  // pill & tiles A
+  show($('pillA'),t,10.9,17.55,-30);
+  tiles($('tilesA'),t,11.05,17.55,[11.5,13.44,15.18],null);
+  // pill & tiles B
+  show($('pillB'),t,17.65,29.75,-30);
+  tiles($('tilesB'),t,17.8,29.75,[18.7,22.98,26.02],[22.3,24.6,28.4]);
+  show($('price'),t,21.45,22.95,50);
+  show($('nowait'),t,24.88,26.1,40);
+  // grid
+  { const vis=t>=31.7&&t<33.3; const p=win(t,31.7,33.3,.3,.3); setT($('g200'),vis?p:0,(1-p)*30);
+    const n=Math.round(200*eo((t-31.85)/1.0)); cells.forEach((c,i)=>c.classList.toggle('f',i<n)); $('gnum').textContent=n }
+  show($('h3'),t,33.95,35.25,50);
+  show($('pillC'),t,35.2,37.2,-30);
+  // end card
+  { const p=(t-37.25)/.6; if(t<37.25) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*260,.92+.08*eb(p));
+    const kids=[...$('card').children];kids.forEach((k,i)=>{const q=(t-37.45-i*.18)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
+  caption(t);
+}
+window.render=render;
+</script>
+</body></html>
