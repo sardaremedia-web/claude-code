@@ -10,14 +10,14 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
 .c{left:0;right:0;text-align:center}
 #snow{left:0;top:0}
 /* caption */
-#cap{top:1290px;height:120px;display:flex;justify-content:center;align-items:center}
+#cap{top:1040px;height:120px;display:flex;justify-content:center;align-items:center}
 #cap span{font-size:76px;letter-spacing:-0.5px;text-shadow:0 4px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.5);display:inline-block;white-space:nowrap}
 #cap span.hl{color:var(--gold)}
 /* pill */
-.pill{top:150px;display:flex;justify-content:center}
+.pill{top:1205px;display:flex;justify-content:center}
 .pill .in{display:flex;align-items:center;gap:16px;padding:12px 30px 12px 12px;border-radius:60px;background:rgba(40,8,16,.62);border:2px solid rgba(242,211,162,.55);backdrop-filter:blur(6px);font-size:38px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .pill .q{width:52px;height:52px;border-radius:50%;background:var(--gold);color:var(--wine);display:flex;align-items:center;justify-content:center;font-size:34px}
-.tiles{top:250px;display:flex;justify-content:center;gap:34px}
+.tiles{top:1300px;display:flex;justify-content:center;gap:34px}
 .tile{width:150px;display:flex;flex-direction:column;align-items:center;gap:10px}
 .tile .box{width:128px;height:128px;border-radius:32px;background:rgba(40,8,16,.6);border:2px solid rgba(242,211,162,.45);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35)}
 .tile .box svg{width:70px;height:70px;stroke:var(--gold);fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
@@ -31,13 +31,13 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
 .hero{text-align:center;left:0;right:0}
 .sans{font-size:78px;letter-spacing:6px;text-shadow:0 6px 30px rgba(0,0,0,.55)}
 .script{font-family:Script;color:var(--gold);text-shadow:0 6px 30px rgba(0,0,0,.55);line-height:1}
-#counter .num{font-size:400px;line-height:1;color:var(--gold);letter-spacing:-10px;text-shadow:0 10px 60px rgba(0,0,0,.5)}
+#counter .num{font-size:290px;line-height:1;color:var(--gold);letter-spacing:-10px;text-shadow:0 10px 60px rgba(0,0,0,.5)}
 #price .num{font-size:170px;line-height:1;color:var(--gold);letter-spacing:-4px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
 .chip{display:inline-flex;align-items:center;gap:12px;padding:10px 26px;border-radius:40px;background:var(--gold);color:var(--wine);font-size:34px}
 .chip.dark{background:rgba(40,8,16,.75);color:#fff;border:2px solid rgba(242,211,162,.55)}
 .chip svg{width:38px;height:38px;fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-#grid{top:930px;left:140px;width:800px;display:grid;grid-template-columns:repeat(20,1fr);gap:8px}
-#grid i{display:block;aspect-ratio:1;border-radius:7px;background:rgba(255,255,255,.18)}
+#grid{top:1345px;left:130px;width:820px;display:grid;grid-template-columns:repeat(25,1fr);gap:5px}
+#grid i{display:block;aspect-ratio:1;border-radius:6px;background:rgba(255,255,255,.22)}
 #grid i.f{background:var(--gold)}
 /* end card */
 #card{left:70px;right:70px;top:560px;border-radius:56px;background:#5C1526;padding:70px 50px 66px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.5)}
@@ -55,21 +55,19 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
 <img id="logoTop" class="abs" src="assets/logo.svg">
 
 <!-- hero: новогодний подарок -->
-<div id="h1" class="abs hero" style="top:1060px">
+<div id="h1" class="abs hero" style="top:1190px">
   <div class="sans">НОВОГОДНИЙ</div>
   <div class="script" style="font-size:210px;margin-top:-10px">подарок</div>
 </div>
 <!-- hero: фея -->
-<div id="h2" class="abs hero" style="top:1080px">
+<div id="h2" class="abs hero" style="top:1190px">
   <div class="sans" style="font-size:64px">НОВОГОДНЯЯ</div>
   <div class="script" style="font-size:240px;margin-top:-20px">фея</div>
-  <div id="sparks"></div>
 </div>
 <!-- counter -->
-<div id="counter" class="abs hero" style="top:640px">
-  <div class="sans" style="font-size:60px">ЦЕЛЫХ</div>
+<div id="counter" class="abs hero" style="top:1180px;display:flex;justify-content:center;align-items:baseline;gap:24px">
   <div class="num">200</div>
-  <div class="script" style="font-size:150px;color:#fff;margin-top:-30px">подарков</div>
+  <div class="script" style="font-size:140px;color:#fff">подарков</div>
 </div>
 
 <!-- pill + tiles A -->
@@ -89,13 +87,13 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
 </div>
 
 <!-- price -->
-<div id="price" class="abs hero" style="top:1010px">
+<div id="price" class="abs hero" style="top:1225px">
   <div class="chip dark" style="margin-bottom:18px">гидрогелевые маски · 6 шт</div>
   <div class="num">10 000 ₸</div>
 </div>
 
 <!-- no waiting -->
-<div id="nowait" class="abs hero" style="top:1150px">
+<div id="nowait" class="abs hero" style="top:1340px">
   <span class="chip dark"><svg viewBox="0 0 40 40" style="stroke:#ff8f8f"><path d="M10 10l20 20M30 10L10 30"/></svg>ожидание</span>
   &nbsp;
   <span class="chip"><svg viewBox="0 0 40 40" style="stroke:#5E1726"><path d="M9 21l7 7 15-16"/></svg>сразу на месте</span>
@@ -103,13 +101,12 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
 
 <!-- grid 200 -->
 <div id="g200" class="abs" style="left:0;top:0;width:1080px;height:1920px">
-  <div class="hero abs" style="top:700px"><span class="script" style="font-size:120px;color:#fff">всего</span> <span id="gnum" style="font-size:180px;color:var(--gold);letter-spacing:-4px">200</span></div>
+  <div class="hero abs" style="top:1185px"><span class="script" style="font-size:95px;color:#fff">всего</span> <span id="gnum" style="font-size:130px;color:var(--gold);letter-spacing:-4px">200</span></div>
   <div id="grid" class="abs"></div>
-  <div class="hero abs" style="top:1460px"><span class="chip">каждому покупателю — сюрприз</span></div>
 </div>
 
 <!-- question -->
-<div id="h3" class="abs hero" style="top:1030px">
+<div id="h3" class="abs hero" style="top:1190px">
   <div class="sans" style="font-size:62px;letter-spacing:4px">А ЧТО ДОСТАНЕТСЯ</div>
   <div class="script" style="font-size:250px;margin-top:-10px">тебе?</div>
 </div>
@@ -146,8 +143,8 @@ function show(el,t,a,b,dy=40){const p=(t-a)/.35, q=(t-(b-.25))/.25;
 const g=$('grid');for(let i=0;i<200;i++){const e=document.createElement('i');g.appendChild(e)}
 const cells=[...g.children];
 // sparkles
-const sp=$('sparks');const SP=[];
-for(let i=0;i<14;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 40 40');s.setAttribute('class','spark');s.innerHTML='<path d="M20 0l4 16 16 4-16 4-4 16-4-16-16-4 16-4z" fill="#F2D3A2"/>';sp.appendChild(s);const a=i/14*Math.PI*2+0.3*Math.sin(i*7);SP.push({s,a,r:220+80*((i*37)%5)/5,d:(i%4)*.05})}
+const SP=[];
+for(let i=0;i<0;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 40 40');s.setAttribute('class','spark');s.innerHTML='<path d="M20 0l4 16 16 4-16 4-4 16-4-16-16-4 16-4z" fill="#F2D3A2"/>';sp.appendChild(s);const a=i/14*Math.PI*2+0.3*Math.sin(i*7);SP.push({s,a,r:220+80*((i*37)%5)/5,d:(i%4)*.05})}
 // snow
 const sn=$('snow').getContext('2d');
 function rnd(i){const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x)}
@@ -159,7 +156,7 @@ function snow(t,amt){sn.clearRect(0,0,1080,1920);if(amt<=0)return;
 
 const HL=new Set(['подарок','подарок.','подарков.','феей','200','конвертов?','сюрпризы','крутые.','10','тысяч','тенге','конверт.','сразу','никто.','вам?','вместе.']);
 // periods where captions are hidden (hero graphics replace them)
-const HIDE=[[2.6,3.95],[6.4,7.75],[8.25,10.9],[21.4,22.95],[31.7,33.3],[33.95,35.2],[37.2,99]];
+const HIDE=[[37.2,99]];
 const W=window.WORDS;
 function caption(t){const span=$('cap').firstChild;
   if(HIDE.some(([a,b])=>t>=a&&t<b)){span.style.opacity=0;return}
@@ -195,6 +192,7 @@ function render(t){
   // pill & tiles B
   show($('pillB'),t,17.65,29.75,-30);
   tiles($('tilesB'),t,17.8,29.75,[18.7,22.98,26.02],[22.3,24.6,28.4]);
+  $('tilesB').style.opacity=1-Math.max(win(t,21.3,23.1,.25,.25),win(t,24.75,26.25,.25,.25));
   show($('price'),t,21.45,22.95,50);
   show($('nowait'),t,24.88,26.1,40);
   // grid

@@ -39,8 +39,6 @@ tick(8.35, 9.35, 18); tick(31.85, 32.85, 18)
 add(chime(), 9.32, .22); add(chime(1567.98), 32.85, .2)
 add(chime(1046.5, 2.5), 37.5, .2); add(chime(1567.98, 2.5), 37.62, .12)
 # sparkle shimmer for "фея"
-for k in range(10):
-    add(chime(2093 + 220 * k, .5), 6.5 + k * .05, .05)
 out /= max(1, np.abs(out).max() / .9)
 w = wave.open('sfx.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((out * 32767).astype(np.int16).tobytes()); w.close()
