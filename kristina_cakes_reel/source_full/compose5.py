@@ -24,7 +24,7 @@ def win(t, a, b, f=0.3):
     return min(sm((t - a) / f), 1 - sm((t - (b - f)) / f))
 
 PUNCH = []
-FOCUS = [(42.55, 50.6), (147.1, 153.45)]
+FOCUS = []
 def segz(t):
     k = max([i for i, s in enumerate(SEGT) if s <= t + 1e-6] + [0])
     return 1.0 if k % 2 == 0 else 1.075

@@ -45,7 +45,7 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
 .tt.L .s{margin-left:60px}
 .tt.top .a,.tt.top .b{font-size:122px}.tt.top .s{font-size:245px;margin:-62px 0 -50px}
 .tt.sm .a,.tt.sm .b{font-size:115px}.tt.sm .s{font-size:230px;margin:-58px 0 -46px}.tt.R .s{margin-right:-20px}
-.scrim{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.72),rgba(0,0,0,.45) 72%)}
+.scrim{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,.40),rgba(0,0,0,.55) 75%)}
 #card{left:80px;right:80px;top:560px;border-radius:56px;background:var(--rasp);padding:64px 50px 60px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.45)}
 #card hr{border:0;height:2px;background:rgba(255,255,255,.35);margin:40px 20px}
 #card .t{font-size:50px;line-height:1.15}
@@ -71,8 +71,8 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
   <div class="pc"><div class="w">бельгийский шоколад</div><div class="n" data-v="5000">0</div></div>
 </div>
 <div id="scrim1" class="abs scrim"></div>
-<div id="t1" class="abs tt ye L sm" style="top:860px;left:50px"><div class="a"><b data-v="300">0</b> грамм</div><div class="s">чистого</div><div class="b">шоколада</div></div>
-<div id="t1b" class="abs" style="top:1420px;left:60px"><span class="chip"><span class="ic" data-ic="heart"></span>+ нежнейшая начинка</span></div>
+<div id="t1" class="abs tt ye L sm" style="top:1150px;left:50px"><div class="a"><b data-v="300">0</b> грамм</div><div class="s">чистого</div><div class="b">шоколада</div></div>
+<div id="t1b" class="abs" style="top:1530px;left:60px"><span class="chip"><span class="ic" data-ic="heart"></span>+ нежнейшая начинка</span></div>
 
 <div id="pK" class="abs c pill"><div class="in"><div class="q" data-ic="chat"></div>клиенты просили</div></div>
 <div id="cK" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="feather"></span>крем менее жирный</span></div>
@@ -99,7 +99,7 @@ body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
   <div class="pc"><div class="w">до</div><div class="n" data-v="5500">0</div></div>
 </div>
 <div id="scrim2" class="abs scrim"></div>
-<div id="t2" class="abs tt cy sm" style="top:1190px"><div class="a">Дизайн</div><div class="s">в подарок</div><div class="b">без доплаты</div></div>
+<div id="t2" class="abs tt cy sm" style="top:1265px"><div class="a">Дизайн</div><div class="s">в подарок</div><div class="b">без доплаты</div></div>
 
 <div id="pF" class="abs c pill"><div class="in"><div class="q" data-ic="brush"></div>как мы рисуем?</div></div>
 <div id="sF" class="abs set" style="top:1235px;column-gap:26px"></div>
@@ -259,7 +259,7 @@ function render(t){
   { const p=(t-183.7)/.6; if(t<183.7) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*260,.92+.08*eb(p));
     [...$('card').children].forEach((k,i)=>{const q=(t-183.9-i*.14)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
   caption(t);
-  const L=(location.hash||'#all').slice(1), back=['h1','h2','h3','h4','scrim1','t1','scrim2'];
+  const L=(location.hash||'#all').slice(1), back=['h1','h2','h3','h4'];
   if(L!=='all') document.querySelectorAll('body > .abs').forEach(e=>{const isB=back.includes(e.id); if((L==='back')!==isB) e.style.display='none'});
 }
 window.render=render;
