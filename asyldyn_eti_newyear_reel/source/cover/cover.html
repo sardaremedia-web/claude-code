@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Gilroy;src:url(assets/Gilroy-Bold.ttf)}
+@font-face{font-family:Script;src:url(assets/KZSignPainter.ttf)}
+:root{--g:#00A859;--g2:#00783F;--y:#FFD43B}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Gilroy;color:#fff;letter-spacing:-1px}
+#bg{position:absolute;left:50%;top:0;height:1920px;transform:translateX(-50%)}
+.tt{position:absolute;left:140px;right:140px;display:flex;flex-direction:column;align-items:center}
+.tt .a,.tt .b{font-size:96px;line-height:.9;letter-spacing:-1px;white-space:nowrap;text-transform:lowercase;text-shadow:0 6px 26px rgba(0,0,0,.55),0 0 3px rgba(0,0,0,.35)}
+.tt .s{font-family:Script;font-size:210px;line-height:.8;margin:-44px 0 -36px;white-space:nowrap;position:relative;z-index:2;color:var(--y);letter-spacing:-1px;text-shadow:-5px 9px 16px rgba(0,0,0,.55)}
+.chip{position:absolute;left:140px;right:140px;display:flex;justify-content:center}
+.chip span{display:inline-flex;align-items:center;gap:14px;padding:12px 34px 12px 14px;border-radius:60px;background:var(--g);font-size:44px;box-shadow:0 10px 30px rgba(0,30,15,.4)}
+.chip b{background:var(--y);color:var(--g2);border-radius:40px;padding:6px 18px;font-size:32px}
+</style></head><body>
+<img id="bg" src="">
+<div class="tt" id="tt"><div class="a"></div><div class="s"></div><div class="b"></div></div>
+<div class="chip" id="ch"><span><b></b><i style="font-style:normal"></i></span></div>
+<script>
+const q=new URLSearchParams(location.search);
+bg.src=q.get('img');bg.style.marginLeft=(q.get('dx')||0)+'px';
+const [a,s,b]=q.get('t').split('|');tt.children[0].textContent=a;tt.children[1].textContent=s;tt.children[2].textContent=b;tt.style.top=q.get('ty')+'px';
+const [c1,c2]=q.get('c').split('|');ch.querySelector('b').textContent=c1;ch.querySelector('i').textContent=c2;ch.style.top=q.get('cy')+'px';
+document.fonts.ready.then(()=>{document.querySelectorAll('.tt>div').forEach(e=>{e.style.display='inline-block';const w=e.getBoundingClientRect().width;e.style.display='';if(w>800)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*800/w)+'px'});document.title='ready'});
+</script></body></html>
