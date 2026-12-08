@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Giorgio;src:url(assets/GiorgioSansLCG-Bold.otf)}
+@font-face{font-family:Script;src:url(assets/KZSignPainter.ttf)}
+:root{--rasp:#B8175C;--rasp2:#8E0E45;--gold:#F4D7A6;--cyan:#FF8DBA;--yel:#F4D7A6}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
+.abs{position:absolute}
+.c{left:0;right:0;text-align:center}
+#cap{top:950px;height:130px;display:flex;justify-content:center;align-items:center}
+#cap span{font-size:80px;letter-spacing:-.5px;text-shadow:0 4px 22px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.6);display:inline-block;white-space:nowrap}
+#cap span.hl{background:var(--rasp);border-radius:18px;padding:0 22px 6px;text-shadow:none;box-shadow:0 10px 30px rgba(60,0,20,.35)}
+.pill{top:1135px;display:flex;justify-content:center}
+.pill .in{display:flex;align-items:center;gap:16px;padding:11px 32px 11px 11px;border-radius:60px;background:var(--rasp);font-size:38px;box-shadow:0 10px 30px rgba(80,0,30,.35)}
+.pill .q{width:54px;height:54px;border-radius:50%;background:#fff;color:var(--rasp);display:flex;align-items:center;justify-content:center;font-size:34px}
+.pill .q svg{width:36px;height:36px;fill:none;stroke:var(--rasp);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.set{left:0;right:0;display:flex;flex-wrap:wrap;justify-content:center;row-gap:18px}
+.tile{position:relative;box-sizing:border-box;border-radius:32px;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 12px 30px rgba(60,0,20,.30)}
+.box{display:flex;align-items:center;justify-content:center}
+.box svg{width:100%;height:100%;fill:none;stroke:var(--rasp);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.tile.on{background:var(--rasp)}
+.tile.on .box svg{stroke:#fff}
+.lb{font-size:28px;text-align:center;line-height:1.05;color:var(--rasp);white-space:nowrap}
+.tile.on .lb{color:#fff}
+.bd{position:absolute;top:-12px;right:-12px;height:44px;min-width:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0 2px;box-sizing:border-box}
+.bd svg{width:26px;height:26px;fill:none;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.prices{left:0;right:0;display:flex;justify-content:center;gap:30px}
+.pc{position:relative;width:410px;height:250px;box-sizing:border-box;border-radius:36px;background:rgba(255,255,255,.97);color:var(--rasp);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(60,0,20,.32)}
+.pc .w{font-size:30px;letter-spacing:1px;padding:6px 20px;border-radius:30px;background:#FBE3EC;color:var(--rasp)}
+.pc .n{font-size:112px;line-height:1.05;margin-top:6px;white-space:nowrap}
+.pc.on{background:var(--rasp);color:#fff}
+.pc.on .w{background:#fff;color:var(--rasp)}
+.hero{left:0;right:0;text-align:center}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:12px 30px 12px 14px;border-radius:50px;background:#fff;color:var(--rasp);font-size:40px;box-shadow:0 10px 30px rgba(60,0,20,.3)}
+.chip .ic{width:52px;height:52px;border-radius:50%;background:var(--rasp);display:flex;align-items:center;justify-content:center}
+.chip .ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+/* title style from the client's reference: condensed white caps + overlapping colored script */
+.tt{left:70px;right:70px;display:flex;flex-direction:column;align-items:center}
+.tt.L{align-items:flex-start}.tt.R{align-items:flex-end}
+.tt .a,.tt .b{font-size:150px;line-height:.86;letter-spacing:0;white-space:nowrap;text-transform:lowercase;text-shadow:0 6px 26px rgba(0,0,0,.45)}
+.tt .s{font-family:Script;font-size:300px;line-height:.8;margin:-78px 0 -62px;white-space:nowrap;position:relative;z-index:2;
+  text-shadow:-6px 10px 14px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.3)}
+.tt.cy .s{color:var(--cyan)} .tt.ye .s{color:var(--yel)}
+.tt.L .s{margin-left:60px}
+.tt.top .a,.tt.top .b{font-size:122px}.tt.top .s{font-size:245px;margin:-62px 0 -50px}
+.tt.sm .a,.tt.sm .b{font-size:115px}.tt.sm .s{font-size:230px;margin:-58px 0 -46px}.tt.R .s{margin-right:-20px}
+.scrim{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,.72),rgba(0,0,0,.45) 72%)}
+#card{left:80px;right:80px;top:560px;border-radius:56px;background:var(--rasp);padding:64px 50px 60px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+#card hr{border:0;height:2px;background:rgba(255,255,255,.35);margin:40px 20px}
+#card .t{font-size:50px;line-height:1.15}
+#card .s2{font-family:Script;font-size:84px;color:var(--gold);margin-top:6px}
+#card .row{display:flex;justify-content:center;gap:16px;margin-top:34px}
+#card .row span{display:inline-flex;align-items:center;gap:10px;padding:10px 24px;border-radius:40px;background:#fff;color:var(--rasp);font-size:34px}
+#card .row svg{width:34px;height:34px;fill:none;stroke:var(--rasp);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+
+<!-- BACK layer titles (behind the person) -->
+<div id="h1" class="abs tt cy top" style="top:96px"><div class="a">Новогодний</div><div class="s">подарок</div><div class="b">от меня</div></div>
+<div id="h2" class="abs tt ye L top" style="top:96px"><div class="a">Новинка</div><div class="s">ленивые</div><div class="b">тортики</div></div>
+<div id="h3" class="abs tt cy R top" style="top:96px"><div class="a">Подарочные</div><div class="s">боксы</div><div class="b">к Новому году</div></div>
+<div id="h4" class="abs tt ye top" style="top:96px"><div class="a">Бенто</div><div class="s">тортики</div><div class="b">каждый день</div></div>
+
+<!-- FRONT layer -->
+<div id="cA" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="heart"></span>для любимых и близких</span></div>
+<div id="pN" class="abs c pill"><div class="in"><div class="q" data-ic="cake"></div>что внутри?</div></div>
+<div id="sN" class="abs set" style="top:1235px;column-gap:24px"></div>
+<div id="pA" class="abs c pill"><div class="in"><div class="q" data-ic="tag"></div>сколько стоит?</div></div>
+<div id="sA" class="abs prices" style="top:1235px">
+  <div class="pc"><div class="w">шоколадная глазурь</div><div class="n" data-v="3000">0</div></div>
+  <div class="pc"><div class="w">бельгийский шоколад</div><div class="n" data-v="5000">0</div></div>
+</div>
+<div id="scrim1" class="abs scrim"></div>
+<div id="t1" class="abs tt ye L sm" style="top:860px;left:50px"><div class="a"><b data-v="300">0</b> грамм</div><div class="s">чистого</div><div class="b">шоколада</div></div>
+<div id="t1b" class="abs" style="top:1420px;left:60px"><span class="chip"><span class="ic" data-ic="heart"></span>+ нежнейшая начинка</span></div>
+
+<div id="pK" class="abs c pill"><div class="in"><div class="q" data-ic="chat"></div>клиенты просили</div></div>
+<div id="cK" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="feather"></span>крем менее жирный</span></div>
+<div id="pB" class="abs c pill"><div class="in"><div class="q" data-ic="heart"></div>фигура к Новому году?</div></div>
+<div id="cB" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="gift"></span>от сладкого не отказываемся!</span></div>
+<div id="pC" class="abs c pill"><div class="in"><div class="q" data-ic="feather"></div>ленивые тортики</div></div>
+<div id="sC" class="abs set" style="top:1235px;column-gap:24px"></div>
+<div id="pC2" class="abs c pill"><div class="in"><div class="q" data-ic="tag"></div>цена</div></div>
+<div id="sC2" class="abs prices" style="top:1235px">
+  <div class="pc"><div class="w">800 г</div><div class="n" data-v="5000">0</div></div>
+  <div class="pc"><div class="w">1 кг</div><div class="n" data-v="6000">0</div></div>
+</div>
+<div id="cP" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="tag"></span>прайс скоро выставим</span></div>
+
+<div id="pD" class="abs c pill"><div class="in"><div class="q" data-ic="gift"></div>что внутри?</div></div>
+<div id="sD" class="abs set" style="top:1235px;left:60px;right:60px;column-gap:18px"></div>
+<div id="cD" class="abs prices" style="top:1235px"><div class="pc" style="width:520px"><div class="w">набор в упаковке</div><div class="n" data-v="3500">0</div></div></div>
+<div id="cD2" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="gift"></span>подарочная упаковка с бантиком</span></div>
+
+<div id="pE" class="abs c pill"><div class="in"><div class="q" data-ic="cake"></div>бенто-тортики</div></div>
+<div id="cE" class="abs hero" style="top:1235px"><span class="chip"><span class="ic" data-ic="cal"></span>в свободной продаже</span></div>
+<div id="sE" class="abs prices" style="top:1235px">
+  <div class="pc"><div class="w">от</div><div class="n" data-v="4000">0</div></div>
+  <div class="pc"><div class="w">до</div><div class="n" data-v="5500">0</div></div>
+</div>
+<div id="scrim2" class="abs scrim"></div>
+<div id="t2" class="abs tt cy sm" style="top:1190px"><div class="a">Дизайн</div><div class="s">в подарок</div><div class="b">без доплаты</div></div>
+
+<div id="pF" class="abs c pill"><div class="in"><div class="q" data-ic="brush"></div>как мы рисуем?</div></div>
+<div id="sF" class="abs set" style="top:1235px;column-gap:26px"></div>
+<div id="pG" class="abs c pill"><div class="in"><div class="q" data-ic="cake"></div>торты на витрине</div></div>
+<div id="sG" class="abs set" style="top:1235px;column-gap:20px"></div>
+
+<div id="card" class="abs">
+  <img src="assets/logo_white.png" style="width:520px;display:block;margin:0 auto">
+  <hr>
+  <div class="t">Новогодние десерты<br>и подарочные боксы</div>
+  <div class="s2">заказывайте!</div>
+  <div class="row"><span data-ici="chat">WhatsApp</span><span data-ici="plane">Direct</span></div>
+</div>
+
+<div id="cap" class="abs c"><span></span></div>
+
+<script src="words.js"></script>
+<script>
+const IC={
+heart:'<path d="M40 64S12 48 12 30a14 14 0 0 1 28-6 14 14 0 0 1 28 6c0 18-28 34-28 34z"/>',
+tag:'<path d="M12 40V14h26l30 30-26 26z"/><circle cx="25" cy="27" r="4"/>',
+gift:'<rect x="14" y="34" width="52" height="32" rx="4"/><rect x="10" y="24" width="60" height="12" rx="3"/><path d="M40 24v42M40 24c-6-10-18-11-16-3 2 5 16 3 16 3zM40 24c6-10 18-11 16-3-2 5-16 3-16 3z"/>',
+cake:'<path d="M16 42h48v24H16z"/><path d="M16 42c0-6 8-10 24-10s24 4 24 10"/><path d="M16 52c6 4 10-2 16 2s10-2 16 2 10-2 16 2"/><path d="M40 32v-10"/><path d="M40 12c3 3 3 6 0 8-3-2-3-5 0-8z"/>',
+cream:'<path d="M20 66h40l4-22H16z"/><path d="M18 44c-2-8 6-12 10-10 0-8 8-12 12-8 4-4 12 0 12 8 4-2 12 2 10 10"/><path d="M34 22c2-6 8-8 12-6"/>',
+choco:'<rect x="18" y="12" width="44" height="56" rx="4"/><path d="M18 31h44M18 50h44M40 12v56"/>',
+choice:'<rect x="12" y="14" width="24" height="24" rx="5"/><rect x="44" y="14" width="24" height="24" rx="5"/><rect x="12" y="44" width="24" height="24" rx="5"/><rect x="44" y="44" width="24" height="24" rx="5"/><path d="M49 56l5 5 9-10"/>',
+feather:'<path d="M62 14C32 18 18 40 18 66"/><path d="M62 14c2 22-12 36-38 40M30 46h14M38 34h12"/>',
+layers:'<path d="M40 12l28 14-28 14-28-14z"/><path d="M12 40l28 14 28-14M12 54l28 14 28-14"/>',
+eye:'<path d="M8 40s12-20 32-20 32 20 32 20-12 20-32 20S8 40 8 40z"/><circle cx="40" cy="40" r="9"/>',
+slice:'<path d="M10 52L56 24l14 12v16z"/><path d="M10 52v12h60V52"/><path d="M10 58h60"/><circle cx="58" cy="17" r="5"/>',
+ferrero:'<circle cx="40" cy="40" r="19"/><path d="M21 40c-6-4-9-9-7-14 5 1 8 4 10 8M59 40c6-4 9-9 7-14-5 1-8 4-10 8M21 40c-6 4-9 9-7 14 5-1 8-4 10-8M59 40c6 4 9 9 7 14-5-1-8-4-10-8"/><path d="M31 36c5-4 11-4 16-1M33 46c4 2 9 2 13-1"/>',
+potato:'<path d="M14 48c-4-16 10-26 24-23 12-7 28 0 28 16 3 11-6 21-20 20-12 4-28 2-32-13z"/><circle cx="29" cy="38" r="2.4"/><circle cx="46" cy="33" r="2.4"/><circle cx="54" cy="47" r="2.4"/><circle cx="35" cy="52" r="2.4"/>',
+nut:'<path d="M14 46a26 26 0 0 1 52 0z"/><path d="M14 46h52v6a26 14 0 0 1-52 0z"/><path d="M26 36c4-6 8-6 14 0 6-6 10-6 14 0"/>',
+whoopie:'<path d="M14 32c0-8 12-13 26-13s26 5 26 13-12 8-26 8-26 0-26-8z"/><path d="M14 52c0 8 12 10 26 10s26-2 26-10-12-6-26-6-26-2-26 6z"/><path d="M16 42c6 5 42 5 48 0"/>',
+pavlova:'<path d="M12 50c4 11 52 11 56 0"/><path d="M12 50c0-8 10-12 28-12s28 4 28 12"/><path d="M28 38c0-8 6-12 12-22 6 10 12 14 12 22"/><circle cx="40" cy="30" r="3"/>',
+souffle:'<path d="M14 30l26-12 26 12v24l-26 12-26-12z"/><path d="M14 30l26 12 26-12M40 42v24"/>',
+anthill:'<path d="M10 62c6-22 18-38 30-38s24 16 30 38z"/><circle cx="32" cy="46" r="2.5"/><circle cx="44" cy="38" r="2.5"/><circle cx="50" cy="52" r="2.5"/><circle cx="36" cy="56" r="2.5"/><circle cx="40" cy="28" r="2.5"/>',
+hand:'<path d="M28 66c-8-6-14-14-14-22V32a4 4 0 0 1 8 0v8M22 40V20a4 4 0 0 1 8 0v18M30 36V16a4 4 0 0 1 8 0v20M38 36V20a4 4 0 0 1 8 0v24l6-6a4 4 0 0 1 6 6L46 62c-4 4-10 6-18 4z"/>',
+machine:'<rect x="12" y="28" width="56" height="28" rx="5"/><path d="M24 28V14h32v14M24 56v10h32V56"/><circle cx="56" cy="40" r="3"/>',
+brush:'<path d="M64 12L36 42"/><path d="M36 42c-8-5-17 0-17 9 0 6-4 9-9 11 13 5 27 1 29-9z"/>',
+velvet:'<path d="M38 12l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path d="M62 52l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+cheese:'<path d="M12 58l52-28 6 28z"/><path d="M12 58V46l52-16"/><circle cx="36" cy="50" r="3"/><circle cx="53" cy="48" r="3"/>',
+scale:'<path d="M14 66h52l-7-34H21z"/><circle cx="40" cy="22" r="9"/><path d="M40 22l5-5"/>',
+cal:'<rect x="12" y="18" width="56" height="48" rx="6"/><path d="M12 32h56M26 12v12M54 12v12"/><path d="M29 48l8 8 14-15"/>',
+chat:'<path d="M40 12a27 27 0 0 0-23 41l-4 15 15-4a27 27 0 1 0 12-52z"/><path d="M30 32c0 10 8 18 18 18l4-5-6-4-3 3c-4-2-6-4-8-8l3-3-4-6z"/>',
+plane:'<path d="M68 12L10 36l24 8 8 24z"/><path d="M34 44L68 12"/>',
+check:'<path d="M9 21l7 7 15-16"/>', cross:'<path d="M11 11l18 18M29 11L11 29"/>'
+};
+const svg=(k,vb='0 0 80 80')=>`<svg viewBox="${vb}">${IC[k]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
+document.querySelectorAll('[data-ici]').forEach(e=>e.innerHTML=svg(e.dataset.ici)+e.textContent);
+
+const $=id=>document.getElementById(id);
+document.fonts.ready.then(()=>document.querySelectorAll('.tt .a,.tt .b,.tt .s').forEach(e=>{e.style.display='inline-block';const w=e.getBoundingClientRect().width;e.style.display='';if(w>940)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*940/w)+'px'}));
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function setT(el,op,ty=0,sc=1,blur=0){el.style.opacity=op;el.style.transform=`translateY(${ty}px) scale(${sc})`;el.style.filter=blur>0.05?`blur(${blur}px)`:'none';el.style.visibility=op<=0.001?'hidden':'visible'}
+function show(el,t,a,b,dy=40){const p=(t-a)/.35,q=(t-(b-.25))/.25;
+  if(t<a||t>b){setT(el,0);return}
+  const inn=eb(p),out=eo(q);
+  setT(el,cl(Math.min(p*2.5,1)-out),(1-cl(inn))*dy+out*-20,.9+.1*inn-.04*out,(1-cl(p*2))*10+out*8)}
+function fade(el,t,a,b,fi=.3,fo=.3){if(t<a||t>b){setT(el,0);return}setT(el,Math.min(eo((t-a)/fi),1-eo((t-(b-fo))/fo)))}
+// title animation: caps slide in from opposite sides, script writes on (left-to-right wipe), all leave together
+function title(el,t,a,b){if(t<a||t>b){setT(el,0);return}
+  const out=eo((t-(b-.35))/.35);setT(el,1-out,-30*out,1+.03*(t-a)/(b-a),out*8);
+  const [l1,sc,l2]=el.children;
+  const p1=eo((t-a)/.45),p2=eo((t-a-.25)/.6),p3=eo((t-a-.15)/.45);
+  l1.style.opacity=cl((t-a)/.25);l1.style.transform=`translateX(${(1-p1)*-140}px)`;
+  l2.style.opacity=cl((t-a-.15)/.25);l2.style.transform=`translateX(${(1-p3)*140}px)`;
+  sc.style.opacity=t>=a+.25?1:0;sc.style.clipPath=`inset(-40% ${(1-p2)*100}% -40% -10%)`;
+  sc.style.transform=`scale(${.92+.08*p2})`}
+
+function build(el,w,h,isz,items){el.innerHTML='';return items.map(it=>{
+  const d=document.createElement('div');d.className='tile';d.style.width=w+'px';d.style.height=h+'px';
+  d.innerHTML=`<div class="box" style="width:${isz}px;height:${isz}px">${svg(it.ic)}</div><div class="lb">${it.lb}</div>`;
+  (it.badges||[]).forEach(b=>{const s=document.createElement('div');s.className='bd';
+    s.innerHTML=svg(b.k,'0 0 40 40'); s.firstChild.style.stroke=b.col||'#B8175C'; d.appendChild(s); b.el=s});
+  el.appendChild(d); it.el=d; return it})}
+function runSet(items,t,b){items.forEach(it=>{const el=it.el;const ti=it.in;
+  if(t<ti||t>b){setT(el,0);return}
+  const p=(t-ti)/.4,out=eo((t-(b-.3))/.3);
+  el.classList.toggle('on',(it.on||[]).some(([s,e])=>t>=s&&t<e));
+  const lastOn=(it.on||[]).map(x=>x[0]).filter(s=>s<=t).pop();
+  const pulse=lastOn!==undefined?1+.1*Math.exp(-(t-lastOn)*5)*Math.sin(cl((t-lastOn)*9,0,3.14)):1;
+  setT(el,cl(p*2.5)-out,(1-eb(p))*36,(.75+.25*eb(p))*pulse);
+  (it.badges||[]).forEach(bd=>{const q=(t-bd.t)/.3;bd.el.style.opacity=t>=bd.t?1:0;bd.el.style.transform=`scale(${eb(q)})`})})}
+const nextOn=(arr,i,end)=>i+1<arr.length?arr[i+1].in:end;
+const fmt=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function prices(el,t,a,b,spec){[...el.children].forEach((c,i)=>{const s=spec[i];
+  if(t<s.in||t>b){setT(c,0);return}
+  const p=(t-s.in)/.4,out=eo((t-(b-.3))/.3);
+  c.classList.toggle('on',!!(s.on&&t>=s.on[0]&&t<s.on[1]));
+  const pulse=s.on&&t>=s.on[0]?1+.08*Math.exp(-(t-s.on[0])*5)*Math.sin(cl((t-s.on[0])*9,0,3.14)):1;
+  setT(c,cl(p*2.5)-out,(1-eb(p))*36,(.8+.2*eb(p))*pulse);
+  const n=c.querySelector('.n'),v=+n.dataset.v,ct=s.count??s.in;n.textContent=t<ct-.05?'?':fmt(v*eo((t-ct)/.7))})}
+
+const N=build($('sN'),300,200,96,[
+ {ic:'cream',lb:'сливочная<br>начинка',in:20.36},{ic:'choco',lb:'шоколадный<br>крем',in:21.46},{ic:'choice',lb:'начинка<br>на выбор',in:23.54}]);
+N.forEach((it,i)=>it.on=[[it.in,nextOn(N,i,26.2)]]);
+const C=build($('sC'),300,200,96,[
+ {ic:'feather',lb:'меньше<br>жирного крема',in:77.4,badges:[{k:'check',t:77.8}]},
+ {ic:'layers',lb:'видны<br>все коржи',in:83.74,badges:[{k:'check',t:84.1}]},
+ {ic:'eye',lb:'видна<br>начинка',in:85.7,badges:[{k:'check',t:86.0}]}]);
+C.forEach((it,i)=>it.on=[[it.in,nextOn(C,i,86.75)]]);
+const D=build($('sD'),200,176,92,[
+ {ic:'slice',lb:'пирожные',in:109.98},{ic:'ferrero',lb:'Ферреро',in:111.34},{ic:'potato',lb:'картошка',in:112.4},{ic:'nut',lb:'орешки',in:114.14},
+ {ic:'whoopie',lb:'вупи-пай',in:115.56},{ic:'pavlova',lb:'павлова',in:118.3},{ic:'souffle',lb:'птичье<br>молоко',in:119.34},{ic:'anthill',lb:'муравейник',in:122.22}]);
+D.forEach((it,i)=>it.on=[[it.in,nextOn(D,i,123.1)]]);
+const F=build($('sF'),280,200,96,[
+ {ic:'hand',lb:'ручная<br>работа',in:158.92,badges:[{k:'check',t:159.3}]},
+ {ic:'machine',lb:'без<br>принтера',in:162.98,badges:[{k:'cross',col:'#E0245E',t:163.4}]},
+ {ic:'brush',lb:'ручная<br>роспись',in:164.9,badges:[{k:'check',t:165.3}]}]);
+F.forEach((it,i)=>it.on=[[it.in,nextOn(F,i,168.4)]]);
+const G=build($('sG'),225,200,88,[
+ {ic:'velvet',lb:'велюровое<br>покрытие',in:174.14},{ic:'cheese',lb:'крем-чиз',in:175.98},
+ {ic:'brush',lb:'дизайн<br>бесплатно',in:177.2,badges:[{k:'check',t:177.6}]},{ic:'scale',lb:'цена<br>по весу',in:182.22}]);
+G.forEach((it,i)=>it.on=[[it.in,nextOn(G,i,183.6)]]);
+
+const HL=new Set(['подарочки','близких','начинка','сливочная','шоколадным','3','шоколадной','глазури','бельгийского','шоколада','5','шоколад','300','грамм','начинка','ленивые','жирный','стройные','сладкого','лишнего','жирного','коржей','6','800','1 000','прайс','боксы','подарочные','пирожные','ферреро','картошка','орешки','вупи-пай','павлова','птичье','молоко','муравейник','3 500','бантик','ежедневно','бенто','свободной','продаже','4 000','5 500','дизайн','ручная','работа','машинка','рисовка','витрине','велюровые','чиз','весу']);
+const HIDE=[[0,5.75],[42.55,50.6],[51.25,56.3],[96.9,102.95],[131.9,137.4],[147.1,153.45],[183.65,999]];
+const W=window.WORDS;
+function caption(t){const span=$('cap').firstChild;
+  if(HIDE.some(([a,b])=>t>=a&&t<b)){span.style.opacity=0;return}
+  let k=-1;for(let i=0;i<W.length;i++){const end=(i+1<W.length)?Math.min(W[i+1].s,W[i].e+0.35):W[i].e+0.4;if(t>=W[i].s-0.03&&t<end){k=i;break}}
+  if(k<0){span.style.opacity=0;return}
+  const w=W[k],clean=w.w.replace(/[.,!?…]+$/,'');span.textContent=clean;span.className=HL.has(clean.toLowerCase())?'hl':'';
+  const p=(t-(w.s-0.03))/.14;span.style.opacity=cl(p*2);span.style.transform=`scale(${.82+.18*eb(p)}) translateY(${(1-eo(p))*14}px)`}
+
+function render(t){
+  title($('h1'),t,0.05,5.75);
+  show($('cA'),t,10.45,15.55,40);
+  show($('pN'),t,15.6,26.2,-30); runSet(N,t,26.2);
+  show($('pA'),t,26.3,42.5,-30);
+  prices($('sA'),t,26.3,42.5,[{in:29.9,on:[30.14,33.4],count:30.14},{in:33.4,on:[41.58,42.5],count:41.58}]);
+  fade($('scrim1'),t,42.55,50.6,.35,.35); title($('t1'),t,42.55,50.6);
+  { const n=$('t1').querySelector('b');n.textContent=fmt(300*eo((t-42.75)/1.0)) }
+  show($('t1b'),t,47.6,50.6,40);
+  title($('h2'),t,51.25,56.3);
+  show($('pK'),t,56.35,64.9,-30); show($('cK'),t,63.1,64.9,40);
+  show($('pB'),t,65.4,71.0,-30); show($('cB'),t,69.3,71.0,40);
+  show($('pC'),t,71.05,86.75,-30); runSet(C,t,86.75);
+  show($('pC2'),t,86.8,96.9,-30);
+  prices($('sC2'),t,86.8,95.35,[{in:88.2,on:[88.36,89.8],count:88.36},{in:89.6,on:[89.8,95.35],count:89.8}]);
+  show($('cP'),t,95.4,96.9,40);
+  title($('h3'),t,96.9,102.95);
+  show($('pD'),t,103.0,131.4,-30); runSet(D,t,123.1);
+  prices($('cD'),t,123.1,126.9,[{in:123.15,on:[124.78,126.9],count:124.78}]);
+  show($('cD2'),t,127.0,131.4,40);
+  title($('h4'),t,131.9,137.4);
+  show($('pE'),t,137.45,147.05,-30);
+  show($('cE'),t,138.6,142.9,40);
+  prices($('sE'),t,142.95,147.05,[{in:142.95,on:[143.22,145.7],count:143.22},{in:145.6,on:[145.78,147.05],count:145.78}]);
+  fade($('scrim2'),t,147.1,153.45,.35,.35); title($('t2'),t,147.1,153.45);
+  show($('pF'),t,153.5,168.4,-30); runSet(F,t,168.4);
+  show($('pG'),t,169.5,183.6,-30); runSet(G,t,183.6);
+  { const p=(t-183.7)/.6; if(t<183.7) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*260,.92+.08*eb(p));
+    [...$('card').children].forEach((k,i)=>{const q=(t-183.9-i*.14)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
+  caption(t);
+  const L=(location.hash||'#all').slice(1), back=['h1','h2','h3','h4','scrim1','t1','scrim2'];
+  if(L!=='all') document.querySelectorAll('body > .abs').forEach(e=>{const isB=back.includes(e.id); if((L==='back')!==isB) e.style.display='none'});
+}
+window.render=render;
+</script>
+</body></html>
