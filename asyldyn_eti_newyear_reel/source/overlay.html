@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Gilroy;src:url(assets/Gilroy-Bold.ttf)}
+@font-face{font-family:Brillian;src:url(assets/BrillianCyrillic-Regular.ttf)}
+:root{--g:#00A859;--g2:#00783F;--y:#FFD43B}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Gilroy,sans-serif;color:#fff;letter-spacing:-1px}
+.pc .n,.pc .w,.lb,.chip,.pill .in,#etxt,#eaddr span,#eon span{letter-spacing:-1px}
+.abs{position:absolute}
+/* Instagram safe zone for lower UI: x 60..940 (right column of buttons), y <= 1500 */
+.lane{left:140px;right:140px}
+.cc{display:flex;justify-content:center}
+#cap{top:930px;height:130px;display:flex;justify-content:center;align-items:center}
+#cap span{font-size:70px;letter-spacing:-.5px;text-shadow:0 4px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.6);display:inline-block;white-space:nowrap}
+#cap span.hl{background:var(--g);border-radius:18px;padding:2px 22px 8px;text-shadow:none;box-shadow:0 10px 30px rgba(0,40,20,.35)}
+.pill{top:1100px}
+.pill .in{display:flex;align-items:center;gap:16px;padding:10px 30px 10px 10px;border-radius:60px;background:var(--g);font-size:34px;box-shadow:0 10px 30px rgba(0,40,20,.35)}
+.pill .q{width:52px;height:52px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}
+.pill .q svg{width:34px;height:34px;fill:none;stroke:var(--g);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.set{display:flex;flex-wrap:wrap;justify-content:center;row-gap:16px}
+.tile{position:relative;box-sizing:border-box;border-radius:30px;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 12px 30px rgba(0,30,15,.30)}
+.box{display:flex;align-items:center;justify-content:center}
+.box svg{width:100%;height:100%;fill:none;stroke:var(--g);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.tile.on{background:var(--g)}
+.tile.on .box svg{stroke:#fff}
+.lb{font-size:25px;text-align:center;line-height:1.08;color:var(--g2);white-space:nowrap}
+.tile.on .lb{color:#fff}
+.bd{position:absolute;top:-12px;right:-12px;height:42px;min-width:42px;border-radius:21px;background:var(--y);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);padding:0 10px;box-sizing:border-box;color:var(--g2);font-size:24px}
+.bd svg{width:24px;height:24px;fill:none;stroke:var(--g2);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.prices{display:flex;justify-content:center;gap:24px}
+.pc{position:relative;width:400px;height:230px;box-sizing:border-box;border-radius:34px;background:rgba(255,255,255,.97);color:var(--g2);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 34px rgba(0,30,15,.32)}
+.pc .w{font-size:28px;padding:6px 20px;border-radius:30px;background:#DDF4E7;color:var(--g2)}
+.pc .n{font-size:96px;line-height:1.05;margin-top:8px;white-space:nowrap}
+.pc .n small{font-size:44px;margin-left:8px}
+.pc.on{background:var(--g);color:#fff}
+.pc.on .w{background:var(--y);color:var(--g2)}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:10px 28px 10px 12px;border-radius:50px;background:#fff;color:var(--g2);font-size:36px;box-shadow:0 10px 30px rgba(0,30,15,.3);white-space:nowrap}
+.chip .ic{width:50px;height:50px;border-radius:50%;background:var(--g);display:flex;align-items:center;justify-content:center}
+.chip .ic svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.col{display:flex;flex-direction:column;align-items:center;gap:18px}
+/* client title style: small lowercase white Gilroy + big straight yellow script overlapping */
+.tt{display:flex;flex-direction:column;align-items:center}
+.tt .a,.tt .b{font-size:84px;line-height:.95;letter-spacing:-1px;white-space:nowrap;text-transform:lowercase;text-shadow:0 6px 24px rgba(0,0,0,.5)}
+.tt .s{font-family:Brillian;font-size:190px;line-height:.85;margin:-34px 0 -40px;white-space:nowrap;position:relative;z-index:2;color:var(--y);
+  text-shadow:-5px 9px 14px rgba(0,0,0,.5)}
+#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#13C36E 0%,#00A859 45%,#007A40 100%);overflow:hidden}
+#end .ring{position:absolute;left:50%;top:600px;border-radius:50%;border:3px solid rgba(255,255,255,.22);transform:translate(-50%,-50%)}
+#end .r1{width:780px;height:780px}#end .r2{width:1040px;height:1040px;border-color:rgba(255,255,255,.12)}
+#elogo{position:absolute;left:50%;top:600px;width:600px;transform:translate(-50%,-50%)}
+#eline{position:absolute;left:50%;top:950px;width:120px;height:8px;margin-left:-60px;border-radius:4px;background:var(--y)}
+#etxt{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:62px;text-transform:lowercase}
+#eaddr{position:absolute;left:0;right:0;top:1115px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#eaddr span,#eon span{display:inline-flex;align-items:center;gap:12px;padding:14px 36px 14px 22px;border-radius:50px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);font-size:44px}
+#eaddr svg,#eon svg{width:42px;height:42px;fill:none;stroke:var(--y);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#eon{position:absolute;left:0;right:0;top:1345px;display:flex;justify-content:center}
+#eon span{background:var(--y);border-color:var(--y);color:var(--g2)}
+#eon svg{stroke:var(--g2)}
+</style></head><body>
+
+
+<!-- FRONT layer -->
+<div id="pA" class="abs lane cc pill"><div class="in"><div class="q" data-ic="gift"></div>жаңа жылға не сыйлайсыз?</div></div>
+<div id="sA" class="abs lane set" style="top:1190px;column-gap:20px"></div>
+
+<div id="pB" class="abs lane cc pill"><div class="in"><div class="q" data-ic="tree"></div>жаңа жыл қарсаңында</div></div>
+<div id="sB" class="abs lane set" style="top:1190px;column-gap:20px"></div>
+
+<div id="cC" class="abs lane prices" style="top:1180px"><div class="pc" style="width:460px"><div class="w">небәрі</div><div class="n">0</div></div></div>
+
+<div id="pD" class="abs lane cc pill"><div class="in"><div class="q" data-ic="bone"></div>жілікке не кіреді?</div></div>
+<div id="sD" class="abs lane set" style="top:1190px;column-gap:20px"></div>
+<div id="sD2" class="abs lane set" style="top:1190px;column-gap:20px"></div>
+
+<div id="pE" class="abs lane cc pill"><div class="in"><div class="q" data-ic="star"></div>тиімді бағамен</div></div>
+<div id="sE" class="abs lane set" style="top:1190px;column-gap:24px"></div>
+
+<div id="pF" class="abs lane cc pill"><div class="in"><div class="q" data-ic="pin"></div>мекенжайымыз</div></div>
+<div id="sF" class="abs lane col" style="top:1200px"><span class="chip"><span class="ic" data-ic="pin"></span>9-шы микрорайон, 31</span><span class="chip"><span class="ic" data-ic="pin"></span>Бұқар жырау, 66</span></div>
+
+<div id="end" class="abs">
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <img id="elogo" src="assets/logo_white.png">
+  <div id="eline"></div>
+  <div id="etxt">жаңа жылға бір жілік сыйлаңыз</div>
+  <div id="eaddr"><span data-ici="pin">9-шы микрорайон, 31</span><span data-ici="pin">Бұқар жырау, 66</span></div>
+  <div id="eon"><span data-ici="phone">онлайн тапсырыс</span></div>
+</div>
+
+<script>
+const IC={
+star:'<path d="M40 10l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z"/>',
+hand:'<path d="M28 66c-8-6-14-14-14-22V32a4 4 0 0 1 8 0v8M22 40V20a4 4 0 0 1 8 0v18M30 36V16a4 4 0 0 1 8 0v20M38 36V20a4 4 0 0 1 8 0v24l6-6a4 4 0 0 1 6 6L46 62c-4 4-10 6-18 4z"/>',
+horse:'<path d="M22 70V50c-6-4-8-12-4-20l14-16 4 6 10-6 4 10c8 4 14 12 12 22l-8 4-4-8-8 2-4 10v16"/><circle cx="34" cy="30" r="2.5"/>',
+leaf:'<path d="M16 64C14 36 32 18 64 16c2 30-18 48-48 48z"/><path d="M16 64L48 32"/>',
+spine:'<rect x="30" y="8" width="20" height="12" rx="4"/><rect x="30" y="26" width="20" height="12" rx="4"/><rect x="30" y="44" width="20" height="12" rx="4"/><rect x="30" y="62" width="20" height="10" rx="4"/><path d="M30 14H18M50 14h12M30 32H16M50 32h14M30 50H18M50 50h12"/>',
+bone:'<path d="M24 56l32-32"/><path d="M20 52a7 7 0 1 0 8 8l4-4M24 56l-4-4a7 7 0 1 1 8-8l4 4M56 24l4 4a7 7 0 1 0-8-8l-4 4M56 24l-4-4a7 7 0 1 1 8 8l-4 4" />',
+qazy:'<path d="M14 54c0-20 14-34 34-36h6a8 8 0 0 1 0 16h-6c-10 2-18 10-18 20a8 8 0 0 1-16 0z"/><circle cx="58" cy="26" r="2"/><path d="M22 54h0M30 40h0"/>',
+gut:'<path d="M14 28c0-8 10-12 18-6s16 2 20-4 16-2 14 8-14 8-18 14 4 14-4 18-18-2-22 4-10 4-8-4"/>',
+carta:'<circle cx="40" cy="40" r="24"/><circle cx="40" cy="40" r="12"/>',
+pan:'<path d="M10 40h44a22 18 0 0 1-44 0z"/><path d="M54 42h16"/><path d="M24 32c0-6 4-6 4-12M36 32c0-6 4-6 4-12"/>',
+liver:'<path d="M12 40c0-16 20-24 40-22 14 2 18 12 12 22-6 12-18 18-30 18S12 52 12 40z"/><path d="M40 20v38"/>',
+heart:'<path d="M40 64S12 48 12 30a14 14 0 0 1 28-6 14 14 0 0 1 28 6c0 18-28 34-28 34z"/>',
+fat:'<rect x="12" y="24" width="56" height="34" rx="8"/><path d="M12 38c10 4 20-4 28 0s18 4 28 0"/>',
+leg:'<path d="M50 12c10 6 14 18 8 28-4 8-12 10-18 18l-6 10a6 6 0 0 1-10-6l6-10c4-8 2-16 6-24 4-10 8-16 14-16z"/><circle cx="24" cy="66" r="4"/>',
+weight:'<path d="M14 66h52l-7-34H21z"/><circle cx="40" cy="22" r="9"/><path d="M40 22l5-5"/>',
+bag:'<path d="M16 28h48l-4 40H20z"/><path d="M28 28v-6a12 12 0 0 1 24 0v6"/>',
+store:'<path d="M12 32l6-18h44l6 18"/><path d="M12 32c0 6 6 8 9 8s9-2 9-8c0 6 6 8 10 8s10-2 10-8c0 6 6 8 9 8s9-2 9-8"/><path d="M18 40v28h44V40M34 68V52h12v16"/>',
+phone:'<rect x="24" y="10" width="32" height="60" rx="7"/><path d="M36 62h8"/>',
+pin:'<path d="M40 70S18 46 18 30a22 22 0 0 1 44 0c0 16-22 40-22 40z"/><circle cx="40" cy="30" r="8"/>',
+gift:'<rect x="12" y="30" width="56" height="14" rx="3"/><path d="M16 44v24h48V44M40 30v38"/><path d="M40 30c-4-10-18-14-18-4s14 4 18 4c4 0 18 6 18-4s-14-6-18 4z"/>',
+tree:'<path d="M40 8l14 18h-8l12 16h-8l12 16H18l12-16h-8l12-16h-8z"/><path d="M40 58v12"/>',
+hip:'<path d="M16 22c8 6 16 6 24 0 8 6 16 6 24 0v14c0 14-10 26-24 30C26 62 16 50 16 36z"/><path d="M40 22v44"/>',
+check:'<path d="M9 21l7 7 15-16"/>'
+};
+const svg=(k,vb='0 0 80 80')=>`<svg viewBox="${vb}">${IC[k]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
+document.querySelectorAll('[data-ici]').forEach(e=>e.innerHTML=svg(e.dataset.ici)+e.textContent);
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function setT(el,op,ty=0,sc=1,blur=0){el.style.opacity=op;el.style.transform=`translateY(${ty}px) scale(${sc})`;el.style.filter=blur>0.05?`blur(${blur}px)`:'none';el.style.visibility=op<=0.001?'hidden':'visible'}
+function show(el,t,a,b,dy=40){const p=(t-a)/.35,q=(t-(b-.25))/.25;
+  if(t<a||t>b){setT(el,0);return}
+  const inn=eb(p),out=eo(q);
+  setT(el,cl(Math.min(p*2.5,1)-out),(1-cl(inn))*dy+out*-20,.9+.1*inn-.04*out,(1-cl(p*2))*10+out*8)}
+function title(el,t,a,b){if(t<a||t>b){setT(el,0);return}
+  const out=eo((t-(b-.35))/.35);setT(el,1-out,-30*out,1+.03*(t-a)/(b-a),out*8);
+  const [l1,sc,l2]=el.children;
+  const p1=eo((t-a)/.45),p2=eo((t-a-.25)/.6),p3=eo((t-a-.15)/.45);
+  l1.style.opacity=cl((t-a)/.25);l1.style.transform=`translateX(${(1-p1)*-120}px)`;
+  if(l2){l2.style.opacity=cl((t-a-.15)/.25);l2.style.transform=`translateX(${(1-p3)*120}px)`}
+  sc.style.opacity=t>=a+.25?1:0;sc.style.clipPath=`inset(-40% ${(1-p2)*100}% -40% -10%)`;sc.style.transform=`scale(${.92+.08*p2})`}
+function build(el,w,h,isz,items){el.innerHTML='';return items.map(it=>{
+  const d=document.createElement('div');d.className='tile';d.style.width=w+'px';d.style.height=h+'px';
+  d.innerHTML=`<div class="box" style="width:${isz}px;height:${isz}px">${svg(it.ic)}</div><div class="lb">${it.lb}</div>`;
+  (it.badges||[]).forEach(b=>{const s=document.createElement('div');s.className='bd';s.innerHTML=b.k?svg(b.k,'0 0 40 40'):b.txt;d.appendChild(s);b.el=s});
+  el.appendChild(d); it.el=d; return it})}
+function runSet(items,t,b){items.forEach(it=>{const el=it.el;const ti=it.in;
+  if(t<ti||t>b){setT(el,0);return}
+  const p=(t-ti)/.4,out=eo((t-(b-.3))/.3);
+  el.classList.toggle('on',(it.on||[]).some(([s,e])=>t>=s&&t<e));
+  const lastOn=(it.on||[]).map(x=>x[0]).filter(s=>s<=t).pop();
+  const pulse=lastOn!==undefined?1+.1*Math.exp(-(t-lastOn)*5)*Math.sin(cl((t-lastOn)*9,0,3.14)):1;
+  setT(el,cl(p*2.5)-out,(1-eb(p))*36,(.75+.25*eb(p))*pulse);
+  (it.badges||[]).forEach(bd=>{const q=(t-bd.t)/.3;bd.el.style.opacity=t>=bd.t?1:0;bd.el.style.transform=`scale(${eb(q)})`})})}
+const nextOn=(arr,i,end)=>i+1<arr.length?arr[i+1].in:end;
+const fmt=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function card(c,t,a,b,s){if(t<s.in||t>b){setT(c,0);return}
+  const p=(t-s.in)/.4,out=eo((t-(b-.3))/.3);c.classList.toggle('on',t>=s.on);
+  const pulse=t>=s.on?1+.08*Math.exp(-(t-s.on)*5)*Math.sin(cl((t-s.on)*9,0,3.14)):1;
+  setT(c,cl(p*2.5)-out,(1-eb(p))*36,(.8+.2*eb(p))*pulse)}
+
+
+const A=build($('sA'),300,190,92,[{ic:'horse',lb:'бір жілік<br>жылқы еті',in:4.38,badges:[{k:'check',t:4.8}]}]);
+A.forEach((it,i)=>it.on=[[it.in,6.5]]);
+const B=build($('sB'),250,190,90,[
+ {ic:'horse',lb:'жылқының<br>бір жілігі',in:9.14},
+ {ic:'bag',lb:'өзіңізге',in:10.32},
+ {ic:'gift',lb:'жақыныңызға<br>сыйлыққа',in:12.54,badges:[{k:'check',t:13.0}]}]);
+B.forEach((it,i)=>it.on=[[it.in,nextOn(B,i,14.4)]]);
+const D=build($('sD'),250,190,90,[
+ {ic:'spine',lb:'омыртқа<br>еті',in:19.30},{ic:'bone',lb:'қол жілік<br>еті',in:20.72},
+ {ic:'qazy',lb:'екі жас<br>алмаған қазы',in:22.80}]);
+D.forEach((it,i)=>it.on=[[it.in,nextOn(D,i,24.45)]]);
+const D2=build($('sD2'),250,190,90,[
+ {ic:'leg',lb:'сан еті',in:24.60},{ic:'fat',lb:'жая<br>сүйегімен',in:26.72},{ic:'hip',lb:'жамбас<br>жілік',in:28.62}]);
+D2.forEach((it,i)=>it.on=[[it.in,nextOn(D2,i,29.95)]]);
+const E=build($('sE'),300,190,92,[
+ {ic:'heart',lb:'жақыныңызды<br>қуантыңыз',in:34.16},{ic:'store',lb:'дүкенге<br>келіңіз',in:36.28}]);
+E.forEach((it,i)=>it.on=[[it.in,nextOn(E,i,37.3)]]);
+
+function render(t){
+  show($('pA'),t,0.2,6.5,-30); runSet(A,t,6.5);
+  show($('pB'),t,6.7,14.4,-30); runSet(B,t,14.4);
+  { const c=$('cC').firstElementChild;card(c,t,14.5,17.4,{in:14.6,on:15.55});const n=c.querySelector('.n');n.textContent=t<15.5?'?':fmt(3290*eo((t-15.55)/.8)) }
+  show($('pD'),t,17.55,29.95,-30); runSet(D,t,24.45); runSet(D2,t,29.95);
+  show($('pE'),t,30.1,37.3,-30); runSet(E,t,37.3);
+  show($('pF'),t,37.5,40.85,-30);
+  [...$('sF').children].forEach((c,i)=>{const a=[38.6,39.85][i];if(t<a||t>40.85){setT(c,0);return}const p=(t-a)/.35,out=eo((t-40.55)/.3);setT(c,cl(p*2.5)-out,(1-eb(p))*30,.85+.15*eb(p))});
+  { const E=$('end'),a=40.95; if(t<a){E.style.visibility='hidden'}else{E.style.visibility='visible';
+      const r=eo((t-a)/.7)*1300;E.style.clipPath=`circle(${r}px at 50% 40%)`;
+      const L=$('elogo'),pl=(t-a-.25)/.6;L.style.opacity=cl(pl*2);L.style.transform=`translate(-50%,-50%) scale(${.7+.3*eb(pl)})`;
+      [...E.querySelectorAll('.ring')].forEach((g,i)=>{const q=(t-a-.2-i*.12)/.8;g.style.opacity=cl(q*2);g.style.transform=`translate(-50%,-50%) scale(${.6+.4*eo(q)+.02*Math.sin((t-a)*2+i)})`});
+      const ln=eo((t-a-.6)/.4);$('eline').style.transform=`scaleX(${ln})`;
+      [['etxt',.75],['eaddr',.9],['eon',1.1]].forEach(([id,d])=>{const q=(t-a-d)/.4,e=$(id);e.style.opacity=cl(q*1.5);e.style.transform=`translateY(${(1-eo(q))*30}px)`});
+      const on=$('eon').firstElementChild,pp=t-a-1.5;on.style.transform=`scale(${1+.05*Math.max(0,Math.sin(pp*4))*(pp>0?1:0)})`} }
+  }
+window.render=render;
+</script>
+</body></html>
