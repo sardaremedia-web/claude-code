@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Gilroy;src:url(assets/Gilroy-Bold.ttf)}
+@font-face{font-family:Script;src:url(assets/KZSignPainter.ttf)}
+:root{--g:#00A859;--g2:#00783F;--y:#FFD43B}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Gilroy;color:#fff;letter-spacing:-1px}
+#bg{position:absolute;left:50%;top:0;height:1920px;transform:translateX(-50%)}
+#pn{position:absolute;left:110px;right:110px;bottom:290px;border-radius:50px;background:linear-gradient(160deg,#14C171 0%,#00A859 45%,#007A40 100%);
+  box-shadow:0 24px 60px rgba(0,25,12,.5);padding:58px 30px 34px;display:flex;flex-direction:column;align-items:center;border:3px solid rgba(255,255,255,.25)}
+.a,.b{font-size:76px;line-height:.92;letter-spacing:-1px;white-space:nowrap;text-transform:lowercase}
+.s{font-family:Script;font-size:178px;line-height:.8;margin:-26px 0 -22px;white-space:nowrap;position:relative;z-index:2;color:var(--y);letter-spacing:-1px;text-shadow:-4px 8px 14px rgba(0,40,20,.45)}
+#chip{position:absolute;left:0;right:0;top:-40px;display:flex;justify-content:center}
+#chip span{display:inline-flex;align-items:center;gap:14px;padding:10px 34px 10px 12px;border-radius:50px;background:#fff;color:var(--g2);font-size:46px;box-shadow:0 10px 26px rgba(0,30,15,.35)}
+#chip b{background:var(--y);border-radius:40px;padding:6px 20px;font-size:32px}
+#lg{position:absolute;left:50%;top:300px;width:150px;transform:translateX(-50%);filter:drop-shadow(0 6px 16px rgba(0,0,0,.4))}
+</style></head><body>
+<img id="bg">
+<div id="pn"><div id="chip"><span><b>небәрі</b>3 890</span></div><div class="a"></div><div class="s"></div><div class="b"></div></div>
+<script>
+const q=new URLSearchParams(location.search);bg.src=q.get('img');
+const [a,s,b]=q.get('t').split('|');document.querySelector('.a').textContent=a;document.querySelector('.s').textContent=s;document.querySelector('.b').textContent=b;
+document.fonts.ready.then(()=>{document.querySelectorAll('#pn>.a,#pn>.s,#pn>.b').forEach(e=>{e.style.display='inline-block';const w=e.getBoundingClientRect().width;e.style.display='';if(w>780)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*780/w)+'px'});document.title='ready'});
+</script></body></html>
