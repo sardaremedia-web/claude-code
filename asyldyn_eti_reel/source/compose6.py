@@ -50,7 +50,7 @@ vig = (1 - 0.22 * np.clip(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H *
 
 SEL = "select='" + '+'.join(f'between(t\\,{a}\\,{b-0.001})' for a, b in CUTS) + "',setpts=N/(50*TB),fps=50"
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf',
-                        SEL + f',scale=1080:1920:flags=lanczos,eq=contrast=1.05:saturation=1.12:gamma=0.97,tpad=stop_mode=clone:stop_duration=3.2',
+                        SEL + f',scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration=3.2',
                         '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 if ONLY is None:
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),
@@ -98,7 +98,6 @@ for i in range(N):
         out = out * (1 - back[1]) + back[0] * back[1]
     if m is not None and end < .01:
         out = out * (1 - m) + sharp * m
-    out = out * vig
     front = load(f'{FRONT}/{i:05d}.png')
     if front is not None:
         out = out * (1 - front[1]) + front[0] * front[1]
