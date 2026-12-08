@@ -25,6 +25,17 @@ def chime(f=1318.5, d=1.6):
     s = sum(a * np.sin(2 * np.pi * f * m * tt) for m, a in [(1, 1), (2.01, .4), (3.02, .18), (4.2, .08)])
     return s * np.exp(-tt * 3.2) * (1 - np.exp(-tt * 300))
 
+
+def boom(d=1.2):
+    tt = np.arange(int(d * SR)) / SR
+    f = 38 + 90 * np.exp(-tt * 9)
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 4.5)
+    n = rng.standard_normal(len(tt)); y = np.zeros_like(n); a = 0
+    for k in range(len(n)):
+        a += .08 * (n[k] - a); y[k] = a
+    s += y / (np.abs(y).max() + 1e-9) * .5 * np.exp(-tt * 9)
+    return s / np.abs(s).max()
+
 def tick(t0, t1, n):
     for k in range(n):
         add(pop(1500 + 400 * (k % 3), .03), t0 + (t1 - t0) * (1 - (1 - k / n) ** 2), .12)
@@ -37,6 +48,8 @@ for t in [4.38,9.14,10.32,12.54,14.6,19.30,20.72,22.80,24.60,26.72,28.62,34.16,3
     add(pop(880), t, .32)
 tick(15.55, 16.35, 12); add(chime(), 16.35, .18)
 add(chime(1046.5, 2.5), 41.2, .2); add(chime(1567.98, 2.5), 41.32, .12)
+for t in [0.06, 6.62, 30.16]:
+    add(boom(), t, .55); add(chime(1760, .8), t + .02, .07)
 out /= max(1, np.abs(out).max() / .9)
 w = wave.open('sfx.wav', 'wb'); w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR)
 w.writeframes((out * 32767).astype(np.int16).tobytes()); w.close()
