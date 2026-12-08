@@ -8,7 +8,7 @@ html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hi
 body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 .abs{position:absolute}
 /* Instagram safe zone for lower UI: x 60..940 (right column of buttons), y <= 1500 */
-.lane{left:60px;right:140px}
+.lane{left:140px;right:140px}
 .cc{display:flex;justify-content:center}
 #cap{top:930px;height:130px;display:flex;justify-content:center;align-items:center}
 #cap span{font-size:70px;letter-spacing:-.5px;text-shadow:0 4px 22px rgba(0,0,0,.6),0 0 2px rgba(0,0,0,.6);display:inline-block;white-space:nowrap}
@@ -43,7 +43,7 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 .tt .a,.tt .b{font-size:84px;line-height:.95;letter-spacing:-1px;white-space:nowrap;text-transform:lowercase;text-shadow:0 6px 24px rgba(0,0,0,.5)}
 .tt .s{font-family:Brillian;font-size:190px;line-height:.85;margin:-34px 0 -40px;white-space:nowrap;position:relative;z-index:2;color:var(--y);
   text-shadow:-5px 9px 14px rgba(0,0,0,.5)}
-#card{left:90px;right:150px;top:330px;border-radius:52px;background:var(--g);padding:56px 40px 52px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.45)}
+#card{left:140px;right:140px;top:330px;border-radius:52px;background:var(--g);padding:56px 40px 52px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.45)}
 #card hr{border:0;height:2px;background:rgba(255,255,255,.35);margin:34px 20px}
 #card .t{font-size:44px;line-height:1.15;text-transform:lowercase}
 #card .s2{font-family:Brillian;font-size:96px;color:var(--y);margin-top:4px;line-height:1}
@@ -53,7 +53,6 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 </style></head><body>
 
 <!-- BACK layer (behind the speaker) -->
-<div id="h1" class="abs tt" style="top:262px;left:60px;right:140px"><div class="a">жылқы етін</div><div class="s">жіліктеп</div><div class="b">алыңыз</div></div>
 
 <!-- FRONT layer -->
 <div id="cA" class="abs lane prices" style="top:1180px"><div class="pc" style="width:460px"><div class="w">небәрі</div><div class="n" data-v="3890">0</div></div></div>
@@ -63,8 +62,7 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 
 <div id="pC" class="abs lane cc pill"><div class="in"><div class="q" data-ic="bone"></div>жілікке не кіреді?</div></div>
 <div id="sC" class="abs lane set" style="top:1190px;column-gap:20px"></div>
-<div id="sC2" class="abs lane set" style="top:1190px;column-gap:16px"></div>
-<div id="tQ" class="abs tt" style="top:640px;left:60px;right:140px"><div class="a">қазысы</div><div class="s">керемет</div><div class="b">кертісін қараңыз</div></div>
+<div id="sC2" class="abs lane set" style="top:1190px;column-gap:14px"></div>
 
 <div id="pD" class="abs lane cc pill"><div class="in"><div class="q" data-ic="weight"></div>салмағы</div></div>
 <div id="sD" class="abs lane prices" style="top:1190px">
@@ -86,7 +84,6 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
   <div class="row"><span data-ici="pin">9-шы микрорайон, 31</span><span data-ici="pin">Бұқар жырау, 66</span></div>
 </div>
 
-<div id="cap" class="abs lane"><span></span></div>
 
 <script src="words.js"></script>
 <script>
@@ -151,16 +148,16 @@ function card(c,t,a,b,s){if(t<s.in||t>b){setT(c,0);return}
   const pulse=t>=s.on?1+.08*Math.exp(-(t-s.on)*5)*Math.sin(cl((t-s.on)*9,0,3.14)):1;
   setT(c,cl(p*2.5)-out,(1-eb(p))*36,(.8+.2*eb(p))*pulse)}
 
-const B=build($('sB'),270,190,92,[
+const B=build($('sB'),250,190,90,[
  {ic:'hand',lb:'қолда<br>бағылған',in:8.42,badges:[{k:'check',t:8.8}]},
  {ic:'horse',lb:'бапталған<br>жылқы',in:9.36,badges:[{k:'check',t:9.7}]},
  {ic:'leaf',lb:'жас,<br>семіз ет',in:10.48,badges:[{k:'check',t:10.9}]}]);
 B.forEach((it,i)=>it.on=[[it.in,nextOn(B,i,12.6)]]);
-const C=build($('sC'),270,190,92,[
+const C=build($('sC'),250,190,90,[
  {ic:'spine',lb:'омыртқа<br>еті',in:13.36},{ic:'bone',lb:'қол жілік<br>еті',in:14.28},
  {ic:'qazy',lb:'қазы',in:17.34,badges:[{txt:'×2',t:17.5}]}]);
 C.forEach((it,i)=>it.on=[[it.in,nextOn(C,i,18.2)]]);
-const C2=build($('sC2'),190,145,68,[
+const C2=build($('sC2'),185,145,68,[
  {ic:'gut',lb:'ішек',in:22.68},{ic:'carta',lb:'қарта',in:23.16},{ic:'pan',lb:'қуырдаққа',in:24.46},{ic:'liver',lb:'бауыр',in:25.16},
  {ic:'heart',lb:'жүрек',in:25.52},{ic:'fat',lb:'жая',in:25.88},{ic:'bone',lb:'сүйек',in:26.20},{ic:'leg',lb:'сан еті',in:27.84}]);
 C2.forEach((it,i)=>it.on=[[it.in,Math.min(nextOn(C2,i,28.2),it.in+.9)]]);
@@ -179,11 +176,9 @@ function caption(t){const span=$('cap').firstChild;
   const p=(t-(w.s-0.03))/.14;span.style.opacity=cl(p*2);span.style.transform=`scale(${.82+.18*eb(p)}) translateY(${(1-eo(p))*14}px)`}
 
 function render(t){
-  title($('h1'),t,0.05,2.45);
   { const c=$('cA').firstElementChild;card(c,t,2.4,5.35,{in:2.6,on:3.0});const n=c.querySelector('.n');n.textContent=t<2.95?'?':fmt(3890*eo((t-3.0)/.8)) }
   show($('pB'),t,5.4,12.65,-30); runSet(B,t,12.65);
   show($('pC'),t,12.7,28.25,-30); runSet(C,t,18.2); runSet(C2,t,28.25);
-  title($('tQ'),t,18.25,20.4);
   show($('pD'),t,28.3,33.75,-30);
   [...$('sD').children].forEach((c,i)=>{const s=[{in:29.2,on:29.42},{in:31.6,on:31.86}][i];card(c,t,28.3,33.75,s);
     const b=c.querySelector('b'),q=eo((t-s.on)/.7);b.textContent=t<s.on-.05?'?':Math.round(+b.dataset.a*q)+'–'+Math.round(+b.dataset.b*q)});
@@ -192,7 +187,6 @@ function render(t){
   [...$('sF').children].forEach((c,i)=>{const a=[38.16,39.44][i];if(t<a||t>40.85){setT(c,0);return}const p=(t-a)/.35,out=eo((t-40.55)/.3);setT(c,cl(p*2.5)-out,(1-eb(p))*30,.85+.15*eb(p))});
   { const p=(t-40.95)/.6; if(t<40.95) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*240,.92+.08*eb(p));
     [...$('card').children].forEach((k,i)=>{const q=(t-41.15-i*.14)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
-  caption(t);
   const L=(location.hash||'#all').slice(1), back=['h1'];
   if(L!=='all') document.querySelectorAll('body > .abs').forEach(e=>{const isB=back.includes(e.id); if((L==='back')!==isB) e.style.display='none'});
 }
