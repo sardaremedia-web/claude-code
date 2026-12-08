@@ -45,17 +45,18 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff;letter-spacing:-
 .tt .s{font-family:Brillian;font-size:190px;line-height:.85;margin:-34px 0 -40px;white-space:nowrap;position:relative;z-index:2;color:var(--y);
   text-shadow:-5px 9px 14px rgba(0,0,0,.5)}
 #end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#13C36E 0%,#00A859 45%,#007A40 100%);overflow:hidden}
-#end .ring{position:absolute;left:50%;top:600px;border-radius:50%;border:3px solid rgba(255,255,255,.22);transform:translate(-50%,-50%)}
+#end .ring{position:absolute;left:50%;top:688px;border-radius:50%;border:3px solid rgba(255,255,255,.22);transform:translate(-50%,-50%)}
 #end .r1{width:780px;height:780px}#end .r2{width:1040px;height:1040px;border-color:rgba(255,255,255,.12)}
-#elogo{position:absolute;left:50%;top:600px;width:600px;transform:translate(-50%,-50%)}
-#eline{position:absolute;left:50%;top:950px;width:120px;height:8px;margin-left:-60px;border-radius:4px;background:var(--y)}
-#etxt{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:62px;text-transform:lowercase}
-#eaddr{position:absolute;left:0;right:0;top:1115px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#elogo{position:absolute;left:50%;top:688px;width:600px;transform:translate(-50%,-50%)}
+#eline{position:absolute;left:50%;top:1038px;width:120px;height:8px;margin-left:-60px;border-radius:4px;background:var(--y)}
+#etxt{position:absolute;left:0;right:0;top:1088px;text-align:center;font-size:62px;text-transform:lowercase}
+#eaddr{position:absolute;left:0;right:0;top:1203px;display:flex;flex-direction:column;align-items:center;gap:16px}
 #eaddr span,#eon span{display:inline-flex;align-items:center;gap:12px;padding:14px 36px 14px 22px;border-radius:50px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);font-size:44px}
 #eaddr svg,#eon svg{width:42px;height:42px;fill:none;stroke:var(--y);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-#eon{position:absolute;left:0;right:0;top:1345px;display:flex;justify-content:center}
+#eon{display:none}
 #eon span{background:var(--y);border-color:var(--y);color:var(--g2)}
 #eon svg{stroke:var(--g2)}
+.box svg .fl,.pill .q svg .fl{fill:var(--g);stroke:none}.tile.on .box svg .fl,.chip .ic svg .fl{fill:#fff;stroke:none}
 </style></head><body>
 
 <!-- BACK layer (behind the speaker) -->
@@ -97,7 +98,7 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff;letter-spacing:-
 const IC={
 star:'<path d="M40 10l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z"/>',
 hand:'<path d="M28 66c-8-6-14-14-14-22V32a4 4 0 0 1 8 0v8M22 40V20a4 4 0 0 1 8 0v18M30 36V16a4 4 0 0 1 8 0v20M38 36V20a4 4 0 0 1 8 0v24l6-6a4 4 0 0 1 6 6L46 62c-4 4-10 6-18 4z"/>',
-horse:'<path d="M22 70V50c-6-4-8-12-4-20l14-16 4 6 10-6 4 10c8 4 14 12 12 22l-8 4-4-8-8 2-4 10v16"/><circle cx="34" cy="30" r="2.5"/>',
+horse:'<path class="fl" d="M56.1 4.0L55.0 4.3L51.9 5.6L51.6 5.9L49.8 6.8L47.3 8.5L46.4 8.5L46.2 8.4L44.5 8.2L44.4 8.1L40.8 8.1L40.7 8.2L39.5 8.2L38.5 8.5L37.8 8.5L37.6 8.6L36.2 8.9L35.2 9.3L34.8 9.3L32.7 10.2L32.5 10.2L28.9 12.2L27.0 13.5L24.5 15.6L22.3 18.0L20.1 20.8L18.7 23.2L17.8 25.0L17.8 25.3L16.8 27.3L15.9 30.6L15.9 31.3L15.8 31.4L15.6 32.7L15.5 32.9L15.5 38.4L15.6 38.5L15.9 40.7L16.8 43.8L17.5 45.2L17.5 45.4L17.8 45.7L17.9 46.2L18.7 47.7L19.9 49.5L22.4 52.7L26.0 56.3L29.8 59.6L35.8 64.4L38.8 67.3L40.8 69.9L41.6 71.5L42.0 72.7L42.0 73.4L42.1 73.5L42.1 75.7L42.2 75.9L43.4 75.1L46.6 71.8L48.2 69.6L48.3 69.2L49.7 67.3L50.1 66.3L50.3 66.1L52.0 62.1L52.4 60.9L52.4 60.5L52.8 59.6L52.8 59.1L53.4 57.3L53.4 56.5L53.5 56.4L53.6 54.7L53.8 54.6L53.8 52.8L53.9 52.7L53.6 48.9L53.5 48.7L53.2 47.3L52.8 46.4L52.8 46.0L52.6 45.6L52.3 44.6L51.2 42.6L49.9 40.7L47.3 37.6L45.0 35.4L43.4 33.2L43.0 32.2L43.0 30.5L43.6 29.3L44.0 28.9L44.4 29.1L44.8 30.5L46.1 31.9L47.5 32.9L51.6 34.8L52.6 35.5L53.5 36.4L54.7 38.4L55.0 39.3L55.0 39.9L55.1 40.0L55.1 40.8L55.0 40.9L55.0 41.6L54.7 42.4L54.8 43.4L55.2 44.1L56.5 45.3L57.9 45.7L59.5 45.7L59.6 45.6L60.1 45.6L61.7 44.9L63.2 43.6L63.7 42.8L64.4 40.8L64.4 37.4L64.2 37.2L64.2 36.4L64.0 35.5L64.0 34.7L63.6 33.4L63.6 32.7L63.2 31.4L63.2 30.7L62.8 29.5L62.8 29.0L62.6 28.9L62.6 28.4L62.5 28.2L62.5 27.7L62.2 26.9L62.2 26.2L62.1 26.1L62.1 25.6L61.8 24.8L61.7 21.3L61.6 21.2L61.4 19.8L60.8 18.3L60.8 18.0L60.5 17.8L60.2 17.1L59.3 15.8L57.6 13.8L57.6 13.4L59.1 10.5L60.8 7.8L60.9 7.3L60.8 7.2L59.7 7.2L59.6 7.3L58.9 7.3L58.8 7.4L56.3 8.0L55.8 8.2L55.4 8.2L55.1 8.0L55.1 7.3L56.3 4.5L56.3 4.1Z"/>',
 leaf:'<path d="M16 64C14 36 32 18 64 16c2 30-18 48-48 48z"/><path d="M16 64L48 32"/>',
 spine:'<rect x="30" y="8" width="20" height="12" rx="4"/><rect x="30" y="26" width="20" height="12" rx="4"/><rect x="30" y="44" width="20" height="12" rx="4"/><rect x="30" y="62" width="20" height="10" rx="4"/><path d="M30 14H18M50 14h12M30 32H16M50 32h14M30 50H18M50 50h12"/>',
 bone:'<path d="M24 56l32-32"/><path d="M20 52a7 7 0 1 0 8 8l4-4M24 56l-4-4a7 7 0 1 1 8-8l4 4M56 24l4 4a7 7 0 1 0-8-8l-4 4M56 24l-4-4a7 7 0 1 1 8 8l-4 4" />',
@@ -193,7 +194,7 @@ function render(t){
   show($('pF'),t,37.2,40.85,-30);
   [...$('sF').children].forEach((c,i)=>{const a=[38.16,39.44][i];if(t<a||t>40.85){setT(c,0);return}const p=(t-a)/.35,out=eo((t-40.55)/.3);setT(c,cl(p*2.5)-out,(1-eb(p))*30,.85+.15*eb(p))});
   { const E=$('end'),a=40.95; if(t<a){E.style.visibility='hidden'}else{E.style.visibility='visible';
-      const r=eo((t-a)/.7)*1300;E.style.clipPath=`circle(${r}px at 50% 40%)`;
+      const r=eo((t-a)/.7)*1300;E.style.clipPath=`circle(${r}px at 50% 36%)`;
       const L=$('elogo'),pl=(t-a-.25)/.6;L.style.opacity=cl(pl*2);L.style.transform=`translate(-50%,-50%) scale(${.7+.3*eb(pl)})`;
       [...E.querySelectorAll('.ring')].forEach((g,i)=>{const q=(t-a-.2-i*.12)/.8;g.style.opacity=cl(q*2);g.style.transform=`translate(-50%,-50%) scale(${.6+.4*eo(q)+.02*Math.sin((t-a)*2+i)})`});
       const ln=eo((t-a-.6)/.4);$('eline').style.transform=`scaleX(${ln})`;
