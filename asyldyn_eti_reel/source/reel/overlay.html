@@ -5,7 +5,8 @@
 @font-face{font-family:Brillian;src:url(assets/BrillianCyrillic-Regular.ttf)}
 :root{--g:#00A859;--g2:#00783F;--y:#FFD43B}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
-body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
+body{position:relative;font-family:Gilroy,sans-serif;color:#fff;letter-spacing:-1px}
+.pc .n,.pc .w,.lb,.chip,.pill .in,#etxt,#eaddr span,#eon span{letter-spacing:-1px}
 .abs{position:absolute}
 /* Instagram safe zone for lower UI: x 60..940 (right column of buttons), y <= 1500 */
 .lane{left:140px;right:140px}
@@ -43,13 +44,18 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 .tt .a,.tt .b{font-size:84px;line-height:.95;letter-spacing:-1px;white-space:nowrap;text-transform:lowercase;text-shadow:0 6px 24px rgba(0,0,0,.5)}
 .tt .s{font-family:Brillian;font-size:190px;line-height:.85;margin:-34px 0 -40px;white-space:nowrap;position:relative;z-index:2;color:var(--y);
   text-shadow:-5px 9px 14px rgba(0,0,0,.5)}
-#card{left:140px;right:140px;top:330px;border-radius:52px;background:var(--g);padding:56px 40px 52px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.45)}
-#card hr{border:0;height:2px;background:rgba(255,255,255,.35);margin:34px 20px}
-#card .t{font-size:44px;line-height:1.15;text-transform:lowercase}
-#card .s2{font-family:Brillian;font-size:96px;color:var(--y);margin-top:4px;line-height:1}
-#card .row{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:30px}
-#card .row span{display:inline-flex;align-items:center;gap:10px;padding:8px 24px;border-radius:40px;background:#fff;color:var(--g2);font-size:32px}
-#card .row svg{width:30px;height:30px;fill:none;stroke:var(--g);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#end{left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse at 50% 40%,#13C36E 0%,#00A859 45%,#007A40 100%);overflow:hidden}
+#end .ring{position:absolute;left:50%;top:600px;border-radius:50%;border:3px solid rgba(255,255,255,.22);transform:translate(-50%,-50%)}
+#end .r1{width:780px;height:780px}#end .r2{width:1040px;height:1040px;border-color:rgba(255,255,255,.12)}
+#elogo{position:absolute;left:50%;top:600px;width:600px;transform:translate(-50%,-50%)}
+#eline{position:absolute;left:50%;top:950px;width:120px;height:8px;margin-left:-60px;border-radius:4px;background:var(--y)}
+#etxt{position:absolute;left:0;right:0;top:1000px;text-align:center;font-size:62px;text-transform:lowercase}
+#eaddr{position:absolute;left:0;right:0;top:1115px;display:flex;flex-direction:column;align-items:center;gap:16px}
+#eaddr span,#eon span{display:inline-flex;align-items:center;gap:12px;padding:14px 36px 14px 22px;border-radius:50px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.4);font-size:44px}
+#eaddr svg,#eon svg{width:42px;height:42px;fill:none;stroke:var(--y);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#eon{position:absolute;left:0;right:0;top:1345px;display:flex;justify-content:center}
+#eon span{background:var(--y);border-color:var(--y);color:var(--g2)}
+#eon svg{stroke:var(--g2)}
 </style></head><body>
 
 <!-- BACK layer (behind the speaker) -->
@@ -62,7 +68,7 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 
 <div id="pC" class="abs lane cc pill"><div class="in"><div class="q" data-ic="bone"></div>жілікке не кіреді?</div></div>
 <div id="sC" class="abs lane set" style="top:1190px;column-gap:20px"></div>
-<div id="sC2" class="abs lane set" style="top:1190px;column-gap:14px"></div>
+<div id="sC2" class="abs lane set" style="top:1190px;column-gap:20px"></div>
 
 <div id="pD" class="abs lane cc pill"><div class="in"><div class="q" data-ic="weight"></div>салмағы</div></div>
 <div id="sD" class="abs lane prices" style="top:1190px">
@@ -76,12 +82,13 @@ body{position:relative;font-family:Gilroy,sans-serif;color:#fff}
 <div id="pF" class="abs lane cc pill"><div class="in"><div class="q" data-ic="pin"></div>мекенжайымыз</div></div>
 <div id="sF" class="abs lane col" style="top:1200px"><span class="chip"><span class="ic" data-ic="pin"></span>9-шы микрорайон, 31</span><span class="chip"><span class="ic" data-ic="pin"></span>Бұқар жырау, 66</span></div>
 
-<div id="card" class="abs">
-  <img src="assets/logo_white.png" style="width:440px;display:block;margin:0 auto">
-  <hr>
-  <div class="t">жылқы етін жіліктеп</div>
-  <div class="s2">тапсырыс беріңіз!</div>
-  <div class="row"><span data-ici="pin">9-шы микрорайон, 31</span><span data-ici="pin">Бұқар жырау, 66</span></div>
+<div id="end" class="abs">
+  <div class="ring r1"></div><div class="ring r2"></div>
+  <img id="elogo" src="assets/logo_white.png">
+  <div id="eline"></div>
+  <div id="etxt">жылқы етін жіліктеп алыңыз</div>
+  <div id="eaddr"><span data-ici="pin">9-шы микрорайон, 31</span><span data-ici="pin">Бұқар жырау, 66</span></div>
+  <div id="eon"><span data-ici="phone">онлайн тапсырыс</span></div>
 </div>
 
 
@@ -157,10 +164,10 @@ const C=build($('sC'),250,190,90,[
  {ic:'spine',lb:'омыртқа<br>еті',in:13.36},{ic:'bone',lb:'қол жілік<br>еті',in:14.28},
  {ic:'qazy',lb:'қазы',in:17.34,badges:[{txt:'×2',t:17.5}]}]);
 C.forEach((it,i)=>it.on=[[it.in,nextOn(C,i,18.2)]]);
-const C2=build($('sC2'),185,145,68,[
- {ic:'gut',lb:'ішек',in:22.68},{ic:'carta',lb:'қарта',in:23.16},{ic:'pan',lb:'қуырдаққа',in:24.46},{ic:'liver',lb:'бауыр',in:25.16},
- {ic:'heart',lb:'жүрек',in:25.52},{ic:'fat',lb:'жая',in:25.88},{ic:'bone',lb:'сүйек',in:26.20},{ic:'leg',lb:'сан еті',in:27.84}]);
-C2.forEach((it,i)=>it.on=[[it.in,Math.min(nextOn(C2,i,28.2),it.in+.9)]]);
+const C2=build($('sC2'),250,140,62,[
+ {ic:'gut',lb:'ішек',in:22.68},{ic:'carta',lb:'қарта',in:23.16},{ic:'liver',lb:'бауыр, жүрек<br>қуырдаққа',in:24.46},
+ {ic:'fat',lb:'жая<br>сүйегімен',in:25.88},{ic:'leg',lb:'сан еті',in:27.84}]);
+C2.forEach((it,i)=>it.on=[[it.in,nextOn(C2,i,28.2)]]);
 const E=build($('sE'),300,190,92,[
  {ic:'store',lb:'дүкенге<br>келіңіз',in:33.94},{ic:'phone',lb:'онлайн<br>тапсырыс',in:35.76}]);
 E.forEach((it,i)=>it.on=[[it.in,nextOn(E,i,37.15)]]);
@@ -185,8 +192,13 @@ function render(t){
   show($('pE'),t,33.8,37.15,-30); runSet(E,t,37.15);
   show($('pF'),t,37.2,40.85,-30);
   [...$('sF').children].forEach((c,i)=>{const a=[38.16,39.44][i];if(t<a||t>40.85){setT(c,0);return}const p=(t-a)/.35,out=eo((t-40.55)/.3);setT(c,cl(p*2.5)-out,(1-eb(p))*30,.85+.15*eb(p))});
-  { const p=(t-40.95)/.6; if(t<40.95) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*240,.92+.08*eb(p));
-    [...$('card').children].forEach((k,i)=>{const q=(t-41.15-i*.14)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
+  { const E=$('end'),a=40.95; if(t<a){E.style.visibility='hidden'}else{E.style.visibility='visible';
+      const r=eo((t-a)/.7)*1300;E.style.clipPath=`circle(${r}px at 50% 40%)`;
+      const L=$('elogo'),pl=(t-a-.25)/.6;L.style.opacity=cl(pl*2);L.style.transform=`translate(-50%,-50%) scale(${.7+.3*eb(pl)})`;
+      [...E.querySelectorAll('.ring')].forEach((g,i)=>{const q=(t-a-.2-i*.12)/.8;g.style.opacity=cl(q*2);g.style.transform=`translate(-50%,-50%) scale(${.6+.4*eo(q)+.02*Math.sin((t-a)*2+i)})`});
+      const ln=eo((t-a-.6)/.4);$('eline').style.transform=`scaleX(${ln})`;
+      [['etxt',.75],['eaddr',.9],['eon',1.1]].forEach(([id,d])=>{const q=(t-a-d)/.4,e=$(id);e.style.opacity=cl(q*1.5);e.style.transform=`translateY(${(1-eo(q))*30}px)`});
+      const on=$('eon').firstElementChild,pp=t-a-1.5;on.style.transform=`scale(${1+.05*Math.max(0,Math.sin(pp*4))*(pp>0?1:0)})`} }
   const L=(location.hash||'#all').slice(1), back=['h1'];
   if(L!=='all') document.querySelectorAll('body > .abs').forEach(e=>{const isB=back.includes(e.id); if((L==='back')!==isB) e.style.display='none'});
 }

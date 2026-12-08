@@ -4,7 +4,7 @@ from mediapipe.tasks import python as mpt
 from mediapipe.tasks.python import vision
 
 import json
-W, H, FPS, DUR = 1080, 1920, 30, 43.9
+W, H, FPS, DUR = 1080, 1920, 50, 43.9
 CUTS = json.load(open('cuts.json'))
 SEGT = []
 _t = 0
@@ -38,14 +38,17 @@ def fx(t):
 
 def load(path):
     o = cv2.imread(path, cv2.IMREAD_UNCHANGED)
-    if o is None or o[..., 3].max() == 0: return None
+    if o is None: return None
+    if o.ndim == 2: o = cv2.cvtColor(o, cv2.COLOR_GRAY2BGR)
+    if o.shape[2] == 3: return o.astype(np.float32), np.ones(o.shape[:2] + (1,), np.float32)
+    if o[..., 3].max() == 0: return None
     a = o[..., 3:4].astype(np.float32) / 255
     return o[..., :3].astype(np.float32), a
 
 yy, xx = np.mgrid[0:H, 0:W]
 vig = (1 - 0.22 * np.clip(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H * .7)) ** 2, 0, 1))[..., None].astype(np.float32)
 
-SEL = "select='" + '+'.join(f'between(t\\,{a}\\,{b-0.001})' for a, b in CUTS) + "',setpts=N/(50*TB),fps=30"
+SEL = "select='" + '+'.join(f'between(t\\,{a}\\,{b-0.001})' for a, b in CUTS) + "',setpts=N/(50*TB),fps=50"
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf',
                         SEL + f',scale=1080:1920:flags=lanczos,eq=contrast=1.05:saturation=1.12:gamma=0.97,tpad=stop_mode=clone:stop_duration=3.2',
                         '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
