@@ -1,0 +1,39 @@
+/* Sardar Glass: glass capsule titles for 1080x1920 (9:16) frames.
+   Fonts live in ../fonts. Copy them next to the page or adjust the paths. */
+
+@font-face{font-family:KZU;src:url(../fonts/KZ_Unbounded-ExtraLight.ttf) format("truetype");font-weight:200}
+@font-face{font-family:KZU;src:url(../fonts/KZ_Unbounded-Regular.ttf) format("truetype");font-weight:400}
+@font-face{font-family:KZU;src:url(../fonts/KZ_Unbounded-Black.ttf) format("truetype");font-weight:900}
+
+:root{
+  --sg-glass:linear-gradient(100deg,rgba(150,140,130,.50),rgba(70,64,58,.42) 55%);
+  --sg-blur:28px;
+  --sg-radius:.75em;
+  --sg-ease-in:cubic-bezier(.2,.8,.2,1);
+}
+
+/* Capsule group: lower third (P2). Centre of the group sits at about 70% of the height. */
+.sg-group{position:absolute;left:80px;right:80px;top:66%;display:flex;flex-direction:column;align-items:center;gap:22px;text-align:center}
+
+/* Every capsule: one line, never wraps */
+.sg-cap{display:inline-block;white-space:nowrap;font-family:KZU,sans-serif;color:#fff;
+  background:var(--sg-glass);backdrop-filter:blur(var(--sg-blur)) saturate(1.15);-webkit-backdrop-filter:blur(var(--sg-blur)) saturate(1.15);
+  border-radius:var(--sg-radius);box-shadow:inset 0 2px 0 rgba(255,255,255,.14),0 8px 36px rgba(0,0,0,.18)}
+
+/* S5: big accent capsule (word or number) */
+.sg-big{font-weight:900;font-size:150px;line-height:1;padding:.28em .45em}
+/* S5: small caption capsule under it */
+.sg-small{font-weight:400;font-size:48px;line-height:1.1;padding:.45em .8em}
+.sg-small.light{font-weight:200}
+/* Plain subtitle (speech) when there is no big accent */
+.sg-sub{font-weight:900;font-size:62px;line-height:1.1;padding:.45em .75em}
+
+/* Slot for the accent font: font, colour and glow to come */
+.sg-accent{/* font-family:ACCENT; color:#...; text-shadow:0 0 12px #..., 0 0 36px #...; */}
+
+/* A2: in from below. The small capsule follows 80 ms later. */
+@keyframes sg-in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes sg-out{from{opacity:1;transform:none}to{opacity:0;transform:translateY(-12px)}}
+.sg-in{animation:sg-in .3s var(--sg-ease-in) both}
+.sg-in.d1{animation-delay:.08s}
+.sg-out{animation:sg-out .2s ease-in both}
