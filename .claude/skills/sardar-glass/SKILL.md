@@ -72,52 +72,25 @@ Apply these on top of the rules above whenever the video is a person talking to 
 - This is a scale only. It is not a transition, and it changes neither the colour nor the user's cut.
 - Never punch in during an infographic.
 
-### Infographics: two tiers
+### Infographics: always I3, full-screen panel
+- When an infographic appears, the speaker's shot behind it is blurred, and a glass panel sits in the middle of the frame.
+- Blur only: no darkening or colour change (see the colour rule).
+- The panel stays 3–5 seconds, then the frame returns to the sharp speaker.
+- Speech subtitles pause while the panel is on screen.
+- Infographics appear only where the speech means something (F3): never on a timer, never as decoration.
 
-Every infographic is either **major** or **minor**. Decide by weight: is this the point of the video, or a supporting detail?
+### Which infographic, when
 
-| | Major | Minor |
-|---|---|---|
-| What | The video's main fact: the headline number, the result, a decisive percentage, a quote | Supporting details: address, time, price, secondary numbers, a list item, a small trend |
-| Where | I3 full-screen glass panel, speaker blurred behind it | A small capsule directly under the subtitle, on the same left anchor |
-| How often | Rarely: 1–3 per video, at least 10–15 seconds apart, spread through it | Where the speech gives one, but never several in a row |
-| Duration | 3–5 seconds, then back to the sharp speaker | 2–3 seconds, leaves together with its subtitle |
-| Subtitles | Pause while the panel is on screen | Keep running; the minor capsule rides under them |
-| Sound | Hit; a riser may lead into the biggest one | None |
-
-When unsure, make it minor. Major panels lose their punch if they come often.
-
-#### Major: I3 full-screen panel
-- The speaker's shot behind it is blurred. Blur only: no darkening or colour change (see the colour rule).
-- A glass panel sits in the middle of the frame. Never punch in during a panel.
-
-| The speaker says (main fact) | Major infographic |
+| The speaker says | Infographic |
 |---|---|
-| The headline number | **N1 counter**: a big number counting up to its value, a 2-word caption under it |
+| A number, price or quantity | **N1 counter**: a big number that counts up to its value, a 2-word caption under it |
+| A list ("first… second…") | **N2 list capsules**: one capsule per item, each appearing with its word |
 | Several values to compare | **N4 bar chart**: labelled bars that grow in turn |
-| A decisive percentage | **N5 progress**: the % big, a bar filling to it |
-| A quote, a review | **N6 quote panel**: KZ Unbounded Regular, the author in a small capsule |
-| The full list, when the list is the point | **N2 list** in the panel, items appearing with their words |
+| A percentage, a share, progress | **N5 progress bar**: a bar that fills to the value, the % in a big capsule |
+| A quote, a review | **N6 quote panel**: the quote set in KZ Unbounded Regular, the author in a small capsule |
+| A place or an address | **N8 location**: the name in a big capsule, the address in a small one |
 
-#### Minor: under the subtitle
-- A single small glass capsule (`.sg-mini`) directly under the speech capsule, 12px below it, on the same left anchor (80px).
-- One level smaller than the subtitle: KZ Unbounded Regular about 32px at 1080 wide, the number or value in Black.
-- It rises from below 0.25s after its subtitle, and leaves with it.
-- One line, short: a value and at most 2–3 words of label.
-- It must stay above the bottom 15% interface zone.
-
-| The speaker mentions (detail) | Minor capsule |
-|---|---|
-| A secondary number | **500+** адам |
-| A percentage, progress | дайындық ▬▬▬ **80%** (a small bar inside the capsule) |
-| A place or time (N8) | Алматы · 19:00 |
-| A price | **5 000 ₸**-ден |
-| One item of a list | **2/3** · Шоу |
-| A small trend | four tiny bars **+40%** |
-
-Not used: before/after comparison, step timelines, a name card for the speaker. Use them only if the user asks.
-
-Sample page of both tiers: https://claude.ai/artifact/772mMrr4ZZwLhqqL1CFN8G
+Not used: before/after comparison, step timelines, and a name card for the speaker. Use them only if the user asks.
 
 ### B-roll: B1
 - Short inserts of 1–2 seconds, cut in on the words they illustrate, from clips the user provides.
@@ -125,7 +98,7 @@ Sample page of both tiers: https://claude.ai/artifact/772mMrr4ZZwLhqqL1CFN8G
 - If no B-roll is provided, do not invent any. Say where an insert would help.
 
 ### Sound
-- A **hit** each time a major panel appears. Minor capsules make no sound.
+- A **hit** each time an infographic panel appears.
 - A **riser** before the biggest number or the key moment.
 
 ## When the user invokes the style
