@@ -50,6 +50,53 @@ Apply every rule below unless the user changes one for a given video.
 ### Ending
 - **No outro, no logo, no signature.** The video ends on its last shot.
 
+## Talking-head (speaker) videos
+
+Apply these on top of the rules above whenever the video is a person talking to camera.
+
+### Frame zones (9:16)
+- **Face**: never put text over it. The speaker's eyes sit at about 40% of the height.
+- **Subtitles**: lower third (P2).
+- **Keep empty**: the bottom 15% and the right-hand column of buttons (about the right 13%, 44–82% of the height). The TikTok and Reels interface covers them.
+
+### Subtitles: K1, full
+- The whole speech is subtitled, 2 words per capsule, one line, following the voice.
+- Use the plain speech capsule (`.sg-sub`). Keep the S5 big capsule for the hook.
+
+### Punch-in: Z2
+- On a key phrase, the shot scales to 115–120% with a hard step, centred on the face, and drops back at the next cut.
+- This is a scale only. It is not a transition, and it changes neither the colour nor the user's cut.
+- Never punch in during an infographic.
+
+### Infographics: always I3, full-screen panel
+- When an infographic appears, the speaker's shot behind it is blurred, and a glass panel sits in the middle of the frame.
+- Blur only: no darkening or colour change (see the colour rule).
+- The panel stays 3–5 seconds, then the frame returns to the sharp speaker.
+- Speech subtitles pause while the panel is on screen.
+- Infographics appear only where the speech means something (F3): never on a timer, never as decoration.
+
+### Which infographic, when
+
+| The speaker says | Infographic |
+|---|---|
+| A number, price or quantity | **N1 counter**: a big number that counts up to its value, a 2-word caption under it |
+| A list ("first… second…") | **N2 list capsules**: one capsule per item, each appearing with its word |
+| Several values to compare | **N4 bar chart**: labelled bars that grow in turn |
+| A percentage, a share, progress | **N5 progress bar**: a bar that fills to the value, the % in a big capsule |
+| A quote, a review | **N6 quote panel**: the quote set in KZ Unbounded Regular, the author in a small capsule |
+| A place or an address | **N8 location**: the name in a big capsule, the address in a small one |
+
+Not used: before/after comparison, step timelines, and a name card for the speaker. Use them only if the user asks.
+
+### B-roll: B1
+- Short inserts of 1–2 seconds, cut in on the words they illustrate, from clips the user provides.
+- Subtitles carry on over the B-roll. B-roll clips are not colour graded either.
+- If no B-roll is provided, do not invent any. Say where an insert would help.
+
+### Sound
+- A **hit** each time an infographic panel appears.
+- A **riser** before the biggest number or the key moment.
+
 ## When the user invokes the style
 
 1. **Gather the brief.** Ask what the video is, its length, the music or beat, the voice or text, and the footage. If footage or text is attached, work from it and skip the questions it already answers. Footage arrives already cut, ordered and coloured: keep it as it is.
@@ -60,7 +107,7 @@ Apply every rule below unless the user changes one for a given video.
    - the capsule text, split to 2 words at most;
    - the sound cue, hit or riser.
 3. **Subtitles.** Give the full list of capsules in order. Mark the big S5 capsules, and keep every one to one line of 2 words at most.
-4. **Graphics or rendering.** When titles or motion are wanted, build the page with `assets/glass.css` and these fonts. Where the `deni-motion` skill is available, use its pipeline (HyperFrames to MP4) and apply this style's rules to it. Then check the frames: no capsule wraps, none has more than 2 words, and all sit in the lower third.
+4. **Graphics or rendering.** When titles or motion are wanted, build the page with `assets/glass.css` and these fonts. Where the `deni-motion` skill is available, use its pipeline (HyperFrames to MP4) and apply this style's rules to it. Then check the frames: no capsule wraps, none has more than 2 words, subtitles sit in the lower third, no text covers a face, and nothing sits in the interface zones.
 5. **Manual editing.** If the user edits by hand (CapCut, Premiere, DaVinci), give the settings:
    - Font: KZ Unbounded Black.
    - Text background: warm grey of about #6E655D at about 45% opacity, corner rounding at maximum.
