@@ -1,6 +1,6 @@
 ---
 name: sardar-glass
-description: "Sardar Glass is the user's personal video editing style: KZ Unbounded text, subtitles in frosted glass capsules (one line, at most 2 words, left-anchored in the lower third), all other text plain without a capsule, a big accent word with a small caption for the hook, the user's footage is never colour graded or re-cut, mixed tempo, hard cuts only, hit and riser sounds, no outro. Use it whenever the user names it: Sardar Glass, Сардар Глас, сардар гласс, \"менің стилім\", \"өз стилімде\", \"в моём стиле\", or asks for an edit, subtitles, titles, a reel or motion graphics in their own style."
+description: "Sardar Glass is the user's personal video editing style: KZ Unbounded text, subtitles in frosted glass capsules (one line, at most 2 words, left-anchored in the lower third), all other text plain without a capsule, a big accent word with a small caption for the hook, a gold Playfair Display italic accent word with glow, the user's footage is never colour graded or re-cut, mixed tempo, hard cuts only, hit and riser sounds, no outro. Use it whenever the user names it: Sardar Glass, Сардар Глас, сардар гласс, \"менің стилім\", \"өз стилімде\", \"в моём стиле\", or asks for an edit, subtitles, titles, a reel or motion graphics in their own style."
 ---
 
 # Sardar Glass
@@ -8,10 +8,11 @@ description: "Sardar Glass is the user's personal video editing style: KZ Unboun
 The user's personal editing style. The user shoots video on camera and phone, mostly 9:16 Reels and TikTok. Speak with the user in Kazakh unless they write in another language.
 
 Files:
-- `fonts/`: KZ Unbounded, ExtraLight 200, Regular 400, Black 900. It has all the Kazakh letters.
+- `fonts/`: KZ Unbounded (ExtraLight 200, Regular 400, Black 900) and the accent font Playfair Display Bold Italic. Both have all the Kazakh letters.
 - `assets/glass.css`: ready-made subtitle capsule, plain titles, sizes, position and animation for 1080x1920.
 - `assets/reference-subtitle.jpg`: the user's own example of the capsule look. Match it.
 - `assets/preview-s5.jpg`: a 1080x1920 sample frame of the plain S5 hook.
+- `assets/preview-accent-hook.jpg`, `assets/preview-accent-sub.jpg`: the gold accent word in the hook and inside a subtitle.
 
 ## Rules
 
@@ -27,7 +28,12 @@ Apply every rule below unless the user changes one for a given video.
 - **Layout S5 (hook)**: the key word, number or date big and plain (Black, about 150px at 1080 wide), and under it a plain caption (Regular, about 48px), 2 words at most. No capsule. Speech subtitles are a single glass capsule each (Black, about 44px), anchored to the left margin.
 - **Position P2**: lower third. The centre of the group is at about 66–72% of the frame height, with at least 80px side margins. Keep clear of the bottom 300px used by the Reels and TikTok interface.
 - **Animation A2**: subtitles and plain text rise from below. They move 40px up and fade in over 300ms (ease-out). A caption under a big word follows 80ms later. Everything leaves with a 200ms fade.
-- **Accent font**: the user will provide it, with its own colour and glow. Until then, do not invent one. Use KZ Unbounded only, and leave the `.sg-accent` slot empty. When it arrives, add it to `fonts/` and fill in this section.
+- **Accent font: Playfair Display Bold Italic** (`fonts/PlayfairDisplay-BoldItalic.ttf`, full Kazakh support), class `.sg-accent`.
+  - Colour: gold **#ffc94d**, with a glow of the same gold (`text-shadow: 0 0 .12em #ffc94d, 0 0 .45em rgba(255,201,77,.6)`). The letters are a touch lighter than the glow.
+  - About 1.2× the size of the text around it.
+  - **One key word at a time**: the emotional or main word of the phrase, never a whole phrase. Numbers, dates and prices stay in KZ Unbounded Black.
+  - Use it sparingly: in the hook caption, and in a subtitle only on the word the speaker stresses, a few times per video. Inside a subtitle it sits in the same glass capsule; everywhere else it is plain like all other text.
+  - CapCut/Premiere: Playfair Display Bold Italic, colour #FFC94D, glow or outer shadow in the same colour, blur about 20–30%.
 
 ### Picture: never colour the user's footage
 - **Never colour grade the files the user sends.** No LUT, no colour correction, no white balance, exposure, contrast or saturation change, no filter, on any clip. The user's colour is final. This holds even when a shot looks too warm or too dark: at most mention it in one line, and change nothing.

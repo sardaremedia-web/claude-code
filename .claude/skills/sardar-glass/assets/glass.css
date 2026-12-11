@@ -4,6 +4,7 @@
 @font-face{font-family:KZU;src:url(../fonts/KZ_Unbounded-ExtraLight.ttf) format("truetype");font-weight:200}
 @font-face{font-family:KZU;src:url(../fonts/KZ_Unbounded-Regular.ttf) format("truetype");font-weight:400}
 @font-face{font-family:KZU;src:url(../fonts/KZ_Unbounded-Black.ttf) format("truetype");font-weight:900}
+@font-face{font-family:ACC;src:url(../fonts/PlayfairDisplay-BoldItalic.ttf) format("truetype");font-weight:700;font-style:italic}
 
 :root{
   --sg-glass:linear-gradient(100deg,rgba(150,140,130,.50),rgba(70,64,58,.42) 55%);
@@ -34,8 +35,12 @@
 .sg-subs{position:absolute;left:80px;right:200px;top:68%;display:flex;flex-direction:column;align-items:flex-start;text-align:left}
 .sg-sub{font-weight:900;font-size:44px;line-height:1.1;padding:.45em .75em}
 
-/* Slot for the accent font: font, colour and glow to come */
-.sg-accent{/* font-family:ACCENT; color:#...; text-shadow:0 0 12px #..., 0 0 36px #...; */}
+/* Accent font: Playfair Display Bold Italic, gold #ffc94d with a gold glow.
+   One key word at a time. Works inside a subtitle capsule or in plain text. */
+:root{--sg-gold:#ffc94d}
+.sg-accent{font-family:ACC,Georgia,serif;font-style:italic;font-weight:700;font-size:1.2em;line-height:1;letter-spacing:0;
+  color:color-mix(in srgb,var(--sg-gold) 82%,#fff);
+  text-shadow:0 0 .12em var(--sg-gold),0 0 .45em rgba(255,201,77,.6)}
 
 /* A2: in from below. The small capsule follows 80 ms later. */
 @keyframes sg-in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
