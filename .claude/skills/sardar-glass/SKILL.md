@@ -23,7 +23,7 @@ Apply every rule below unless the user changes one for a given video.
 - **One line, always.** A capsule never wraps onto a second line.
 - **At most 2 words in a capsule.** Split a longer phrase into several capsules shown one after another, following the speech:
   «28 декабря пройдёт концерт» → [28 декабря] → [пройдёт концерт].
-- **Layout S5**: the key word, number or date in a big capsule (Black, about 150px at 1080 wide), and under it a small capsule with the caption (Regular, about 48px), 2 words at most. When there is no key word to lift, the plain speech subtitle is a single capsule (Black, about 62px).
+- **Layout S5**: the key word, number or date in a big capsule (Black, about 150px at 1080 wide), and under it a small capsule with the caption (Regular, about 48px), 2 words at most. When there is no key word to lift, the plain speech subtitle is a single capsule (Black, about 48px), aligned to the left margin.
 - **Position P2**: lower third. The centre of the group is at about 66–72% of the frame height, with at least 80px side margins. Keep clear of the bottom 300px used by the Reels and TikTok interface.
 - **Animation A2**: the capsule rises from below. It moves 40px up and fades in over 300ms (ease-out). The small capsule follows 80ms later. It leaves with a 200ms fade.
 - **Accent font**: the user will provide it, with its own colour and glow. Until then, do not invent one. Use KZ Unbounded only, and leave the `.sg-accent` slot empty. When it arrives, add it to `fonts/` and fill in this section.
@@ -61,7 +61,9 @@ Apply these on top of the rules above whenever the video is a person talking to 
 
 ### Subtitles: K1, full
 - The whole speech is subtitled, 2 words per capsule, one line, following the voice.
-- Use the plain speech capsule (`.sg-sub`). Keep the S5 big capsule for the hook.
+- **Smaller, on the left, not centred.** The speech capsule (`.sg-sub`, Black, about 48px at 1080 wide) sits on the left margin, 80px from the edge, at about 68% of the height, inside the `.sg-subs` block. It never reaches the right-hand interface column.
+- Keep the S5 big capsule for the hook.
+- Sample frame: `assets/preview-sub-left.jpg`.
 
 ### Punch-in: Z2
 - On a key phrase, the shot scales to 115–120% with a hard step, centred on the face, and drops back at the next cut.
