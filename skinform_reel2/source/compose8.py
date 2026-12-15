@@ -34,7 +34,7 @@ def fx(t):
     f = max([win(t, s, e, .3) for s, e in FOCUS] + [0])
     end = sm((t - END) / .6)
     z += end * (0.03 + 0.012 * max(0, t - END))
-    return z, f * .85, f * 14 + end * 20, f * .35 + end * .3, end
+    return z, f * .85, f * 14 + end * 20, f * .35, end
 
 def load(path):
     o = cv2.imread(path, cv2.IMREAD_UNCHANGED)
@@ -50,11 +50,11 @@ vig = (1 - 0.22 * np.clip(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H *
 
 SEL = "select='" + '+'.join(f'between(t\\,{a}\\,{b-0.001})' for a, b in CUTS) + "',setpts=N/(50*TB),fps=50"
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf',
-                        SEL + f',scale=1080:1920:flags=lanczos',
+                        SEL + f',scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709:in_range=tv:out_range=full',
                         '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 if ONLY is None:
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),
-                            '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', OUT], stdin=subprocess.PIPE)
+                            '-i', '-', '-vf', 'scale=flags=accurate_rnd+full_chroma_int:in_range=full:out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', OUT], stdin=subprocess.PIPE)
 last = None; prev_m = None; prev_small = None
 for i in range(N):
     t = i / FPS
