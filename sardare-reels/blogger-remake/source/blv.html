@@ -354,6 +354,7 @@ const RUNS=[...root.querySelectorAll('.run')].map(el=>{el._steps=el.dataset.step
 const KEY=/[0-9₸%]|минус|миллион|жарты|тәуекел|нәтиже|бренд|өз контент|кәсіпкер|акция|жеңілдік|кезек/i;
 const CAP=[];
 S.forEach(s=>{ if(s.nocap) return;
+  if(s.ch){ s.ch.forEach((c,i)=>CAP.push({a:c[1],b:i+1<s.ch.length?s.ch[i+1][1]:s.e+.25,x:c[0]})); return; }
   const parts=s.x.replace(/ —/g,' —').split(/(?<=[,:;—?.])\s+/); const ch=[];let cur='';
   parts.forEach(p=>{ if((cur+' '+p).trim().length>38 && cur){ch.push(cur);cur=p}else cur=(cur?cur+' ':'')+p}); if(cur)ch.push(cur);
   const tot=ch.reduce((a,b)=>a+b.length,0); let t=s.t;
