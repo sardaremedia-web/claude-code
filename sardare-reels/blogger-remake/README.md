@@ -5,3 +5,6 @@
 Барлық сурет пен мәтін жаңадан жасалған; дауыс — Sartai Voice ×1,5; музыка — клиенттің трегі (репоға салынбаған).
 
 `source/`: bl.html (анимация, speed 1.5 timing.json ішінде), script.py (мәтін), align.py (тайминг), st_render.js (VW=1080 VH=1920 FPS=30 DUR=126.22).
+
+## 1x нұсқа
+`Sardare_Blogger_Remake_KZ_1x.mp4` (3:09): дауыс жылдамдатылмаған, `source/timing1x.json` (speed 1). Музыка 125 с-та кроссфейдпен қайталанады.
