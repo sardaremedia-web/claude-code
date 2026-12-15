@@ -204,9 +204,10 @@ svg text{font-family:'Golos Text';font-weight:800}
   <img src="v6/mark_white.png" style="position:absolute;inset:0;width:100%;height:100%;clip-path:inset(50% 0 0 0)" id="mkB">
  </div>
  <img data-a="15" data-d=".7" data-an="up" src="v6/logo_white.png" style="left:270px;top:690px;width:540px">
- <div data-a="15" data-d="2.0" data-an="pop" style="left:0;width:1080px;top:1090px;text-align:center"><span class="chip pulse" style="font-size:60px;padding:20px 56px;background:var(--red);color:#fff;border-color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.35);border-radius:20px">+ Тіркеліп ал</span></div>
- <div data-a="15" data-d="2.4" data-an="fade" style="left:0;width:1080px;top:1240px;text-align:center;font-weight:800;font-size:42px;color:#fff">@sardare_media</div>
- <svg class="tap" data-a="15" data-d="2.8" data-an="fade" style="left:790px;top:1150px;width:110px;height:130px" viewBox="0 0 60 70"><path d="M22,30 L22,8 a5,5 0 0 1 10,0 L32,28 L32,24 a5,5 0 0 1 10,0 L42,30 a5,5 0 0 1 10,0 L52,50 C52,62 44,68 34,68 C24,68 16,60 12,52 L6,40 a5,5 0 0 1 9,-5 Z" fill="#fffdf8" stroke="#1f1c18" stroke-width="3.5" stroke-linejoin="round"/></svg>
+ <div data-a="15" data-d="2.0" data-x="16" data-an="pop" style="left:0;width:1080px;top:1090px;text-align:center"><span class="chip pulse" style="font-size:60px;padding:20px 56px;background:var(--red);color:#fff;border-color:#fff;box-shadow:0 8px 0 rgba(0,0,0,.35);border-radius:20px">+ Тіркеліп ал</span></div>
+ <div data-a="16" data-d=".05" data-an="up" style="left:40px;right:40px;top:1085px;text-align:center;font-family:'Source Serif 4';font-weight:800;font-size:56px;line-height:1.2;white-space:nowrap;color:#fff">Жеке брендіңізді дамытуды<br><span class="hl" data-a="16" data-d="1.8" data-an="hl" style="color:#1f1c18;background-image:linear-gradient(var(--hl),var(--hl));padding:0 12px;margin:0 4px;border-radius:6px">Sardare Media-ға</span> тапсырыңыз</div>
+ <div data-a="15" data-d="2.4" data-an="fade" style="left:0;width:1080px;top:1275px;text-align:center;font-weight:800;font-size:42px;color:#fff">@sardare_media</div>
+ <svg class="tap" data-a="15" data-d="2.8" data-x="16" data-an="fade" style="left:790px;top:1150px;width:110px;height:130px" viewBox="0 0 60 70"><path d="M22,30 L22,8 a5,5 0 0 1 10,0 L32,28 L32,24 a5,5 0 0 1 10,0 L42,30 a5,5 0 0 1 10,0 L52,50 C52,62 44,68 34,68 C24,68 16,60 12,52 L6,40 a5,5 0 0 1 9,-5 Z" fill="#fffdf8" stroke="#1f1c18" stroke-width="3.5" stroke-linejoin="round"/></svg>
 </div>
 </script>
 <div id="cap"></div>
@@ -240,7 +241,7 @@ root.querySelectorAll('[data-a]').forEach((el,i)=>{
 const RUNS=[...root.querySelectorAll('.run')].map(el=>{el._steps=el.dataset.steps.split(',').map(s=>{const [kd,v]=s.split(':');const [k,d]=kd.split('@');return [cue(+k)+(+d||0),+v]});el._du=+el.dataset.du||1.4;return el;});
 // captions
 const CAP=[];
-S.forEach(s=>{
+S.forEach(s=>{ if(s.nocap) return;
   const parts=s.x.replace(/ —/g,' —').split(/(?<=[,:;—])\s+|\s+(?=—)/); const ch=[];let cur='';
   parts.forEach(p=>{ if((cur+' '+p).trim().length>30 && cur){ch.push(cur);cur=p}else cur=(cur?cur+(p[0]=='—'?' ':' '):'')+p}); if(cur)ch.push(cur);
   const tot=ch.reduce((a,b)=>a+b.length,0); let t=s.t;

@@ -1,7 +1,7 @@
 import numpy as np, subprocess
 from numpy.fft import rfft,irfft,rfftfreq
 import json
-TM=json.load(open("../rl/timing.json")); SR=48000; DUR=TM["total"]; N=int(SR*DUR); rng=np.random.default_rng(7)
+TM=json.load(open("../rl/timing2.json")); SR=48000; DUR=TM["total"]; N=int(SR*DUR); rng=np.random.default_rng(7)
 def T(d): return np.arange(int(SR*d))/SR
 mus=np.zeros(N); sfx=np.zeros(N)
 def add(buf,sig,t,g=1.0):
@@ -66,6 +66,6 @@ for d in [.3,1.1,1.6,2.2,2.6]: add(sfx,click(),cue(11)+d,.45)
 for j in range(7): add(sfx,click(),cue(12)+.3+j*.2,.3)
 add(sfx,click(),cue(12)+1.5,.6)
 for j in range(12): add(sfx,tick(),cue(14)+.2+j*.22,.4)
-add(sfx,chime(mid(81)),cue(15)+.1,.45); add(sfx,click(),cue(15)+2.0,.5); add(sfx,chime(mid(88)),cue(15)+2.05,.3)
+add(sfx,chime(mid(81)),cue(15)+.1,.45); add(sfx,click(),cue(15)+2.0,.5); add(sfx,chime(mid(88)),cue(15)+2.05,.3); add(sfx,whoosh(.6),cue(16)-.3,.4); add(sfx,chime(mid(84)),cue(16)+1.8,.4)
 fo=int(SR*2.5); mus[-fo:]*=np.linspace(1,0,fo)
 wr(mus,'../rl/mus.wav'); wr(sfx,'../rl/sfx.wav'); print('ok')
