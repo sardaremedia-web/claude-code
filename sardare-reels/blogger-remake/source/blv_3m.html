@@ -1,0 +1,446 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/700.css"><link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/caveat/700.css">
+<style>
+:root{--k:#1f1c18;--r:#D9483B;--g:#3E9B5C;--y:#FFD54A;--n:#0E3473;--mute:#7d756a;--bg:#F3EDE2;--teal:#2E6E73;--mus:#E8B23A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:'Golos Text';color:var(--k)}
+.sc{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#board{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#grid{position:absolute;left:-1500px;top:-1500px;width:20000px;height:5000px;background:var(--bg);background-image:linear-gradient(rgba(31,28,24,.055) 2px,transparent 2px),linear-gradient(90deg,rgba(31,28,24,.055) 2px,transparent 2px);background-size:60px 60px}
+#tex{position:absolute;inset:0;z-index:3000;background:url(v6/paper.png);mix-blend-mode:multiply;opacity:.36;pointer-events:none}
+svg.full{filter:drop-shadow(6px 7px 0 rgba(31,28,24,.8))}
+.kick{left:72px;top:236px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:34px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+.kick b{background:var(--r);color:#fff;font-size:30px;padding:4px 12px;border-radius:6px;letter-spacing:0}
+.sc>*{position:absolute}
+svg.full{left:0;top:0;width:1080px;height:1920px;overflow:visible}
+.ln{fill:none;stroke:#1f1c18;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.sh{fill:#fffdf8;stroke:#1f1c18;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+.cv{font-family:'Source Serif 4';font-weight:800;letter-spacing:-.5px}
+svg text{font-family:'Golos Text';font-weight:800}
+.card{background:#fffdf8;border:4px solid var(--k);border-radius:14px;box-shadow:8px 9px 0 rgba(31,28,24,.85)}
+.stamp{font-family:'Golos Text';font-weight:800;color:var(--r);border:6px solid var(--r);border-radius:10px;padding:4px 18px;font-size:32px;background:#fffdf8;white-space:nowrap;text-transform:uppercase}
+.bub{font-family:'Golos Text';font-weight:800;font-size:32px;background:#fffdf8;border:4px solid var(--k);border-radius:30px;padding:8px 24px;white-space:nowrap;box-shadow:5px 6px 0 rgba(31,28,24,.85)}
+.row{display:flex;justify-content:space-between;align-items:center;height:72px;padding:0 22px;border-bottom:2px dashed rgba(31,28,24,.18);font-family:'Golos Text';font-weight:700;font-size:34px;border-radius:6px}
+.row.on{background:linear-gradient(transparent 12%,var(--y) 12%,var(--y) 88%,transparent 88%)}
+#cap{position:absolute;left:50px;right:50px;top:1395px;text-align:center;font-weight:800;font-size:52px;line-height:1.16;z-index:2000}
+#cap>div>span.w{background:var(--y);padding:2px 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;border-radius:6px}
+#cap .r{color:var(--r)}
+</style></head>
+<body>
+<div id="board"><div id="grid"></div><div id="root"></div></div>
+<div id="cap"></div>
+<div id="tex"></div>
+<script type="text/x-tpl" id="tpl">
+<!-- ===== SC1: hook (0-2) ===== -->
+<div class="sc" data-a="0" data-x="3">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="0" data-an="draw" d="M40,1300 L1040,1300" class="ln"/>
+  <g data-a="0" data-d=".2" data-an="draw">${SUN(880,560)}${CLOUD(170,560)}</g>
+  <g data-a="0" data-d=".1" data-an="draw">${P(330,1300,{hat:'ent',pose:'hold'})}</g>
+  <g data-a="0" data-d=".6" data-x="2" data-an="draw">${[0,1,2,3].map(i=>STACK(520+i*120,1300,6-i)).join('')}</g>
+  ${[...Array(10)].map((_,i)=>`<g data-a="1" data-d="${(.2+i*.22).toFixed(2)}" data-an="fly" data-dx="${300+(i%3)*80}" data-dy="${-650-(i%4)*70}">${BILL(560+(i%4)*110,1220-(i%3)*30)}</g>`).join('')}
+  <g data-a="2" data-an="pop" style="transform-box:fill-box;transform-origin:center"><text x="420" y="980" font-size="150" fill="#D9483B">?</text></g>
+ </svg>
+ <div class="cv" data-a="1" data-d=".9" data-an="write" style="left:0;width:1080px;top:520px;text-align:center;font-size:150px;color:var(--r)">−3 000 000 ₸</div>
+</div>
+
+<!-- ===== SC2: price (3) ===== -->
+<div class="sc" data-a="3" data-x="4">
+ <div class="cv" data-a="3" data-an="write" style="left:0;width:1080px;top:430px;text-align:center;font-size:86px">БЛОГЕРДЕГІ ЖАРНАМА</div>
+ <div class="cv" data-a="3" data-d="1.3" data-an="write" style="left:0;width:1080px;top:560px;text-align:center;font-size:140px">500 000 ₸</div>
+ <div class="cv" data-a="3" data-d="3.6" data-an="write" style="left:0;width:1080px;top:730px;text-align:center;font-size:120px;color:var(--r)">1 000 000 ₸ ↑</div>
+ <svg class="full" viewBox="0 0 1080 1920">
+  <g data-a="3" data-d=".2" data-an="draw">${P(540,1320,{hat:'blog',pose:'phone',s:1.25})}</g>
+  ${[[300,1000],[790,1040],[250,1180],[850,1200],[700,930]].map(([x,y],i)=>`<g data-a="3" data-d="${.8+i*.3}" data-an="pop" style="transform-box:fill-box;transform-origin:center">${STAR(x,y)}</g>`).join('')}
+ </svg>
+</div>
+
+<!-- ===== SC3: blogger offer (4-6) ===== -->
+<div class="sc" data-a="4" data-x="7">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="4" data-an="draw" d="M20,1300 L1060,1300" class="ln"/>
+  <g data-a="4" data-d=".1" data-an="draw">${SUN(950,470)}</g>
+  <g data-a="4" data-an="draw">${CAFE(690,1300)}</g>
+  <g data-a="4" data-d=".3" data-an="draw">${P(960,1300,{hat:'ent',flip:1})}</g>
+  <g data-a="4" data-d=".2" data-an="draw">${P(250,1300,{hat:'blog',pose:'phone'})}</g>
+  <g data-a="5" data-d=".3" data-an="drop">${FLAG(560,960,'АКЦИЯ','#D9483B',-6)}</g>
+  <g data-a="5" data-d="1.0" data-an="drop">${FLAG(790,960,'СЫЙЛЫҚ','#3E9B5C',5)}</g>
+  <g data-a="5" data-d="2.2" data-an="pop" style="transform-box:fill-box;transform-origin:center">${STICK(600,1140,'−20%')}</g>
+  <g data-a="6" data-d="1.0" data-an="fly" data-dx="-560" data-dy="-60">${BILL(880,1150)}</g>
+ </svg>
+ <div class="card" data-a="4" data-d="1.0" data-x="6" data-an="pop" style="left:60px;top:430px;width:420px;height:560px;border-radius:44px;padding:28px;text-align:center">
+  <div style="width:110px;height:12px;border-radius:6px;background:var(--k);margin:0 auto"></div>
+  <div style="width:110px;height:110px;border-radius:50%;border:4px solid var(--k);margin:26px auto 6px;background:var(--y)"></div>
+  <div class="cv" style="font-size:40px">@blogger</div>
+  <div class="cv" style="font-size:50px;color:var(--r);margin-top:10px">2,4 млн <span style="font-size:32px;color:var(--k)">қаралым</span></div>
+  <div class="cv" style="font-size:50px;color:var(--r)">370 мың <span style="font-size:32px;color:var(--k)">оқырман</span></div>
+  <div style="font-size:30px;letter-spacing:6px;margin-top:8px;color:var(--k)">☺☺☺☺☺☺<br>☺☺☺☺☺☺</div>
+ </div>
+ <div class="card" data-a="6" data-an="pop" style="left:90px;top:440px;width:900px;height:110px;display:flex;align-items:center;justify-content:space-between;padding:0 34px"><span class="cv" style="font-size:52px">Блогерге:</span><span class="cv" style="font-size:64px;color:var(--r)">−500 000 ₸</span></div>
+ <div data-a="6" data-d="2.2" data-an="pop" style="left:90px;top:590px"><span class="bub" style="font-size:46px"><span style="color:var(--g)">✓</span> Ролик жарияланды</span></div>
+</div>
+
+<!-- ===== SC4: queue (7-10) ===== -->
+<div class="sc" data-a="7" data-x="11">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="7" data-an="draw" d="M20,1300 L1060,1300" class="ln"/>
+  <g data-a="7" data-an="draw">${CAFE(820,1300)}</g>
+  <g data-a="7" data-d=".2" data-an="draw">${P(1030,1300,{hat:'ent',flip:1,s:.9})}</g>
+  <g data-a="7" data-d=".3" data-x="9" data-an="draw">${P(220,1300,{hat:'blog',pose:'phone'})}</g>
+  ${[[260,1000],[330,930],[200,900],[300,850]].map(([x,y],i)=>`<g data-a="8" data-d="${.3+i*.35}" data-x="9" data-an="float">${HEART(x,y)}</g>`).join('')}
+  ${[...Array(6)].map((_,i)=>`<g data-a="9" data-d="${(1.2+i*.3).toFixed(2)}" data-x="10" data-xd="1.2" data-an="walk">${P(560-i*90,1300,{s:.78,col:i%3==1?'#FFE9A8':'#fff'})}</g>`).join('')}
+ </svg>
+ <div data-a="8" data-d="1.4" data-x="9" data-an="pop" style="left:380px;top:740px"><span class="bub"><span style="color:var(--g)">✓</span> сіздің аудиторияңыз</span></div>
+ <div class="card" data-a="9" data-an="pop" style="left:80px;top:420px;width:200px;height:200px;text-align:center;overflow:hidden">
+  <div class="cv" style="background:var(--r);color:#fff;font-size:40px;height:58px">КҮН</div>
+  <div class="cv" style="font-size:120px;line-height:130px"><span data-a="9" data-x="9" data-xd="2.2" data-an="fade">1</span><span data-a="9" data-d="2.2" data-x="10" data-an="fade" style="position:absolute;left:0;right:0">3</span><span data-a="10" data-an="fade" style="position:absolute;left:0;right:0">7</span></div>
+ </div>
+ <div class="card" data-a="9" data-d=".3" data-an="pop" style="left:330px;top:420px;width:670px;height:300px;padding:16px 26px">
+  <div class="cv" style="font-size:36px">күнделікті тапсырыс</div>
+  <div style="position:absolute;left:26px;right:26px;bottom:20px;height:190px;border-bottom:4px solid var(--k);display:flex;align-items:flex-end;gap:18px">
+   ${[.25,.7,1,.85,.35,.22,.2].map((h,i)=>`<div data-a="${i<4?9:10}" data-d="${i<4?.8+i*.5:.3+(i-4)*.4}" data-an="barv" style="flex:1;height:${h*180}px;background:${i<4?'var(--g)':'var(--r)'};border:3px solid var(--k);border-bottom:none;transform-origin:bottom"></div>`).join('')}
+  </div>
+ </div>
+</div>
+
+<!-- ===== SC5: ledger (11-20) ===== -->
+<div class="sc" data-a="11" data-x="21">
+ <div class="card" data-a="11" data-an="pop" style="left:70px;top:400px;width:940px;height:930px;padding:20px 34px">
+  <div style="position:absolute;left:70px;top:0;bottom:0;border-left:3px solid #f0b3ad"></div>
+  <div class="cv" data-a="11" data-d=".2" data-an="write" style="position:relative;text-align:center;font-size:70px;line-height:90px">ЕСЕПТЕЙІК</div>
+  ${ROWS.map(([a,d,l,v,c])=>`<div class="row" data-a="${a}" data-d="${d}" data-an="write" data-hl="${a}" style="position:relative"><span>${l}</span><span style="color:${c||'var(--k)'}">${v}</span></div>`).join('')}
+  <div data-a="20" data-an="pop" style="position:relative;margin-top:16px;border:5px solid var(--r);border-radius:8px;display:flex;justify-content:space-between;align-items:center;padding:6px 22px" class="cv"><span style="font-size:48px">ҚАРЖЫЛЫҚ НӘТИЖЕ:</span><span style="font-size:72px;color:var(--r)">−300 000 ₸</span></div>
+  <div data-a="20" data-d="2" data-an="fade" class="cv" style="position:relative;font-size:34px;color:var(--mute);text-align:center;margin-top:6px">* шығынсыз болу үшін 1 250 қосымша тапсырыс керек еді</div>
+ </div>
+</div>
+
+<!-- ===== SC6: why it failed (21-24) ===== -->
+<div class="sc" data-a="21" data-x="25">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="21" data-an="draw" d="M20,1300 L1060,1300" class="ln"/>
+  <g data-a="21" data-an="draw">${P(270,1300,{hat:'ent',pose:'hold'})}</g>
+  <g data-a="21" data-d=".2" data-an="draw">${P(820,1300,{hat:'blog',flip:1,pose:'down'})}</g>
+  <g data-a="24" data-d="1.4" data-an="fly" data-dx="420" data-dy="-10">${BILL(330,1120)}</g>
+ </svg>
+ <div class="card" data-a="21" data-d=".3" data-x="24" data-an="pop" style="left:60px;top:560px;width:430px;height:330px;padding:14px 20px;transform-origin:bottom">
+  <div class="cv" style="font-size:40px;text-align:center">ЖАРНАМА ЕСЕБІ</div>
+  <svg width="386" height="190" viewBox="0 0 386 190" style="display:block"><path d="M10,10 L10,180 L380,180" class="ln" style="stroke-width:4"/><path data-a="21" data-d="1" data-an="draw" d="M20,40 Q90,30 140,80 T260,140 T370,165" fill="none" stroke="#D9483B" stroke-width="6" stroke-linecap="round"/><text x="230" y="100" font-size="40" fill="#D9483B">−300 000 ₸</text></svg>
+ </div>
+ <div data-a="21" data-d="2.2" data-x="23" data-an="pop" style="left:330px;top:930px"><span class="bub">Неге?</span></div>
+ ${[['ӨНІМ ДҰРЫС ЕМЕС',560,430,-6,0],['ЛОКАЦИЯ ЖАМАН',600,560,4,1.3],['СЕРВИС НАШАР',580,690,-3,2.4]].map(([t,x,y,r,d])=>`<div data-a="22" data-d="${d}" data-x="23" data-an="pop" style="left:${x}px;top:${y}px;transform:rotate(${r}deg)"><span class="stamp" style="display:inline-block;transform:rotate(${r}deg)">${t}</span></div>`).join('')}
+ <div data-a="23" data-d=".9" data-x="24" data-an="pop" style="left:540px;top:520px"><span class="bub"><span style="color:var(--g)">✓</span> Ролик шықты</span></div>
+ <div data-a="23" data-d="2.0" data-x="24" data-an="pop" style="left:540px;top:640px"><span class="bub"><span style="color:var(--g)">✓</span> Аудитория көрді</span></div>
+ <div class="cv" data-a="24" data-d=".6" data-an="write" style="left:0;width:1080px;top:560px;text-align:center;font-size:88px;color:var(--r)">ТӨЛЕЙТІН — КӘСІПКЕР</div>
+</div>
+
+<!-- ===== SC6b: risk split (25) ===== -->
+<div class="sc" data-a="25" data-x="26">
+ <div data-a="25" data-d="1.6" data-an="fade" style="left:540px;top:400px;width:540px;height:920px;background:#FFF4CC"></div>
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="25" data-an="draw" d="M540,400 L540,1320" class="ln" style="stroke-dasharray:14 12"/>
+  <path data-a="25" data-an="draw" d="M20,1300 L1060,1300" class="ln"/>
+  <g data-a="25" data-d=".2" data-an="draw">${P(270,1300,{hat:'ent',sad:1})}</g>
+  <g data-a="25" data-d="1.6" data-an="draw">${SUN(630,720)}${PALM(980,1300)}</g>
+  <g data-a="25" data-d="2.0" data-an="draw">${LOUNGER(760,1300)}</g>
+ </svg>
+ <div class="cv" data-a="25" data-d=".2" data-an="write" style="left:30px;width:480px;top:430px;text-align:center;font-size:62px;color:var(--r);line-height:1">100%<br><span style="font-size:46px">қаржылық тәуекел</span></div>
+ ${[['ЖАЛДАУ',50,620,-8],['ЖАЛАҚЫ',300,640,6],['ӨНІМ',70,760,4],['САЛЫҚ',330,780,-5],['ЖАРНАМА',150,880,3]].map(([t,x,y,r],i)=>`<div data-a="25" data-d="${(.5+i*.2).toFixed(1)}" data-an="pop" style="left:${x}px;top:${y}px"><span class="card cv" style="display:inline-block;padding:4px 18px;font-size:38px;transform:rotate(${r}deg)">${t}</span></div>`).join('')}
+ <div class="cv" data-a="25" data-d="2.4" data-an="write" style="left:560px;width:500px;top:440px;text-align:center;font-size:52px;color:var(--g);line-height:1.05">кепілді табыс<br><span style="font-size:76px">+500 000 ₸</span></div>
+</div>
+
+<!-- ===== SC7: big brand vs small (26-28) ===== -->
+<div class="sc" data-a="26" data-x="29">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <g data-a="26" data-an="draw">${CORP(250,860)}</g>
+  <g data-a="26" data-d=".3" data-an="draw">${P(450,860,{s:.62,tie:1})}</g>
+  <g data-a="26" data-d=".6" data-an="draw"><circle cx="800" cy="640" r="130" class="sh"/></g>
+  <path data-a="26" data-d="1.4" data-pie="0.05" data-cx="800" data-cy="640" data-r="130" fill="#D9483B" stroke="#1f1c18" stroke-width="4"/>
+  <path data-a="27" data-an="draw" d="M40,900 L1040,900" class="ln" style="stroke-dasharray:14 12"/>
+  <g data-a="27" data-d=".2" data-an="draw">${CAFE(240,1310,.62)}</g>
+  <g data-a="27" data-d=".4" data-an="draw">${P(440,1310,{hat:'ent',s:.62})}</g>
+  <g data-a="27" data-d=".6" data-an="draw"><circle cx="800" cy="1120" r="130" class="sh"/></g>
+  <path data-a="27" data-d="1.4" data-pie="0.72" data-cx="800" data-cy="1120" data-r="130" fill="#D9483B" stroke="#1f1c18" stroke-width="4"/>
+ </svg>
+ <div class="cv" data-a="26" data-d=".2" data-an="write" style="left:80px;top:420px;font-size:52px">ІРІ БРЕНД</div>
+ <div class="cv" data-a="26" data-d="2.2" data-an="write" style="left:620px;width:380px;top:780px;text-align:center;font-size:34px;line-height:1">500 000 — бюджеттің<br>кішкене бөлігі</div>
+ <div class="cv" data-a="27" data-d=".1" data-an="write" style="left:80px;top:920px;font-size:52px">ЖАҢА КӘСІПКЕР</div>
+ <div class="cv" data-a="27" data-d="2.0" data-an="write" style="left:620px;width:380px;top:1260px;text-align:center;font-size:34px;line-height:1">500 000 — бар<br>бюджеттің дені</div>
+ <div data-a="28" data-d=".4" data-an="pop" style="left:640px;top:1080px"><span class="stamp" style="display:inline-block;transform:rotate(-8deg);font-size:64px">ТӘУЕКЕЛ!</span></div>
+</div>
+
+<!-- ===== SC8a: advice (29-30) ===== -->
+<div class="sc" data-a="29" data-x="31">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="29" data-an="draw" d="M240,1300 L840,1300" class="ln"/>
+  <g data-a="29" data-an="draw">${P(540,1300,{hat:'ent',pose:'think',s:1.15})}</g>
+  <g data-a="29" data-d=".6" data-x="30" data-an="pop" style="transform-box:fill-box;transform-origin:center"><text x="660" y="890" font-size="120" fill="#1f1c18">?</text></g>
+  <g data-a="30" data-d=".1" data-an="pop" style="transform-box:fill-box;transform-origin:center">${BULB(680,860)}</g>
+  <path data-a="30" data-d="1" data-an="draw" d="M250,700 Q540,680 830,700" fill="none" stroke="#D9483B" stroke-width="7" stroke-linecap="round"/>
+ </svg>
+ <div class="cv" data-a="30" data-d=".2" data-an="write" style="left:0;width:1080px;top:520px;text-align:center;font-size:140px;color:var(--r)">ӨЗ БРЕНДІҢ</div>
+</div>
+
+<!-- ===== SC8b: start filming (31-32) ===== -->
+<div class="sc" data-a="31" data-x="33">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <g data-a="31" data-an="draw">${P(640,1300,{hat:'ent',pose:'hold'})}</g>
+  <path data-a="31" data-an="draw" d="M520,1160 L1000,1160 M560,1160 L560,1300 M960,1160 L960,1300" class="ln"/>
+  <g data-a="31" data-d=".3" data-an="draw"><path d="M840,1160 Q840,1110 880,1110 Q920,1110 920,1160 Z" fill="#E8B23A" stroke="#1f1c18" stroke-width="5"/></g>
+  <g data-a="31" data-d=".4" data-an="draw">${TRIPOD(250,1300)}</g>
+  <path data-a="31" data-an="draw" d="M20,1300 L1060,1300" class="ln"/>
+ </svg>
+ <div data-a="31" data-d="2.6" data-x="32" data-an="pop" style="left:330px;top:760px"><svg width="170" height="120" viewBox="0 0 170 120"><rect x="5" y="40" width="160" height="75" rx="6" fill="#1f1c18"/><path d="M5,38 L160,10 L165,30 L10,58 Z" fill="#1f1c18" stroke="#fff" stroke-width="2"/><text x="85" y="95" text-anchor="middle" font-size="34" fill="#fffdf8">дубль 7</text></svg></div>
+ <div class="card" data-a="31" data-d="1.2" data-an="pop" style="left:140px;top:420px;width:800px;height:150px;display:flex;justify-content:space-around;align-items:center;text-align:center">
+  <div><div class="cv" style="font-size:34px;color:var(--mute)">қаралым</div><div class="cv run" data-steps="31@1.2:200,32@0:7300,32@2.2:29000" style="font-size:66px">0</div></div>
+  <div><div class="cv" style="font-size:34px;color:var(--mute)">оқырман</div><div class="cv run" data-steps="31@1.2:12,32@0:369,32@2.2:1700" style="font-size:66px;color:var(--g)">0</div></div>
+ </div>
+ ${[['өнім',200,.3],['процесс',440,1.6],['қателік',680,3.0]].map(([t,x,d])=>`<div data-a="32" data-d="${d}" data-an="pop" class="card" style="left:${x}px;top:620px;width:170px;height:230px;border-radius:20px;text-align:center;padding-top:60px"><div style="width:0;height:0;margin:0 auto;border-left:44px solid var(--k);border-top:28px solid transparent;border-bottom:28px solid transparent"></div><div class="cv" style="font-size:38px;margin-top:30px">${t}</div></div>`).join('')}
+</div>
+
+<!-- ===== SC9: two variants (33-37) ===== -->
+<div class="sc" data-a="33" data-x="38">
+ <div class="card" data-a="33" data-an="pop" style="left:70px;top:410px;width:940px;height:380px;padding:16px 30px">
+  <div class="cv" style="font-size:48px">1-НҰСҚА</div>
+  <div class="cv" data-a="34" data-an="write" style="font-size:46px">500 000 ₸ → блогердің 1 ролигі</div>
+  <svg data-a="34" data-d="1.4" data-an="fade" width="880" height="200" viewBox="0 0 880 200" style="display:block"><path d="M10,10 L10,190 L870,190" class="ln" style="stroke-width:4"/><path data-a="34" data-d="1.5" data-an="draw" d="M20,185 L120,185 L170,25 L230,140 L320,175 L500,184 L860,186" fill="none" stroke="#D9483B" stroke-width="7" stroke-linejoin="round"/><text x="560" y="120" font-size="40" fill="#1f1c18">уақытша назар</text></svg>
+ </div>
+ <svg class="full" viewBox="0 0 1080 1920"><path data-a="37" data-d="2.2" data-an="draw" d="M90,780 L990,430" stroke="#D9483B" stroke-width="10" stroke-linecap="round"/></svg>
+ <div class="card" data-a="33" data-d=".3" data-an="pop" style="left:70px;top:830px;width:940px;height:500px;padding:16px 30px;border-color:var(--g)">
+  <div class="cv" style="font-size:48px;color:var(--g)">2-НҰСҚА</div>
+  <div class="cv" data-a="35" data-an="write" style="font-size:46px">500 000 ₸ → өз контентің + таргет</div>
+ </div>
+ ${[...Array(24)].map((_,i)=>`<div data-a="35" data-d="${(1.2+i*.08).toFixed(2)}" data-x="37" data-an="pop" data-sel="${[2,9,13,20].includes(i)?1:0}" class="tile" style="left:${110+(i%8)*110}px;top:${990+Math.floor(i/8)*110}px;width:88px;height:96px;border:4px solid var(--k);border-radius:12px;background:#fffdf8;display:grid;place-items:center"><div style="width:0;height:0;border-left:24px solid var(--k);border-top:15px solid transparent;border-bottom:15px solid transparent"></div></div>`).join('')}
+ <div class="cv" data-a="35" data-d="3" data-x="37" data-an="pop" style="left:760px;top:900px;font-size:40px;color:var(--mute)">20–30 видео</div>
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="37" data-d=".3" data-an="draw" d="M110,1300 L980,1300 M110,1300 L110,990" class="ln"/>
+  <path data-a="37" data-d=".5" data-an="draw" d="M120,1290 C300,1270 420,1230 560,1160 S820,1030 960,980" fill="none" stroke="#3E9B5C" stroke-width="9" stroke-linecap="round"/>
+ </svg>
+ <div class="cv" data-a="37" data-d="1.2" data-an="write" style="left:140px;top:1000px;font-size:48px;color:var(--g);line-height:1">өз аудиторияң —<br><span style="font-size:38px;color:var(--k)">өсетін актив</span></div>
+</div>
+
+<!-- ===== SC10: contract (38-42) ===== -->
+<div class="sc" data-a="38" data-x="43">
+ <div class="card" data-a="38" data-an="pop" style="left:90px;top:410px;width:900px;height:920px;padding:22px 36px">
+  <div class="cv" style="text-align:center;font-size:72px">КЕЛІСІМШАРТ</div>
+  <div class="cv" data-a="38" data-d="1.6" data-an="write" style="text-align:center;font-size:52px;color:var(--r)">ТӨЛЕМ — НӘТИЖЕГЕ</div>
+  <div class="cv" data-a="39" data-an="write" style="text-align:center;font-size:58px;margin-top:20px">1 000 ₸ — әр тапсырыс үшін</div>
+  <div data-a="39" data-d="1.4" data-an="pop" style="margin:14px auto 0;width:520px;border:4px dashed var(--k);background:#FFF1B8;text-align:center;font-size:44px" class="cv">ПРОМОКОД: BLOG-1000</div>
+  <div style="display:flex;gap:30px;margin-top:30px">
+   <div style="flex:1.15">
+    ${[['100 тапсырыс','100 000 ₸',.2],['200 тапсырыс','200 000 ₸',.9],['500 тапсырыс','500 000 ₸',2.0]].map(([a,b,d],i)=>`<div class="cv" data-a="40" data-d="${d}" data-an="write" style="font-size:50px;line-height:66px;white-space:nowrap;${i==2?'color:var(--g)':''}">${a} → ${b}</div>`).join('')}
+   </div>
+   <div data-a="41" data-an="fade" style="flex:.85;border-left:3px dashed #ccc;padding-left:24px;position:relative">
+    <div class="cv" style="font-size:40px;color:var(--mute)">қаралым</div>
+    <div class="cv" style="font-size:44px;line-height:64px">👁 1 млн → <span style="color:var(--r)">0 ₸</span></div>
+    <svg style="position:absolute;left:10px;top:60px" width="320" height="80"><path data-a="41" data-d="1.4" data-an="draw" d="M5,40 L300,30" stroke="#D9483B" stroke-width="7" stroke-linecap="round"/></svg>
+   </div>
+  </div>
+ </div>
+ <div data-a="42" data-an="pop" class="card" style="left:110px;top:1010px;width:860px;height:290px;border:6px solid var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div class="cv" style="font-size:80px;line-height:1">НӘТИЖЕ БАР —</div><div class="cv" style="font-size:80px;line-height:1;color:var(--r)">ТӨЛЕМ БАР</div>
+ </div>
+</div>
+
+<!-- ===== SC11: crossroads (43-45) ===== -->
+<div class="sc" data-a="43" data-x="46">
+ <svg class="full" viewBox="0 0 1080 1920">
+  <path data-a="43" data-an="draw" d="M430,1330 L130,800 M650,1330 L950,800 M500,1330 L540,1120 L580,1330 M540,1120 L300,800 M540,1120 L780,800" class="ln"/>
+  <path data-a="43" data-d=".4" data-an="draw" d="M540,1300 L540,1170 M480,1060 L360,880 M600,1060 L720,880" class="ln" style="stroke-dasharray:18 18;stroke:#b8b1a6"/>
+  <g data-a="43" data-d=".6" data-an="draw">${SIGN(230,1030,'БЛОГЕРГЕ ТӘУЕЛДІЛІК','#D9483B')}${SIGN(860,1030,'ӨЗ БРЕНДІҢ','#3E9B5C')}</g>
+  ${[...Array(5)].map((_,i)=>`<g data-a="43" data-d="${(1.4+i*.3).toFixed(1)}" data-an="fly" data-dx="${-120-i*30}" data-dy="${-260-i*20}">${BILL(240+i*20,900)}</g>`).join('')}
+  <path data-a="43" data-d="2" data-an="draw" d="M800,880 L860,830 L900,850 L980,760" fill="none" stroke="#3E9B5C" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <g data-a="43" data-d=".2" data-an="move" data-tx="190" data-ty="-330" data-ts=".55" data-mt="44" data-md=".3">${P(540,1330,{hat:'ent',pose:'walk',s:.8})}</g>
+ </svg>
+ <div class="card" data-a="45" data-an="pop" style="left:100px;top:400px;width:880px;height:330px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-width:5px">
+  <div class="cv" style="font-size:60px;line-height:1.05;text-align:center">БІРЕУДІҢ ТАНЫМАЛДЫҒЫН<br>САТЫП АЛМА.</div>
+  <div class="cv" data-a="45" data-d="1.8" data-an="write" style="font-size:76px;color:var(--r)">ӨЗІҢДІКІН ЖАСА.</div>
+ </div>
+</div>
+
+<!-- ===== SC12: contact + infographic (46) ===== -->
+<div class="sc" data-a="46">
+ <div id="mk" style="left:72px;top:300px;width:150px;height:213px">
+  <img src="v6/mark_navy.png" style="position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 50% 0)" id="mkT">
+  <img src="v6/mark_navy.png" style="position:absolute;inset:0;width:100%;height:100%;clip-path:inset(50% 0 0 0)" id="mkB">
+ </div>
+ <div data-a="46" data-d=".2" data-an="up" style="left:256px;top:318px;font-family:'Source Serif 4';font-weight:800;font-size:68px;line-height:1.08;letter-spacing:-1px">Өз брендіңізді<br><span style="background:linear-gradient(transparent 55%,var(--y) 55%,var(--y) 92%,transparent 92%);padding:0 8px;margin:0 -8px">бірге дамытамыз</span></div>
+ <svg class="full" viewBox="0 0 1080 1920" style="filter:none">
+  <path data-a="46" data-d="0.9" data-an="draw" d="M524,670 L556,670" stroke="#1f1c18" stroke-width="6" stroke-dasharray="10 8" fill="none"/>
+  <path data-a="46" data-d="1.4" data-an="draw" d="M780,780 C780,800 300,795 300,820" stroke="#1f1c18" stroke-width="6" fill="none" stroke-dasharray="10 8"/>
+  <path data-a="46" data-d="1.9" data-an="draw" d="M524,930 L556,930" stroke="#1f1c18" stroke-width="6" stroke-dasharray="10 8" fill="none"/>
+  <path data-a="46" data-d="2.4" data-an="draw" d="M780,1040 L780,1080" stroke="#1f1c18" stroke-width="6" stroke-dasharray="10 8" fill="none"/>
+ </svg>
+ <div class="card" data-a="46" data-d="0.5" data-an="pop" style="left:72px;top:560px;width:452px;height:220px;padding:22px 24px;display:flex;gap:20px;align-items:flex-start">
+  <div style="flex:none;width:64px;height:64px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:36px;display:grid;place-items:center;border:4px solid var(--k)">1</div>
+  <div><div class="serif2" style="font-family:'Source Serif 4';font-weight:800;font-size:44px;line-height:1">Стратегия</div><div style="font-weight:700;font-size:28px;color:var(--mute);margin-top:8px;line-height:1.15">кімге, не айтамыз</div><svg width="120" height="70" viewBox="0 0 120 70" style="margin-top:8px"><circle cx="35" cy="35" r="30" fill="#fffdf8" stroke="#1f1c18" stroke-width="5"/><circle cx="35" cy="35" r="18" fill="#D9483B" stroke="#1f1c18" stroke-width="4"/><circle cx="35" cy="35" r="6" fill="#fffdf8"/><path d="M35,35 L95,8" stroke="#1f1c18" stroke-width="5" stroke-linecap="round"/><path d="M95,8 L82,6 M95,8 L90,20" stroke="#1f1c18" stroke-width="5" stroke-linecap="round"/></svg></div>
+ </div><div class="card" data-a="46" data-d="1.0" data-an="pop" style="left:556px;top:560px;width:452px;height:220px;padding:22px 24px;display:flex;gap:20px;align-items:flex-start">
+  <div style="flex:none;width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:36px;display:grid;place-items:center;border:4px solid var(--k)">2</div>
+  <div><div class="serif2" style="font-family:'Source Serif 4';font-weight:800;font-size:44px;line-height:1">Түсірілім</div><div style="font-weight:700;font-size:28px;color:var(--mute);margin-top:8px;line-height:1.15">ай сайын 20–30 видео</div><svg width="120" height="70" viewBox="0 0 120 70" style="margin-top:8px"><rect x="5" y="18" width="80" height="48" rx="8" fill="#1f1c18"/><rect x="22" y="8" width="30" height="14" rx="3" fill="#1f1c18"/><circle cx="45" cy="42" r="15" fill="#E8B23A" stroke="#fffdf8" stroke-width="4"/><polygon points="85,32 112,20 112,64 85,52" fill="#1f1c18"/></svg></div>
+ </div><div class="card" data-a="46" data-d="1.5" data-an="pop" style="left:72px;top:820px;width:452px;height:220px;padding:22px 24px;display:flex;gap:20px;align-items:flex-start">
+  <div style="flex:none;width:64px;height:64px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:36px;display:grid;place-items:center;border:4px solid var(--k)">3</div>
+  <div><div class="serif2" style="font-family:'Source Serif 4';font-weight:800;font-size:44px;line-height:1">Монтаж</div><div style="font-weight:700;font-size:28px;color:var(--mute);margin-top:8px;line-height:1.15">рилс, Vox, сторис</div><svg width="120" height="70" viewBox="0 0 120 70" style="margin-top:8px"><rect x="5" y="8" width="105" height="56" rx="8" fill="#fffdf8" stroke="#1f1c18" stroke-width="5"/><polygon points="48,22 72,36 48,50" fill="#D9483B"/><path d="M5,20 L110,20 M5,52 L110,52" stroke="#1f1c18" stroke-width="3"/></svg></div>
+ </div><div class="card" data-a="46" data-d="2.0" data-an="pop" style="left:556px;top:820px;width:452px;height:220px;padding:22px 24px;display:flex;gap:20px;align-items:flex-start">
+  <div style="flex:none;width:64px;height:64px;border-radius:50%;background:var(--r);color:#fff;font-weight:800;font-size:36px;display:grid;place-items:center;border:4px solid var(--k)">4</div>
+  <div><div class="serif2" style="font-family:'Source Serif 4';font-weight:800;font-size:44px;line-height:1">Таргет</div><div style="font-weight:700;font-size:28px;color:var(--mute);margin-top:8px;line-height:1.15">үздігін ілгерілету</div><svg width="120" height="70" viewBox="0 0 120 70" style="margin-top:8px"><path d="M8,28 L40,28 L80,8 L80,62 L40,42 L8,42 Z" fill="#E8B23A" stroke="#1f1c18" stroke-width="5" stroke-linejoin="round"/><path d="M20,42 L26,62" stroke="#1f1c18" stroke-width="6" stroke-linecap="round"/><path d="M92,22 L106,14 M94,35 L112,35 M92,48 L106,56" stroke="#1f1c18" stroke-width="5" stroke-linecap="round"/></svg></div>
+ </div>
+ <div class="card" data-a="46" data-d="2.5" data-an="pop" style="left:72px;top:1080px;width:936px;height:250px;padding:18px 28px;border-color:var(--g)">
+  <div style="font-weight:800;font-size:30px;letter-spacing:2px;color:var(--g)">НӘТИЖЕ</div>
+  <svg style="position:absolute;left:28px;top:70px" width="520" height="160" viewBox="0 0 520 160"><path d="M5,5 L5,150 L515,150" class="ln" style="stroke-width:4"/><path data-a="46" data-d="2.8" data-an="draw" d="M12,140 C120,132 200,120 280,95 S420,40 505,12" fill="none" stroke="#3E9B5C" stroke-width="10" stroke-linecap="round"/></svg>
+  <div data-a="46" data-d="2.6" data-an="pop" style="position:absolute;left:590px;top:30px"><span class="bub" style="font-size:30px">↑ қаралым</span></div>
+  <div data-a="46" data-d="2.85" data-an="pop" style="position:absolute;left:620px;top:100px"><span class="bub" style="font-size:30px">↑ оқырман</span></div>
+  <div data-a="46" data-d="3.1" data-an="pop" style="position:absolute;left:590px;top:170px"><span class="bub" style="font-size:30px;background:var(--y)">↑ клиент</span></div>
+ </div>
+ <div data-a="46" data-d="3.6" data-an="pop" style="left:0;width:1080px;top:1395px;text-align:center"><span class="pulse" style="display:inline-block;font-weight:800;font-size:56px;padding:18px 50px;background:var(--r);color:#fff;border-radius:20px;border:4px solid var(--k);box-shadow:7px 8px 0 rgba(31,28,24,.85)">Байланысқа шығу →</span></div>
+ <div data-a="46" data-d="3.9" data-an="fade" style="left:0;width:1080px;top:1590px;text-align:center;font-weight:800;font-size:40px;color:var(--n)">@sardare_media · директке жазыңыз</div>
+ <svg class="tap" data-a="46" data-d="4.0" data-an="fade" style="left:880px;top:1430px;width:110px;height:130px" viewBox="0 0 60 70"><path d="M22,30 L22,8 a5,5 0 0 1 10,0 L32,28 L32,24 a5,5 0 0 1 10,0 L42,30 a5,5 0 0 1 10,0 L52,50 C52,62 44,68 34,68 C24,68 16,60 12,52 L6,40 a5,5 0 0 1 9,-5 Z" fill="#fffdf8" stroke="#1f1c18" stroke-width="3.5" stroke-linejoin="round"/></svg>
+</div>
+</script>
+<script>
+const TM=__CAPS__;
+const S=TM.chapters[0].sents;
+const SP=+(TM.speed||1);
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eio=x=>{x=cl(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=cl(x);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+const rnd=(i,j=0)=>{let h=(i*374761393+j*668265263)^0x5bd1e995;h=Math.imul(h^(h>>>13),1274126177);return ((h^(h>>>16))>>>0)/4294967295;};
+const fmt=v=>Math.round(v).toLocaleString('ru-RU').replace(/\s/g,' ');
+const cue=k=>k>=S.length?TM.total:S[k].t;
+// ---------- drawing helpers ----------
+function P(x,f,o={}){const s=o.s||1, fl=o.flip?-1:1;
+ const A={down:'M-40,-175 L-60,-95 M40,-175 L60,-95',up:'M-40,-175 L-80,-255 M40,-175 L80,-255',phone:'M-40,-175 L-60,-95 M40,-175 L78,-210 L92,-228',hold:'M-40,-175 L20,-140 M40,-175 L75,-140',think:'M-40,-175 L-60,-95 M40,-175 L62,-145 L22,-212',walk:'M-40,-175 L-72,-110 M40,-175 L72,-110'}[o.pose||'down'];
+ let g=`<g transform="translate(${x} ${f}) scale(${fl*s} ${s})">`; o.col=o.col||"#fffdf8";
+ g+=`<path d="M-18,-55 L-24,0 M18,-55 L24,0" class="ln"/><path d="${A}" class="ln"/>`;
+ g+=`<path d="M-46,-152 Q-48,-206 0,-208 Q48,-206 46,-152 L43,-74 Q40,-50 0,-50 Q-40,-50 -43,-74 Z" fill="${o.col||'#fff'}" stroke="#1f1c18" stroke-width="5"/>`;
+ if(o.hat==='ent') g+=`<path d="M-30,-150 L30,-150 L34,-80 L-34,-80 Z" fill="#D9483B" stroke="#1f1c18" stroke-width="4"/><path d="M-30,-150 L-20,-200 M30,-150 L20,-200" class="ln" style="stroke-width:3"/>`;
+ if(o.tie) g+=`<path d="M0,-200 L-9,-180 L0,-120 L9,-180 Z" fill="#D9483B" stroke="#1f1c18" stroke-width="3"/>`;
+ g+=`<circle cx="0" cy="-258" r="44" class="sh"/>`;
+ if(o.hat==='blog') g+=`<path d="M-42,-268 Q-40,-310 0,-306 Q36,-304 42,-276 Z" fill="#1f1c18"/><path d="M-40,-276 L-78,-270" class="ln" style="stroke-width:8"/><path d="M4,-266 L40,-266 L38,-252 Q30,-244 22,-252 L20,-258 L16,-252 Q8,-244 4,-254 Z" fill="#1f1c18"/>`;
+ else g+=`<circle cx="12" cy="-264" r="5" fill="#1f1c18"/><circle cx="30" cy="-264" r="5" fill="#1f1c18"/>`;
+ if(o.hat==='ent') g+=`<path d="M-44,-270 Q-40,-312 2,-310 Q42,-308 44,-272 Q0,-282 -44,-270 Z" fill="#fffdf8" stroke="#1f1c18" stroke-width="5"/><path d="M-50,-270 Q0,-286 56,-268" class="ln"/>`;
+ g+= o.sad?`<path d="M10,-232 Q20,-242 32,-232" class="ln" style="stroke-width:4"/>`:`<path d="M10,-238 Q20,-230 32,-238" class="ln" style="stroke-width:4"/>`;
+ if(o.pose==='phone') g+=`<rect x="80" y="-262" width="30" height="50" rx="5" class="sh" style="stroke-width:4"/>`;
+ return g+'</g>';}
+const SUN=(x,y)=>`<circle cx="${x}" cy="${y}" r="34" class="sh"/>`+[...Array(8)].map((_,i)=>{const a=i*Math.PI/4;return `<path d="M${x+Math.cos(a)*48},${y+Math.sin(a)*48} L${x+Math.cos(a)*66},${y+Math.sin(a)*66}" class="ln"/>`}).join('');
+const CLOUD=(x,y)=>`<path d="M${x-80},${y} Q${x-80},${y-40} ${x-40},${y-38} Q${x-20},${y-75} ${x+20},${y-58} Q${x+60},${y-70} ${x+70},${y-30} Q${x+100},${y-20} ${x+80},${y} Z" class="sh"/>`;
+const BILL=(x,y)=>`<g><rect x="${x-50}" y="${y-26}" width="100" height="52" rx="6" fill="#8fd19e" stroke="#1f1c18" stroke-width="4"/><circle cx="${x}" cy="${y}" r="13" fill="none" stroke="#1f1c18" stroke-width="3"/></g>`;
+const STACK=(x,f,n)=>[...Array(n)].map((_,i)=>`<rect x="${x-50}" y="${f-26-i*26}" width="100" height="26" rx="4" fill="#8fd19e" stroke="#1f1c18" stroke-width="4"/>`).join('');
+const STAR=(x,y)=>`<path d="M${x},${y-22} L${x+6},${y-6} L${x+22},${y} L${x+6},${y+6} L${x},${y+22} L${x-6},${y+6} L${x-22},${y} L${x-6},${y-6} Z" fill="#FFD54A" stroke="#1f1c18" stroke-width="3"/>`;
+const HEART=(x,y)=>`<path d="M${x},${y+22} C${x-40},${y-6} ${x-26},${y-34} ${x},${y-16} C${x+26},${y-34} ${x+40},${y-6} ${x},${y+22} Z" fill="#D9483B" stroke="#1f1c18" stroke-width="3"/>`;
+function CAFE(x,f,s=1){let g=`<g transform="translate(${x} ${f}) scale(${s})">`;
+ g+=`<rect x="-190" y="-300" width="380" height="300" class="sh"/>`;
+ for(let i=0;i<8;i++) g+=`<path d="M${-200+i*50},-300 L${-150+i*50},-300 L${-150+i*50},-250 Q${-175+i*50},-228 ${-200+i*50},-250 Z" fill="${i%2?'#fff':'#D9483B'}" stroke="#1f1c18" stroke-width="4"/>`;
+ g+=`<rect x="-90" y="-362" width="180" height="52" rx="4" class="sh"/><text x="0" y="-322" text-anchor="middle" font-size="40" fill="#D9483B">КАФЕ</text>`;
+ g+=`<rect x="-165" y="-200" width="180" height="120" class="sh"/><path d="M-75,-200 L-75,-80" class="ln" style="stroke-width:3"/><rect x="45" y="-200" width="100" height="200" class="sh"/><circle cx="125" cy="-100" r="5" fill="#1f1c18"/>`;
+ return g+'</g>';}
+const FLAG=(x,y,t,c,r)=>`<g transform="rotate(${r} ${x} ${y})"><rect x="${x-110}" y="${y-38}" width="220" height="76" fill="${c}" stroke="#1f1c18" stroke-width="4"/><text x="${x}" y="${y+16}" text-anchor="middle" font-size="50" fill="#fffdf8">${t}</text></g>`;
+const STICK=(x,y,t)=>`<g><circle cx="${x}" cy="${y}" r="62" fill="#FFD54A" stroke="#1f1c18" stroke-width="4"/><text x="${x}" y="${y+18}" text-anchor="middle" font-size="54" fill="#D9483B">${t}</text></g>`;
+const PALM=(x,f)=>`<path d="M${x},${f} Q${x-20},${f-150} ${x-10},${f-280}" class="ln" style="stroke-width:9"/><path d="M${x-10},${f-280} Q${x-90},${f-320} ${x-140},${f-250} M${x-10},${f-280} Q${x-60},${f-360} ${x-120},${f-350} M${x-10},${f-280} Q${x+30},${f-350} ${x+70},${f-330}" class="ln" style="stroke-width:6;stroke:#3E9B5C"/>`;
+const LOUNGER=(x,f)=>`<path d="M${x-150},${f-70} L${x+60},${f-70} L${x+130},${f-150} M${x-130},${f-70} L${x-130},${f} M${x+40},${f-70} L${x+40},${f}" class="ln"/>`+`<g transform="translate(${x-40} ${f-90}) rotate(-78) scale(.7)"><path d="M-18,-55 L-24,0 M18,-55 L24,0" class="ln"/><path d="M-46,-152 Q-48,-206 0,-208 Q48,-206 46,-152 L43,-74 Q40,-50 0,-50 Q-40,-50 -43,-74 Z" class="sh"/><circle cx="0" cy="-258" r="44" class="sh"/><path d="M-42,-268 Q-40,-310 0,-306 Q36,-304 42,-276 Z" fill="#1f1c18"/><path d="M4,-266 L40,-266 L38,-252 Q30,-244 22,-252 L20,-258 L16,-252 Q8,-244 4,-254 Z" fill="#1f1c18"/><path d="M10,-238 Q20,-230 32,-238" class="ln" style="stroke-width:4"/></g>`;
+const CORP=(x,f)=>{let g=`<rect x="${x-120}" y="${f-380}" width="240" height="380" class="sh"/>`;for(let r=0;r<6;r++)for(let c=0;c<4;c++)g+=`<rect x="${x-95+c*50}" y="${f-350+r*55}" width="30" height="36" fill="none" stroke="#1f1c18" stroke-width="3"/>`;return g;};
+const BULB=(x,y)=>`<circle cx="${x}" cy="${y}" r="44" fill="#FFD54A" stroke="#1f1c18" stroke-width="5"/><rect x="${x-20}" y="${y+40}" width="40" height="30" fill="#fffdf8" stroke="#1f1c18" stroke-width="5"/>`+[0,1,2,3,4].map(i=>{const a=-Math.PI*(.1+i*.2);return `<path d="M${x+Math.cos(a)*60},${y+Math.sin(a)*60} L${x+Math.cos(a)*80},${y+Math.sin(a)*80}" class="ln"/>`}).join('');
+const TRIPOD=(x,f)=>`<path d="M${x},${f-300} L${x-70},${f} M${x},${f-300} L${x+70},${f} M${x},${f-300} L${x},${f}" class="ln"/><rect x="${x-34}" y="${f-390}" width="68" height="110" rx="10" class="sh"/><circle cx="${x}" cy="${f-360}" r="9" fill="#D9483B"/><circle cx="${x-130}" cy="${f-420}" r="60" fill="none" stroke="#1f1c18" stroke-width="12"/><path d="M${x-130},${f-360} L${x-130},${f}" class="ln"/>`;
+const SIGN=(x,y,t,c)=>`<path d="M${x},${y} L${x},${y+170}" class="ln" style="stroke-width:7"/><rect x="${x-210}" y="${y-60}" width="420" height="66" rx="6" fill="#fffdf8" stroke="${c}" stroke-width="5"/><text x="${x}" y="${y-14}" text-anchor="middle" font-size="36" fill="${c}">${t}</text>`;
+const ROWS=[[12,0,'Тағам бағасы','3 000 ₸'],[13,0,'Өзіндік құны','2 000 ₸'],[14,0,'Жеңілдік','20%','var(--r)'],[14,2.4,'Акциядағы баға','2 400 ₸'],[15,0,'Бір тапсырыстан қалады','400 ₸','var(--g)'],[16,0,'Қосымша тапсырыс','500'],[17,0,'Айналым','1 200 000 ₸'],[18,0,'Маржалық табыс','200 000 ₸','var(--g)'],[19,0,'Блогерге төлем','−500 000 ₸','var(--r)']];
+// ---------- build ----------
+const root=$('root'); root.innerHTML=eval('`'+$('tpl').textContent+'`');
+root.querySelectorAll('.cv,.cv *').forEach(e=>{if(e.style.fontSize) e.style.fontSize=(parseFloat(e.style.fontSize)*.72)+'px';});
+root.querySelectorAll('.cv').forEach(e=>{if(!e.style.fontSize){const fs=parseFloat(getComputedStyle(e).fontSize);e.style.fontSize=(fs*.72)+'px';}});
+root.querySelectorAll('svg text').forEach(e=>{const f=+e.getAttribute('font-size'); if(f) e.setAttribute('font-size',f*.7);});
+const KICK=['Блогерге төлеу','Жарнама бағасы','Блогер ұсынысы','Алғашқы апта','Есептейік','Неге істемеді?','Тәуекел кімде?','Ірі бренд vs жаңа кәсіпкер','Кеңес','Өзің түсір','Екі нұсқа','Нәтижеге төлем','Таңдау','Sardare Media'];
+const NUM=['01','01','02','02','03','04','04','04','05','05','05','06','07','08'];
+const PYS=[0,80,-60,60,-40,70,-70,30,90,-30,50,-80,40,0];
+const SCS=[...root.querySelectorAll('.sc')].map((el,k)=>{ if(KICK[k]) el.insertAdjacentHTML('afterbegin',`<div class="kick"><b>${NUM[k]}</b>${KICK[k]}</div>`);
+  el.style.left=(k*1200)+'px'; el.style.top=PYS[k]+'px'; return {el,k,a:cue(+el.dataset.a),x:k*1200,y:PYS[k]};});
+const SHAPES='path,line,rect,circle,polyline,ellipse';
+const ELS=[];
+root.querySelectorAll('[data-an]').forEach((el,i)=>{
+  el._a=cue(+el.dataset.a)+(+el.dataset.d||0);
+  if(el.dataset.x!=null) el._x=cue(+el.dataset.x)+(+el.dataset.xd||0)-.15;
+  el._an=el.dataset.an; el._j=i*7919; el._du=+el.dataset.du||0;
+  if(el._an==='draw' && el.tagName==='g' && el.querySelectorAll(SHAPES).length>2){ el._an='cut'; }
+  if(el._an==='draw'){ const list=el.matches(SHAPES)?[el]:[...el.querySelectorAll(SHAPES)];
+    el._sh=list.map(s=>{let L=0;try{L=s.getTotalLength()}catch(e){} L=L||400; const fillO=s.getAttribute('fill');
+      s.style.strokeDasharray=`${L} ${L}`; return {s,L,hasFill:fillO&&fillO!=='none'||s.classList.contains('sh'),dash:s.style.strokeDasharray};});
+    const tot=el._sh.reduce((a,b)=>a+b.L,0); el._tot=tot; el._du=el._du||cl(tot/2600,.5,1.6);
+    el.querySelectorAll('text').forEach(tx=>el._txt=(el._txt||[]).concat(tx));
+  }
+  ELS.push(el);
+});
+root.querySelectorAll('[data-pie]').forEach(el=>{el._a=cue(+el.dataset.a)+(+el.dataset.d||0);ELS.push(Object.assign(el,{_an:'pie'}));});
+const HL=[...root.querySelectorAll('[data-hl]')].map(el=>{const k=+el.dataset.hl;let nx=k+1;return {el,a:el._a,b:cue(nx)}});
+const RUNS=[...root.querySelectorAll('.run')].map(el=>{el._steps=el.dataset.steps.split(',').map(s=>{const [kd,v]=s.split(':');const [k,d]=kd.split('@');return [cue(+k)+(+d||0),+v]});return el;});
+// captions
+const KEY=/[0-9₸%]|минус|миллион|жарты|тәуекел|нәтиже|бренд|өз контент|кәсіпкер|акция|жеңілдік|кезек/i;
+const CAP=[];
+S.forEach(s=>{ if(s.nocap) return;
+  if(s.ch){ s.ch.forEach((c,i)=>CAP.push({a:c[1],b:i+1<s.ch.length?s.ch[i+1][1]:s.e+.25,x:c[0]})); return; }
+  const parts=s.x.replace(/ —/g,' —').split(/(?<=[,:;—?.])\s+/); const ch=[];let cur='';
+  parts.forEach(p=>{ if((cur+' '+p).trim().length>38 && cur){ch.push(cur);cur=p}else cur=(cur?cur+' ':'')+p}); if(cur)ch.push(cur);
+  const tot=ch.reduce((a,b)=>a+b.length,0); let t=s.t;
+  ch.forEach((x,i)=>{const d=(s.e-s.t)*x.length/tot; CAP.push({a:t,b:i==ch.length-1?s.e+.25:t+d,x}); t+=d;});
+});
+for(let i=0;i<CAP.length-1;i++){ if(CAP[i+1].a-CAP[i].b<.7) CAP[i].b=CAP[i+1].a; }
+function capHTML(x){ // red emphasis on numbers & key words
+  return x.split(/(\s+)/).map(w=>/[0-9]/.test(w)||/₸|%/.test(w)?`<span class="r">${w}</span>`:w).join('').replace(/(минус|тәуекел|өз брендіңізді|өз контентіңізге|нәтижеге|жарты миллион)/gi,'<span class="r">$1</span>');
+}
+function pieD(cx,cy,r,f){ if(f<=0) return ''; if(f>=.999) return `M${cx-r},${cy} a${r},${r} 0 1,0 ${2*r},0 a${r},${r} 0 1,0 ${-2*r},0`;
+  const a=-Math.PI/2+f*2*Math.PI; return `M${cx},${cy} L${cx},${cy-r} A${r},${r} 0 ${f>.5?1:0},1 ${cx+r*Math.cos(a)},${cy+r*Math.sin(a)} Z`;}
+function R(t){
+  const FR=Math.floor(t*12);
+  {let i=0; while(i+1<SCS.length && t>=SCS[i+1].a-.4) i++;
+   let cx=SCS[i].x, cy=SCS[i].y, sc=1, rot=0;
+   if(i>0){const t0=SCS[i].a-.4, p=cl((t-t0)/.75), e=eio(p), A=SCS[i-1], B=SCS[i]; cx=A.x+(B.x-A.x)*e; cy=A.y+(B.y-A.y)*e; sc=1-.08*Math.sin(Math.PI*p); rot=(i%2?1:-1)*.7*Math.sin(Math.PI*p);}
+   const ta=SCS[i].a+.35, tb=(i+1<SCS.length?SCS[i+1].a-.4:TM.total); sc*=1+.025*cl((t-ta)/Math.max(1,tb-ta));
+   const jx=(rnd(FR,1)-.5)*1.6, jy=(rnd(FR,2)-.5)*1.6;
+   $('board').style.transform=`translate(540px,960px) rotate(${rot}deg) scale(${sc}) translate(${-cx-540+jx}px,${-cy-960+jy}px)`;
+   for(const s of SCS) s.el.style.display=Math.abs(s.k-i)<=1?'block':'none';}
+  for(const el of ELS){
+    if(t<el._a-.02){ if(el._an==='pie') el.setAttribute('d',''); else el.style.opacity=0; continue;}
+    const p=cl((t-el._a)/.45), e=eo(p), q= el._x!=null? 1-cl((t-el._x)/.25):1;
+    const jit=(rnd(FR,el._j)-.5);
+    switch(el._an){
+      case 'up': el.style.opacity=e*q; el.style.transform=`translateY(${(1-e)*36}px)`; break;
+      case 'fade': el.style.opacity=e*q; break;
+      case 'pop': {const b=back(cl((t-el._a)/.4)); el.style.opacity=cl(p*2.5)*q; el.style.translate=''; el.style.scale=`${.7+.3*b}`; break;}
+      case 'drop': {const b=back(cl((t-el._a)/.5)); el.style.opacity=cl(p*3)*q; el.style.transform=`translateY(${(1-b)*-80}px)`; break;}
+      case 'write': {const k=cl((t-el._a)/(el._du||.7)); el.style.opacity=q; el.style.clipPath=`inset(-20% ${100-k*100}% -20% 0)`; break;}
+      case 'barv': {const k=eio(cl((t-el._a)/.6)); el.style.transform=`scaleY(${k})`; el.style.opacity=q; break;}
+      case 'float': {const k=cl((t-el._a)/2.2); el.style.opacity=q*cl(k*5)*cl((1-k)*4); el.style.transform=`translateY(${-k*140}px)`; break;}
+      case 'walk': {const k=eo(cl((t-el._a)/1.1)); const out=el._x!=null?eio(cl((t-el._x)/.9)):0; el.style.opacity=cl(p*3)*(1-out); el.style.transform=`translateX(${(1-k)*-260 - out*300}px) translateY(${-Math.abs(Math.sin((t-el._a)*8))*8*((1-k)+out)}px)`; break;}
+      case 'fly': {const k=eio(cl((t-el._a)/1.1)); el.style.opacity=k>=1?0:cl(p*6)*cl((1-k)*4); el.style.transform=`translate(${k*+el.dataset.dx}px,${k*+el.dataset.dy - Math.sin(Math.PI*k)*120}px) rotate(${k*40}deg)`; el.style.transformBox='fill-box'; el.style.transformOrigin='center'; break;}
+      case 'move': {const mt=cue(+el.dataset.mt)+(+el.dataset.md||0); const k=eio(cl((t-mt)/2.4)); el.style.opacity=1;
+        el.style.transform=`translate(${k*+el.dataset.tx}px,${k*+el.dataset.ty}px) scale(${1-k*(1-(+el.dataset.ts))})`; el.style.transformBox='fill-box'; el.style.transformOrigin='bottom';
+        if(el._sh){const kk=cl((t-el._a)/el._du); for(const s of el._sh){s.s.style.strokeDashoffset=s.L*(1-kk);} }
+        break;}
+      case 'draw': {const k=cl((t-el._a)/el._du); el.style.opacity=q;
+        const ke=eio(k); let acc=0; for(const s of el._sh){ const st=acc/el._tot, en=(acc+s.L)/el._tot; acc+=s.L; const kk=cl((ke-st)/Math.max(.001,en-st)); s.s.style.strokeDashoffset=s.L*(1-kk); if(s.hasFill) s.s.style.fillOpacity=cl((kk-.6)/.4); }
+        if(el._txt) el._txt.forEach(tx=>tx.style.opacity=cl((k-.7)/.3));
+        break;}
+      case 'cut': {const b=back(cl((t-el._a)/.45)); el.style.opacity=cl(p*3)*q; el.style.transformBox='fill-box'; el.style.transformOrigin='50% 100%'; el.style.transform=`scale(${.55+.45*b}) rotate(${jit*1.2}deg)`; break;}
+      case 'pie': {const k=eio(cl((t-el._a)/1.0)); el.setAttribute('d',pieD(+el.dataset.cx,+el.dataset.cy,+el.dataset.r,k*(+el.dataset.pie))); break;}
+    }
+  }
+  for(const h of HL) h.el.classList.toggle('on', t>=h.a && t<h.b);
+  for(const el of RUNS){ let v=0,pv=0,ts=-1; for(const [tt,val] of el._steps){ if(t>=tt){pv=v;v=val;ts=tt;} }
+    const k= ts<0?1:eo(cl((t-ts)/1.3)); el.textContent=fmt(pv+(v-pv)*k); }
+  // tile selection
+  {const c36=cue(36); document.querySelectorAll('[data-sel]').forEach(el=>{ if(t<c36) return; const k=eo(cl((t-c36-.6)/.5)); if(el.dataset.sel==='1'){el.style.background=`rgba(62,155,92,${.85*k})`; el.style.scale=`${1+.12*k}`;} else el.style.opacity=Math.min(+el.style.opacity||1,1-.7*k)*(el._x!=null?1-cl((t-el._x)/.25):1); });}
+  // mark + CTA
+  {const c=cue(46); const a=eio(cl((t-c)/.7)), b=eio(cl((t-c-.15)/.7));
+   $('mkT').style.transform=`translateX(${(1-a)*240}px)`; $('mkB').style.transform=`translateX(${(1-b)*-240}px)`; $('mkT').style.opacity=cl(a*3); $('mkB').style.opacity=cl(b*3);
+   const pu=root.querySelector('.pulse'); const ct=cue(46)+4.0; pu.style.transform= t>ct?`scale(${1+.045*Math.max(0,Math.sin((t-ct)*5))})`:'';
+   const tp=root.querySelector('.tap'); if(t>cue(46)+4.2){const k=(t-cue(46)-4.2)%1.2; tp.style.transform=`translateY(${k<.25?-k*60:k<.45?-15+(k-.25)*75:0}px) scale(${k>.25&&k<.45?.9:1})`;}}
+  // caption
+  const cp=$('cap'); let cur=null; for(const x of CAP){ if(t>=x.a && t<x.b){cur=x;break;} }
+  if(cur){ if(cp._x!==cur.x){cp.innerHTML='<div><span class="w">'+capHTML(cur.x.replace(/ (₸|%)/g,'\u00a0$1'))+'</span></div>';cp._x=cur.x;} const k=eo((t-cur.a)/.15); cp.style.opacity=k*cl((cur.b-t)/.1); cp.style.transform=`translateY(${(1-k)*12}px)`;} else cp.style.opacity=0;
+  document.body.style.filter= t>TM.total-.5?`brightness(${cl((TM.total-t)/.5)})`:'';
+}
+window.render=t=>R(t*SP);
+</script></body></html>
