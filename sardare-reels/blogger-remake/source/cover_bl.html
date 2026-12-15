@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/700.css">
+<link rel="stylesheet" href="node_modules/@fontsource/golos-text/800.css">
+<link rel="stylesheet" href="node_modules/@fontsource/source-serif-4/800.css">
+<style>
+:root{--k:#1f1c18;--r:#D9483B;--g:#3E9B5C;--y:#FFD54A;--bg:#F3EDE2;--teal:#2E6E73}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:'Golos Text';color:var(--k);background:var(--bg);background-image:linear-gradient(rgba(31,28,24,.055) 2px,transparent 2px),linear-gradient(90deg,rgba(31,28,24,.055) 2px,transparent 2px);background-size:60px 60px;position:relative}
+#tex{position:absolute;inset:0;z-index:30;background:url(v6/paper.png);mix-blend-mode:multiply;opacity:.36}
+.a{position:absolute}
+.kick{left:72px;top:300px;display:flex;align-items:center;gap:18px;font-weight:800;font-size:38px;letter-spacing:2px;color:var(--teal);text-transform:uppercase}
+.kick b{background:var(--r);color:#fff;font-size:34px;padding:4px 14px;border-radius:6px;letter-spacing:0}
+h1{left:66px;top:370px;font-family:'Source Serif 4';font-weight:800;font-size:132px;line-height:1.05;letter-spacing:-2px;white-space:nowrap}
+h1 span{background:linear-gradient(transparent 55%,var(--y) 55%,var(--y) 92%,transparent 92%);padding:0 8px}
+h1 em{font-style:normal;color:var(--r)}
+.card{background:#fffdf8;border:5px solid var(--k);border-radius:16px;box-shadow:10px 11px 0 rgba(31,28,24,.85)}
+.stamp{font-weight:800;color:var(--r);border:7px solid var(--r);border-radius:12px;padding:4px 22px;font-size:46px;background:#fffdf8;white-space:nowrap;text-transform:uppercase}
+.lab{font-weight:800;font-size:30px;color:#7d756a;letter-spacing:1px;text-transform:uppercase}
+.bub{font-weight:800;font-size:40px;background:#fffdf8;border:5px solid var(--k);border-radius:40px;padding:10px 30px;white-space:nowrap;box-shadow:6px 7px 0 rgba(31,28,24,.85)}
+</style></head><body>
+<div class="a kick"><b>₸</b>Кәсіпкерлерге</div>
+<h1 class="a">Блогерге<br><span>ақша төлеме</span><em>!</em></h1>
+
+<!-- chart card -->
+<div class="a card" style="left:72px;top:760px;width:936px;height:560px"></div>
+<div class="a lab" style="left:110px;top:790px">Сатылым</div>
+<div class="a" style="left:110px;top:830px;font-weight:800;font-size:44px">Жарнамадан кейін</div>
+<svg class="a" style="left:72px;top:760px" width="936" height="560" viewBox="0 0 936 560">
+  <line x1="60" y1="470" x2="880" y2="470" stroke="#1f1c18" stroke-width="5" stroke-linecap="round"/>
+  <path d="M60 420 L230 418 L280 200 L330 160 L380 175 L430 210 L480 400 L540 418 L880 420" fill="none" stroke="#D9483B" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M60 420 L230 418 L280 200 L330 160 L380 175 L430 210 L480 400 L540 418 L880 420 L880 470 L60 470Z" fill="#D9483B" opacity=".12"/>
+  <line x1="265" y1="490" x2="445" y2="490" stroke="#1f1c18" stroke-width="4"/>
+  <text x="355" y="532" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="30">3–4 күн</text>
+  <text x="700" y="400" text-anchor="middle" font-family="Golos Text" font-weight="800" font-size="30" fill="#7d756a">1 аптадан кейін</text>
+  <path d="M700 408 L700 412" stroke="#7d756a"/>
+</svg>
+<div class="a stamp" style="left:640px;top:880px;transform:rotate(-8deg)">−500 000 ₸</div>
+
+<div class="a bub" style="left:72px;top:1390px">Неге? Есептеп көрсетемін →</div>
+<div id="tex"></div>
+</body></html>
