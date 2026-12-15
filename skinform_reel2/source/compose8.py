@@ -4,12 +4,12 @@ from mediapipe.tasks import python as mpt
 from mediapipe.tasks.python import vision
 
 import json
-W, H, FPS, DUR = 1080, 1920, 50, 50.9
+W, H, FPS, DUR = 1080, 1920, 50, 48.88
 CUTS = [[0, 48.88]]
 SEGT = []
 _t = 0
 for a, b in CUTS: SEGT.append(_t); _t += b - a
-END = 46.95
+END = 46.45
 N = int(DUR * FPS)
 SRC, BACK, FRONT, OUT = sys.argv[1:5]
 ONLY = [int(x) for x in sys.argv[5].split(',')] if len(sys.argv) > 5 else None
@@ -50,7 +50,7 @@ vig = (1 - 0.22 * np.clip(((xx - W / 2) / (W * .75)) ** 2 + ((yy - H / 2) / (H *
 
 SEL = "select='" + '+'.join(f'between(t\\,{a}\\,{b-0.001})' for a, b in CUTS) + "',setpts=N/(50*TB),fps=50"
 dec = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', SRC, '-vf',
-                        SEL + f',scale=1080:1920:flags=lanczos,tpad=stop_mode=clone:stop_duration=2.1',
+                        SEL + f',scale=1080:1920:flags=lanczos',
                         '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE)
 if ONLY is None:
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS),

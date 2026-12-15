@@ -153,7 +153,7 @@ function title(el,t,a,b){if(t<a||t>b){setT(el,0);return}
   const p1=eo((t-a)/.4),p2=eo((t-a-.2)/.55),p3=eo((t-a-.15)/.4);
   if(l1){l1.style.opacity=cl((t-a)/.22);l1.style.transform=`translateX(${(1-p1)*-120}px)`}
   if(l2){l2.style.opacity=cl((t-a-.15)/.22);l2.style.transform=`translateX(${(1-p3)*120}px)`}
-  if(sc){sc.style.opacity=t>=a+.2?1:0;sc.style.clipPath=`inset(-40% ${(1-p2)*100}% -40% -10%)`;sc.style.transform=`scale(${.92+.08*p2})`}}
+  if(sc){sc.style.opacity=t>=a+.2?1:0;sc.style.clipPath=`inset(-40% ${(1-p2)*120-20}% -40% -20%)`;sc.style.transform=`scale(${.92+.08*p2})`}}
 function tiles(el,t,a,b,acts,checks){[...el.children].forEach((tl,i)=>{const d=a+i*.09,p=(t-d)/.4,out=eo((t-(b-.25))/.25);
   const on=t>=acts[i]&&t<b;tl.classList.toggle('on',on);
   const pulse=on?(1+.12*Math.exp(-((t-acts[i])*6))*Math.sin(cl((t-acts[i])*10,0,3.14))):1;
@@ -188,8 +188,8 @@ function render(t){
   title($('h6'),t,36.9,40.0);
   show($('pQ'),t,40.5,44.35,-30); show($('qQ'),t,40.8,44.35,30);
   $('qa').className='chip '+(t>=42.66&&t<43.6?'':'dark'); $('qb').className='chip '+(t>=43.78?'':'dark');
-  title($('h7'),t,44.46,46.85);
-  { const a=46.95,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*260,.92+.08*eb(p));
+  title($('h7'),t,44.46,46.45);
+  { const a=46.45,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*260,.92+.08*eb(p));
     [...$('card').children].forEach((k,i)=>{const q=(t-a-.2-i*.14)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
   caption(t);
 }
