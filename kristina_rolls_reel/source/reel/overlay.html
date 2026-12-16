@@ -2,108 +2,119 @@
 <html><head><meta charset="utf-8">
 <style>
 @font-face{font-family:Giorgio;src:url(assets/GiorgioSansLCG-Bold.otf)}
-@font-face{font-family:Script;src:url(assets/KZSignPainter.ttf)}
-:root{--rasp:#B8175C;--rasp2:#8E0E45;--gold:#F4D7A6;--pink:#FF8DBA}
+@font-face{font-family:Unb;src:url(assets/KZ_Unbounded-Regular.ttf)}
+@font-face{font-family:UnbB;src:url(assets/KZ_Unbounded-Black.ttf)}
+:root{--gold:#EED9A2;--ink:#1d1b1a}
 html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
-body{position:relative;font-family:Giorgio,sans-serif;color:#fff}
+body{position:relative;font-family:Unb,sans-serif;color:#fff}
 *{letter-spacing:-1px}
 .abs{position:absolute}
 .lane{left:140px;right:140px}
 .cc{display:flex;justify-content:center}
-#cap{top:950px;height:120px;display:flex;justify-content:center;align-items:center}
-#cap span{font-size:74px;text-transform:lowercase;text-shadow:0 4px 22px rgba(0,0,0,.55),0 0 2px rgba(0,0,0,.6);display:inline-block;white-space:nowrap}
-#cap span.hl{background:var(--rasp);border-radius:18px;padding:0 22px 6px;text-shadow:none;box-shadow:0 10px 30px rgba(60,0,20,.35)}
+/* glass */
+.g{background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.07) 55%,rgba(255,255,255,.05));border:2px solid rgba(255,255,255,.28);box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.gd{background:linear-gradient(180deg,rgba(30,28,28,.42),rgba(18,16,16,.58));border:2px solid rgba(255,255,255,.18);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+/* captions */
+#cap{top:965px;height:110px;display:flex;justify-content:center;align-items:center}
+#cap .cp{display:inline-flex;gap:16px;align-items:center;padding:16px 34px 20px;border-radius:26px;font-size:46px;white-space:nowrap;text-transform:lowercase}
+#cap .cp i{font-style:normal;transition:none}
+#cap .cp i.hl{color:var(--gold)}
+/* pill */
 .pill{top:1100px}
-.pill .in{display:flex;align-items:center;gap:16px;padding:11px 32px 11px 11px;border-radius:60px;background:var(--rasp);font-size:40px;box-shadow:0 10px 30px rgba(80,0,30,.35);white-space:nowrap;text-transform:lowercase}
-.pill .q{width:56px;height:56px;border-radius:50%;background:#fff;color:var(--rasp);display:flex;align-items:center;justify-content:center;font-size:28px}
-.pill .q svg{width:36px;height:36px;fill:none;stroke:var(--rasp);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.pill .in{display:flex;align-items:center;gap:16px;padding:10px 32px 10px 10px;border-radius:60px;font-size:34px;white-space:nowrap;text-transform:lowercase}
+.pill .q{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:UnbB;font-size:24px}
+.pill .q svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 .set{display:flex;flex-wrap:wrap;justify-content:center;row-gap:14px}
-.tile{position:relative;box-sizing:border-box;border-radius:30px;background:rgba(255,255,255,.96);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 12px 30px rgba(60,0,20,.30)}
+.tile{position:relative;box-sizing:border-box;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .box{display:flex;align-items:center;justify-content:center}
-.box svg{width:100%;height:100%;fill:none;stroke:var(--rasp);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
-.tile.on{background:var(--rasp)}
-.tile.on .box svg{stroke:#fff}
-.lb{font-size:27px;text-align:center;line-height:1.05;color:var(--rasp);white-space:nowrap;text-transform:lowercase}
-.tile.on .lb{color:#fff}
-.bd{position:absolute;top:-12px;right:-12px;height:44px;width:44px;border-radius:22px;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.bd svg{width:26px;height:26px;fill:none;stroke:var(--rasp);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
-.chip{display:inline-flex;align-items:center;gap:14px;padding:12px 30px 12px 14px;border-radius:50px;background:#fff;color:var(--rasp);font-size:38px;box-shadow:0 10px 30px rgba(60,0,20,.3);white-space:nowrap;text-transform:lowercase}
-.chip .ic{width:52px;height:52px;border-radius:50%;background:var(--rasp);display:flex;align-items:center;justify-content:center}
-.chip .ic svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-/* title style: small white lowercase + overlapping straight script */
-.tt{top:1080px;display:flex;flex-direction:column;align-items:center}
-.tt .a,.tt .b{font-size:82px;line-height:.95;white-space:nowrap;text-transform:lowercase;text-shadow:0 6px 26px rgba(0,0,0,.5)}
-.tt .s{font-family:Script;font-size:200px;line-height:.82;margin:-34px 0 -30px;white-space:nowrap;position:relative;z-index:2;color:var(--pink);text-shadow:-5px 9px 16px rgba(0,0,0,.5)}
+.box svg{width:100%;height:100%;fill:none;stroke:var(--gold);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.tile.on{background:linear-gradient(180deg,rgba(244,226,176,.96),rgba(226,204,146,.96));border-color:rgba(255,255,255,.7)}
+.tile.on .box svg{stroke:var(--ink)}
+.lb{font-size:22px;text-align:center;line-height:1.15;color:#fff;white-space:nowrap;text-transform:lowercase}
+.tile.on .lb{color:var(--ink)}
+.bd{position:absolute;top:-12px;right:-12px;height:44px;width:44px;border-radius:22px;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bd svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:10px 30px 10px 10px;border-radius:50px;font-size:32px;white-space:nowrap;text-transform:lowercase}
+.chip .ic{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.chip .ic svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+/* title card (reference style) */
+.tt{top:1060px;display:flex;justify-content:center}
+.tt .card{max-width:800px;box-sizing:border-box;padding:30px 44px 36px;border-radius:40px;text-align:center}
+.tt .lab{font-size:24px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.tt .ttl{font-family:Giorgio;font-size:88px;line-height:.98;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
 /* end card */
-#card{left:140px;right:140px;top:470px;border-radius:52px;background:var(--rasp);padding:54px 40px 50px;text-align:center;box-shadow:0 30px 90px rgba(0,0,0,.45)}
-#card hr{border:0;height:2px;background:rgba(255,255,255,.35);margin:34px 20px}
-#card .t{font-size:46px;line-height:1.15;text-transform:lowercase}
-#card .s2{font-family:Script;font-size:96px;color:var(--gold);margin-top:10px;line-height:1.1}
-#card .row{display:flex;justify-content:center;gap:16px;margin-top:26px}
-#card .row span{display:inline-flex;align-items:center;gap:10px;padding:10px 24px;border-radius:40px;background:#fff;color:var(--rasp);font-size:34px}
-#card .row svg{width:34px;height:34px;fill:none;stroke:var(--rasp);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+#card{left:140px;right:140px;top:470px;border-radius:52px;padding:54px 40px 50px;text-align:center}
+#card hr{border:0;height:2px;background:rgba(255,255,255,.3);margin:34px 20px}
+#card .lab{font-size:24px;letter-spacing:6px;color:var(--gold);text-transform:uppercase}
+#card .t{font-family:Giorgio;font-size:72px;line-height:1;text-transform:uppercase;margin-top:16px}
+#card .s2{display:inline-block;margin-top:34px;padding:16px 38px;border-radius:50px;background:var(--gold);color:var(--ink);font-size:36px}
+/* blur mask layer */
+body.mask *{color:transparent!important;text-shadow:none!important;box-shadow:none!important}
+body.mask .g,body.mask .gd{background:#fff!important;border-color:#fff!important}
+body.mask .g *,body.mask .gd *{background:transparent!important;border-color:transparent!important}
+body.mask svg,body.mask img,body.mask hr{visibility:hidden!important}
 </style></head><body>
 
-<div id="h1" class="abs lane tt"><div class="a">наши</div><div class="s">новинки</div></div>
-<div id="h2" class="abs lane tt"><div class="a">вкусняшки</div><div class="s">к новому году</div></div>
+<div id="h1" class="abs lane tt"><div class="card g"><div class="lab">друзья, добрый день</div><div class="ttl">наши новинки</div></div></div>
+<div id="h2" class="abs lane tt"><div class="card g"><div class="lab">все просили</div><div class="ttl">вкусняшки<br>к новому году</div></div></div>
 
-<div id="pK" class="abs lane cc pill"><div class="in"><div class="q" data-ic="clock"></div>нет времени готовить?</div></div>
-<div id="cK" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="heart"></span>мы всё решили за вас</span></div>
-<div id="pX" class="abs lane cc pill"><div class="in"><div class="q" data-ic="knife"></div>режем посерединке</div></div>
-<div id="cX" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="eye"></span>чтобы был виден разрез</span></div>
+<div id="pK" class="abs lane cc pill"><div class="in g"><div class="q" data-ic="clock"></div>нет времени готовить?</div></div>
+<div id="cK" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="heart"></span>мы всё решили за вас</span></div>
+<div id="pX" class="abs lane cc pill"><div class="in g"><div class="q" data-ic="knife"></div>режем посерединке</div></div>
+<div id="cX" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="eye"></span>чтобы был виден разрез</span></div>
 
-<div id="r1" class="abs lane cc pill"><div class="in"><div class="q">01</div>морковный рулет</div></div>
+<div id="r1" class="abs lane cc pill"><div class="in g"><div class="q">01</div>морковный рулет</div></div>
 <div id="s1" class="abs lane set" style="top:1200px;column-gap:22px"></div>
-<div id="c1" class="abs lane cc" style="top:1412px"><span class="chip"><span class="ic" data-ic="plate"></span>на нарезку — самое то</span></div>
-<div id="r1b" class="abs lane cc pill"><div class="in"><div class="q" data-ic="mushroom"></div>есть шпинатный с грибами</div></div>
+<div id="c1" class="abs lane cc" style="top:1412px"><span class="chip g"><span class="ic" data-ic="plate"></span>на нарезку — самое то</span></div>
+<div id="r1b" class="abs lane cc pill"><div class="in g"><div class="q" data-ic="mushroom"></div>есть шпинатный с грибами</div></div>
 
-<div id="r2" class="abs lane cc pill"><div class="in"><div class="q">02</div>шпинатный с лососем</div></div>
+<div id="r2" class="abs lane cc pill"><div class="in g"><div class="q">02</div>шпинатный с лососем</div></div>
 <div id="s2" class="abs lane set" style="top:1200px;column-gap:22px"></div>
-<div id="c2" class="abs lane cc" style="top:1412px"><span class="chip"><span class="ic" data-ic="feather"></span>нежнейшие и мягкие</span></div>
+<div id="c2" class="abs lane cc" style="top:1412px"><span class="chip g"><span class="ic" data-ic="feather"></span>нежнейшие и мягкие</span></div>
 
-<div id="r3" class="abs lane cc pill"><div class="in"><div class="q">03</div>куриный рулет</div></div>
-<div id="c3" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="flame"></span>горячий, только из печи</span></div>
-<div id="c3b" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="drop"></span>сливочная начинка</span></div>
-<div id="h3" class="abs lane tt"><div class="a">безумно</div><div class="s">вкусные</div><div class="b">ещё не остыли</div></div>
+<div id="r3" class="abs lane cc pill"><div class="in g"><div class="q">03</div>куриный рулет</div></div>
+<div id="c3" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="flame"></span>горячий, только из печи</span></div>
+<div id="c3b" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="drop"></span>сливочная начинка</span></div>
+<div id="h3" class="abs lane tt"><div class="card g"><div class="lab">куриный рулет</div><div class="ttl">безумно вкусные</div></div></div>
 
-<div id="h4" class="abs lane tt"><div class="a">четвёртый</div><div class="s">рулет</div></div>
-<div id="r4" class="abs lane cc pill"><div class="in"><div class="q">04</div>картофельный рулет</div></div>
+<div id="h4" class="abs lane tt"><div class="card g"><div class="lab">демонстрирую</div><div class="ttl">четвёртый рулет</div></div></div>
+<div id="r4" class="abs lane cc pill"><div class="in g"><div class="q">04</div>картофельный рулет</div></div>
 <div id="s4" class="abs lane set" style="top:1200px;column-gap:22px"></div>
-<div id="c4" class="abs lane cc" style="top:1412px"><span class="chip"><span class="ic" data-ic="flame"></span>ещё горячий</span></div>
-<div id="h5" class="abs lane tt"><div class="a">шикарное</div><div class="s">ассорти</div></div>
+<div id="c4" class="abs lane cc" style="top:1412px"><span class="chip g"><span class="ic" data-ic="flame"></span>ещё горячий</span></div>
+<div id="h5" class="abs lane tt"><div class="card g"><div class="lab">на тарелочке</div><div class="ttl">шикарное ассорти</div></div></div>
 
-<div id="h6" class="abs lane tt"><div class="a">а ещё у нас</div><div class="s">слойки</div></div>
-<div id="r5" class="abs lane cc pill"><div class="in"><div class="q" data-ic="puff"></div>слойки</div></div>
-<div id="c5a" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="clock"></span>на каждый день</span></div>
-<div id="c5b" class="abs lane cc" style="top:1300px"><span class="chip"><span class="ic" data-ic="star"></span>и на праздничный стол</span></div>
-<div id="r5b" class="abs lane cc pill"><div class="in"><div class="q" data-ic="puff"></div>в составе</div></div>
+<div id="h6" class="abs lane tt"><div class="card g"><div class="lab">а ещё у нас</div><div class="ttl">слойки</div></div></div>
+<div id="r5" class="abs lane cc pill"><div class="in g"><div class="q" data-ic="puff"></div>слойки</div></div>
+<div id="c5a" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="clock"></span>на каждый день</span></div>
+<div id="c5b" class="abs lane cc" style="top:1300px"><span class="chip g"><span class="ic" data-ic="star"></span>и на праздничный стол</span></div>
+<div id="r5b" class="abs lane cc pill"><div class="in g"><div class="q" data-ic="puff"></div>в составе</div></div>
 <div id="s5" class="abs lane set" style="top:1190px;column-gap:16px"></div>
 
-<div id="r6" class="abs lane cc pill"><div class="in"><div class="q">05</div>мини-рулетики</div></div>
-<div id="c6a" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="puff"></span>маленькие, как эчпочмаки</span></div>
-<div id="c6b" class="abs lane cc" style="top:1300px"><span class="chip"><span class="ic" data-ic="star"></span>прямо на стол</span></div>
+<div id="r6" class="abs lane cc pill"><div class="in g"><div class="q">05</div>мини-рулетики</div></div>
+<div id="c6a" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="puff"></span>маленькие, как эчпочмаки</span></div>
+<div id="c6b" class="abs lane cc" style="top:1300px"><span class="chip g"><span class="ic" data-ic="star"></span>прямо на стол</span></div>
 <div id="s6" class="abs lane set" style="top:1200px;column-gap:22px"></div>
-<div id="c6c" class="abs lane cc" style="top:1412px"><span class="chip"><span class="ic" data-ic="heart"></span>обалденные!</span></div>
+<div id="c6c" class="abs lane cc" style="top:1412px"><span class="chip g"><span class="ic" data-ic="heart"></span>обалденные!</span></div>
 
-<div id="r7" class="abs lane cc pill"><div class="in"><div class="q">06</div>баклажанные рулетики</div></div>
+<div id="r7" class="abs lane cc pill"><div class="in g"><div class="q">06</div>баклажанные рулетики</div></div>
 <div id="s7" class="abs lane set" style="top:1200px;column-gap:22px"></div>
 
-<div id="r8" class="abs lane cc pill"><div class="in"><div class="q">07</div>куриные ножки</div></div>
-<div id="c8" class="abs lane cc" style="top:1200px"><span class="chip"><span class="ic" data-ic="drop"></span>полностью пропитаны</span></div>
+<div id="r8" class="abs lane cc pill"><div class="in g"><div class="q">07</div>куриные ножки</div></div>
+<div id="c8" class="abs lane cc" style="top:1200px"><span class="chip g"><span class="ic" data-ic="drop"></span>полностью пропитаны</span></div>
 <div id="s8" class="abs lane set" style="top:1200px;column-gap:22px"></div>
-<div id="c8b" class="abs lane cc" style="top:1412px"><span class="chip"><span class="ic" data-ic="check"></span>мясо промариновано</span></div>
+<div id="c8b" class="abs lane cc" style="top:1412px"><span class="chip g"><span class="ic" data-ic="check"></span>мясо промариновано</span></div>
 
-<div id="h8" class="abs lane tt"><div class="a">всё самое</div><div class="s">свежее</div><div class="b">только для вас</div></div>
+<div id="h8" class="abs lane tt"><div class="card g"><div class="lab">каждый раз лучше</div><div class="ttl">всё самое свежее<br>только для вас</div></div></div>
 
-<div id="card" class="abs">
-  <img src="assets/logo_white.png" style="width:400px;display:block;margin:0 auto">
+<div id="card" class="abs g">
+  <img src="assets/logo_white.png" style="width:380px;display:block;margin:0 auto">
   <hr>
+  <div class="lab">новинки к новому году</div>
   <div class="t">рулеты, слойки<br>и куриные ножки</div>
   <div class="s2">подписывайтесь!</div>
-  <div class="row"><span data-ici="chat">WhatsApp</span><span data-ici="plane">Direct</span></div>
 </div>
 
-<div id="cap" class="abs lane"><span></span></div>
+<div id="cap" class="abs lane"><div class="cp gd"></div></div>
 
 <script src="words.js"></script>
 <script>
@@ -141,7 +152,6 @@ const svg=(k)=>`<svg viewBox="0 0 80 80">${IC[k]}</svg>`;
 document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
 document.querySelectorAll('[data-ici]').forEach(e=>e.innerHTML=svg(e.dataset.ici)+e.textContent);
 const $=id=>document.getElementById(id);
-document.fonts.ready.then(()=>document.querySelectorAll('.tt .a,.tt .b,.tt .s').forEach(e=>{e.style.display='inline-block';const w=e.getBoundingClientRect().width;e.style.display='';if(w>780)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*780/w)+'px'}));
 const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
 const eo=x=>1-Math.pow(1-cl(x),3);
 const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
@@ -151,15 +161,15 @@ function show(el,t,a,b,dy=40){const p=(t-a)/.35,q=(t-(b-.25))/.25;
   const inn=eb(p),out=eo(q);
   setT(el,cl(Math.min(p*2.5,1)-out),(1-cl(inn))*dy+out*-20,.9+.1*inn-.04*out,(1-cl(p*2))*10+out*8)}
 function title(el,t,a,b){if(t<a||t>b){setT(el,0);return}
-  const out=eo((t-(b-.3))/.3);setT(el,1-out,-30*out,1+.03*(t-a)/(b-a),out*8);
-  const [l1,sc,l2]=el.children;
-  const p1=eo((t-a)/.4),p2=eo((t-a-.2)/.55),p3=eo((t-a-.15)/.4);
-  if(l1){l1.style.opacity=cl((t-a)/.22);l1.style.transform=`translateX(${(1-p1)*-120}px)`}
-  if(l2){l2.style.opacity=cl((t-a-.35)/.22);l2.style.transform=`translateX(${(1-eo((t-a-.35)/.4))*120}px)`}
-  if(sc){sc.style.opacity=t>=a+.2?1:0;sc.style.clipPath=`inset(-40% ${(1-p2)*120-20}% -40% -20%)`;sc.style.transform=`scale(${.92+.08*p2})`}}
+  const p=(t-a)/.45,out=eo((t-(b-.3))/.3);
+  setT(el,cl(p*2.2)-out,(1-eb(p))*40-20*out,(.9+.1*eb(p))*(1+.02*(t-a)/(b-a)),(1-cl(p*2))*8+out*8);
+  const c=el.firstChild,[lab,ttl]=c.children;
+  const p1=eo((t-a-.12)/.4),p2=eo((t-a-.22)/.45);
+  lab.style.opacity=p1;lab.style.transform=`translateY(${(1-p1)*14}px)`;lab.style.letterSpacing=(6+(1-p1)*10)+'px';
+  ttl.style.opacity=p2;ttl.style.transform=`translateY(${(1-p2)*26}px)`}
 
 function build(el,w,h,isz,items){el.innerHTML='';return items.map(it=>{
-  const d=document.createElement('div');d.className='tile';d.style.width=w+'px';d.style.height=h+'px';
+  const d=document.createElement('div');d.className='tile g';d.style.width=w+'px';d.style.height=h+'px';
   d.innerHTML=`<div class="box" style="width:${isz}px;height:${isz}px">${svg(it.ic)}</div><div class="lb">${it.lb}</div>`;
   if(it.ck){const s=document.createElement('div');s.className='bd';s.innerHTML=svg('check');d.appendChild(s);it.bd=s}
   el.appendChild(d); it.el=d; return it})}
@@ -181,14 +191,21 @@ const S7=build($('s7'),230,190,92,[{ic:'heart',lb:'вкусные',in:99.72,ck:1
 const S8=build($('s8'),230,190,92,[{ic:'cheese',lb:'сыр',in:113.6},{ic:'grater',lb:'пармезан',in:114.02},{ic:'leaf',lb:'зелень',in:115.48}]);
 
 const HL=new Set(['новинки','вкусняшку','году','разрезы','морковный','креветки','огурчики','творожный','сыр','объедение','шпинатный','грибами','лососем','нежнейшие','мягкие','куриный','горячий','печи','сливочная','картофельный','ассорти','слойки','помидорки','мясо','сметанка','пармезан','айсберг','рулетики','эчпочмаки','хруст','сырная','тянется','обалденная','баклажанные','сочные','нежирные','ножки','пропитаны','зелень','промаринованное','свежее','лучше','подписывайтесь']);
-const HIDE=[[0,4.7],[4.76,8.4],[48.26,51.6],[51.78,54.25],[61.88,64.5],[64.64,67.1],[118.76,122.5],[124.3,999]];
+const HIDE=[[0,8.4],[48.26,54.25],[61.88,67.1],[118.76,122.5],[124.3,999]];
 const W=window.WORDS;
-function caption(t){const span=$('cap').firstChild;
-  if(HIDE.some(([a,b])=>t>=a&&t<b)){span.style.opacity=0;return}
-  let k=-1;for(let i=0;i<W.length;i++){const end=(i+1<W.length)?Math.min(W[i+1].s,W[i].e+0.35):W[i].e+0.4;if(t>=W[i].s-0.03&&t<end){k=i;break}}
-  if(k<0){span.style.opacity=0;return}
-  const w=W[k],clean=w.w.toLowerCase().replace(/[.,!?…]+$/,'');span.textContent=clean;span.className=HL.has(clean)?'hl':'';
-  const p=(t-(w.s-0.03))/.14;span.style.opacity=cl(p*2);span.style.transform=`scale(${.82+.18*eb(p)}) translateY(${(1-eo(p))*14}px)`}
+const CH=[];{let cur=[];const flush=()=>{if(cur.length){CH.push(cur);cur=[]}};
+ W.forEach((w,i)=>{cur.push(w);const len=cur.map(x=>x.w).join(' ').length;const nx=W[i+1];
+  if(/[.,!?…]$/.test(w.w)||cur.length>=3||len>16||!nx||nx.s-w.e>.6)flush()});flush()}
+CH.forEach((c,i)=>{c.s=c[0].s;const nx=CH[i+1];c.e=nx?Math.min(nx[0].s,c[c.length-1].e+.45):c[c.length-1].e+.5});
+let lastK=-2;const cap=$('cap').firstChild;
+function caption(t){
+  let k=CH.findIndex(c=>t>=c.s-.04&&t<c.e);
+  if(k>=0&&HIDE.some(([a,b])=>t>=a&&t<b))k=-1;
+  if(k<0){setT(cap,0);lastK=-1;return}
+  if(k!==lastK){cap.innerHTML=CH[k].map(w=>{const c=w.w.toLowerCase().replace(/[.,!?…]+$/,'');return `<i class="${HL.has(c)?'hl':''}">${c}</i>`}).join('');lastK=k}
+  const c=CH[k],p=(t-(c.s-.04))/.25;
+  setT(cap,cl(p*2.5),(1-eb(p))*16,.9+.1*eb(p));
+  [...cap.children].forEach((e,i)=>{e.style.opacity=t>=c[i].s-.05?1:.35})}
 
 function render(t){
   title($('h1'),t,0.05,4.7); title($('h2'),t,4.76,8.4);
@@ -215,5 +232,6 @@ function render(t){
   caption(t);
 }
 window.render=render;
+if(location.hash==='#mask')document.body.classList.add('mask');
 </script>
 </body></html>
