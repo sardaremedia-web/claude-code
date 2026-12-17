@@ -71,14 +71,14 @@ body.mask svg,body.mask img,body.mask hr{visibility:hidden!important}
 #card .addr svg{width:28px;height:28px;fill:none;stroke:#1d1b1a;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
 
 /* Asyldyn: green accents, yellow key texts */
-:root{--acc:#00A859;--yel:#FFD43B}
+:root{--acc:#0B6234;--yel:#FFD43B}
 .pill .q,.chip .ic,.bd,#card .addr i{background:var(--acc)!important;color:#fff!important}
 .pill .q svg,.chip .ic svg,.bd svg,#card .addr svg{stroke:#fff!important}
 .box svg{stroke:var(--yel)}
-.tile.on,.tile.g.on{background:linear-gradient(180deg,rgba(0,178,96,.95),rgba(0,132,63,.95))!important;border-color:rgba(255,255,255,.6)!important}
+.tile.on,.tile.g.on{background:linear-gradient(180deg,rgba(14,104,56,.96),rgba(6,70,36,.96))!important;border-color:rgba(255,255,255,.6)!important}
 .tile.on .box svg{stroke:#fff!important}.tile.on .lb{color:#fff!important}
 .tt .lab,#card .lab,.big{color:var(--yel)!important}
-.pc.new{background:linear-gradient(180deg,rgba(0,178,96,.96),rgba(0,132,63,.96))!important;color:#fff!important}
+.pc.new{background:linear-gradient(180deg,rgba(14,104,56,.97),rgba(6,70,36,.97))!important;color:#fff!important}
 .pc.new .n{color:var(--yel)}
 .pc.new .w{background:rgba(255,255,255,.2)!important}
 body.mask .pc.new{background:#fff!important}
@@ -227,7 +227,7 @@ function runSet(items,t,b){items.forEach((it,i)=>{const el=it.el,ti=it.in;
 
 const fmt=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
 const SA=build($('sA'),230,190,92,[{ic:'ham',lb:'сан еті',in:4.36},{ic:'shoulder',lb:'қол еті',in:5.42},{ic:'spine',lb:'омыртқа еті',in:6.24}]);
-const SC=build($('sC'),300,190,92,[{ic:'shoulder',lb:'маңдай қол еті',in:19.7},{ic:'ham',lb:'сан еті',in:21.2}]);
+const SC=build($('sC'),300,190,92,[{ic:'shoulder',lb:'қол еті',in:19.7},{ic:'ham',lb:'сан еті',in:21.2}]);
 const SD=build($('sD'),230,190,92,[{ic:'ham',lb:'сан',in:33.38},{ic:'shoulder',lb:'қол',in:33.96},{ic:'spine',lb:'омыртқа',in:34.58}]);
 function prices(t){const [o,n]=$('sB').children,a=10.5,b=18.5;
   [[o,11.5],[n,16.6]].forEach(([c,ti])=>{if(t<ti||t>b){setT(c,0);return}const p=(t-ti)/.4,out=eo((t-(b-.3))/.3);
