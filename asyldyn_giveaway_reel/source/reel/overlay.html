@@ -109,7 +109,6 @@ body.bkonly > *:not(#big):not(script){display:none!important}
 <div id="bA" class="abs lane cc" style="top:1200px"><div class="card g" style="padding:22px 54px 28px;border-radius:40px;text-align:center"><div class="big">2027</div><div style="font-size:30px;margin-top:6px">санын комментарийге жазыңыз</div></div></div>
 
 <div id="pB" class="abs lane cc pill" style="top:290px"><div class="in g"><div class="q" data-ic="bone"></div>жіліктің құрамында</div></div>
-<div id="sB" class="abs lane set" style="top:1396px;column-gap:12px;flex-wrap:nowrap"></div>
 
 <div id="pC" class="abs lane cc pill"><div class="in g"><div class="q" data-ic="chat"></div>комментарийге жазыңыз</div></div>
 <div id="bC" class="abs lane cc" style="top:1200px"><div class="card g" style="padding:22px 54px 28px;border-radius:40px;text-align:center"><div class="big">2027</div><div style="font-size:30px;margin-top:6px">жазып, жілікті ұтып алыңыз</div></div></div>
@@ -218,14 +217,13 @@ function runSet(items,t,b){items.forEach((it,i)=>{const el=it.el,ti=it.in;
 
 
 
-const SB=build($('sB'),150,100,40,[{ic:'spine',lb:'омыртқа еті',in:13.38},{ic:'shoulder',lb:'қол жілік',in:15.96},{ic:'meat',lb:'төс еті',in:18.96},{ic:'bone',lb:'антрикот',in:20.96},{ic:'ham',lb:'сан еті',in:24.66}]);
-function big(t){const el=$('big');const W=[[6.96,9.6],[26.54,29.6]].find(([a,b])=>t>=a&&t<b);
+function big(t){const el=$('big');const W=[[6.96,8.86],[26.54,29.6]].find(([a,b])=>t>=a&&t<b);
   if(!W){setT(el,0);return}const [a,b]=W,out=eo((t-(b-.4))/.4);setT(el,1-out,-30*out,1+.04*(t-a)/(b-a),out*10);
   [...el.children].forEach((d,i)=>{const q=(t-a-i*.12)/.45;d.style.opacity=cl(q*2.5);d.style.transform=`translateY(${(1-eb(q))*120}px) scale(${.6+.4*eb(q)})`;d.style.filter=q<.5?`blur(${(1-cl(q*2))*12}px)`:'none'})}
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,0.05,5.55);
   show($('pA'),t,5.64,8.75,-30); show($('bA'),t,6.9,8.75,40);
-  show($('pB'),t,8.82,25.7,-30); runSet(SB,t,25.7);
+  show($('pB'),t,8.92,25.7,-30);
   show($('pC'),t,25.78,30.9,-30); show($('bC'),t,26.5,30.9,40);
   { const a=31.0,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*260,.92+.08*eb(p));
     [...$('card').children].forEach((k,i)=>{const q=(t-a-.2-i*.2)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*24}px)`}) }
