@@ -34,7 +34,7 @@ def fx(t):
     f = max([win(t, s, e, .3) for s, e in FOCUS] + [0])
     end = sm((t - END) / .6)
     z += end * (0.03 + 0.012 * max(0, t - END))
-    return z, f * .85, f * 14 + end * 20, f * .35, end
+    return z, f * .85, f * 14, f * .35, end
 
 def load(path):
     o = cv2.imread(path, cv2.IMREAD_UNCHANGED)
