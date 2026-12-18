@@ -86,23 +86,49 @@ extra_css+="""
 .tt .ttl{font-size:64px!important;line-height:1!important;white-space:nowrap}
 .pill.sm .in{font-size:30px!important;padding:6px 26px 6px 6px!important}
 .pill.sm .q{width:50px!important;height:50px!important}
+
+/* v2 readability: darker brand-green glass, bigger text */
+.g{background:linear-gradient(180deg,rgba(20,70,48,.70),rgba(8,38,26,.80))!important;border:2px solid rgba(232,205,138,.55)!important;box-shadow:0 16px 36px rgba(0,0,0,.35)!important}
+.g *{text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tt .card{padding:20px 44px 26px!important}
+.tt .lab{font-size:26px!important;color:#fff!important;letter-spacing:4px!important}
+.tt .ttl{font-size:74px!important;color:var(--yel)!important}
+.pill .in{font-size:38px!important;color:#fff}
+.pill.sm .in{font-size:32px!important}
+.pill .q,.chip .ic{background:var(--yel)!important}
+.pill .q svg,.chip .ic svg{stroke:#123a29!important}
+.chip{font-size:38px!important}
+.pr .l{font-size:27px!important;color:#fff!important}
+.pr .n{font-size:88px!important;color:var(--yel)!important}
+.pr.grn{background:linear-gradient(180deg,rgba(232,205,138,.97),rgba(205,172,98,.97))!important}
+.pr.grn .l,.pr.grn .n{color:#0f3324!important;text-shadow:none}
+.set .lb{font-size:24px!important;color:#fff}
+.day .n{font-size:62px!important}
+.box svg{stroke:var(--yel)!important}
+.tile.on,.tile.g.on{background:linear-gradient(180deg,rgba(232,205,138,.97),rgba(205,172,98,.97))!important}
+.tile.on .n,.tile.on .lb{color:#0f3324!important;text-shadow:none}.tile.on .box svg{stroke:#0f3324!important}
+.bd{background:#0f3324!important}.bd svg{stroke:var(--yel)!important}
+#card .lab{font-size:25px!important;color:#fff!important}
+#card .t{font-size:66px!important;color:var(--yel)!important}
+#card .addr span{font-size:28px!important;background:rgba(0,0,0,.25)!important}
+#card .addr i{background:var(--yel)!important}#card .addr svg{stroke:#0f3324!important}
 """
 def pills(i,ic,txt,top): return f'<div id="{i}" class="abs lane cc pill sm" style="top:{top}px"><div class="in g"><div class="q" data-ic="{ic}"></div>{txt}</div></div>\n'
 print('p16');pl=placer(D+'p16/face.json')
-b=tt('h1','жаңа жыл қарсаңында','жартылай дайын өнімдер',pl(0.05,3.6,150,name='h1'))
+b=tt('h1','жаңа жыл қарсаңында','жартылай дайын өнімдер',pl(0.05,3.6,175,name='h1'))
 b+=setdiv('s1',pl(3.75,7.3,130,name='s1'))
-b+=pr('p1','әр келіден<br>үнемдейсіз','400–500',pl(7.45,12.4,104,name='p1'))
-b+=pill('r1','moon','6 күндік кешкі ас',pl(12.5,18.7,84,'above','r1'))
+b+=pr('p1','әр келіден<br>үнемдейсіз','400–500',pl(7.45,12.4,120,name='p1'))
+b+=pill('r1','moon','6 күндік кешкі ас',pl(12.5,18.7,90,'above','r1'))
 b+=setdiv('s2',pl(12.5,18.7,128,name='s2')+12)
 b+=pills('p2','hand','40-тан аса түрі · қолдан жасалған',255)
 b+=pills('c1','star','қонақтарыңыздың ақ дастарханына',255)
 b+=pills('c2','clock','уақытыңызды үнемдеңіз',255)
 pl(18.85,33.0,62,'above','shot2')
-b+=tt('h2','акция уақыты шектеулі','31 желтоқсанға дейін',pl(33.15,41.3,150,name='h2'))
-g=pl(41.45,45.2,160,name='c34')
+b+=tt('h2','акция уақыты шектеулі','31 желтоқсанға дейін',pl(33.15,41.3,175,name='h2'))
+g=pl(41.45,45.2,172,name='c34')
 b+=chip('c3','cart','дүкендерімізге келіңіз',g)
-b+=chip('c4','phone','немесе онлайн тапсырыс',g+88)
-b+=card(pl(45.3,48.08,205,name='card'),'тапсырыс беріңіз','31.12 дейін')
+b+=chip('c4','phone','немесе онлайн тапсырыс',g+92)
+b+=card(pl(45.3,48.08,225,name='card'),'тапсырыс беріңіз','31.12 дейін')
 js=DAYJS+"""
 const S1=build($('s1'),190,130,58,[{ic:'pack',lb:'1-өнім',in:3.75},{ic:'pack',lb:'2-өнім',in:3.95},{ic:'pack',lb:'3-өнім',in:4.15}]);
 const S2=days($('s2'),100,116,[1,2,3,4,5,6].map((n,i)=>({n,lb:'күн',in:13.6+i*.22})).concat([{n:7,lb:'сыйлық',in:15.8,hl:1,ck:1}]));
@@ -120,15 +146,15 @@ function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'non
 }"""
 build_page(b,js,'[[5.0,7.35]]','−10%',D+'p16/reel/overlay.html')
 print('p17');pl=placer(D+'p17/face.json')
-b=tt('h1','жаңа жылға сыйлық','7 күндік кешкі ас',pl(1.6,5.2,150,name='h1'))
-b+=pr('p1','комментарийге<br>жазыңыз','7',pl(5.35,7.7,104,name='p1'),True)
-b+=pr('p2','жартылай дайын<br>өнім түрі','40+',pl(7.85,10.7,104,name='p2'))
+b=tt('h1','жаңа жылға сыйлық','7 күндік кешкі ас',pl(1.6,5.2,175,name='h1'))
+b+=pr('p1','комментарийге<br>жазыңыз','7',pl(5.35,7.7,120,name='p1'),True)
+b+=pr('p2','жартылай дайын<br>өнім түрі','40+',pl(7.85,10.7,120,name='p2'))
 b+=setdiv('s1',pl(10.9,13.3,128,name='s1')+12)
-b+=chip('c1','clock','уақытыңызды үнемдеп',pl(14.2,16.6,72,name='c1'))
-b+=chip('c2','star','қонақтарға жаңа дәм',pl(16.7,17.85,72,name='c2'))
-b+=pr('p3','комментарийге<br>«7» деп жазыңыз','7',pl(17.95,20.3,104,name='p3'),True)
-b+=chip('c3','gift','кез келген оқырман ұтып алады',pl(20.4,25.3,72,name='c3'))
-b+=card(pl(25.4,28.06,205,name='card'),'дүкендерімізге келіңіз','7 күн сыйлыққа')
+b+=chip('c1','clock','уақытыңызды үнемдеп',pl(14.2,16.6,80,name='c1'))
+b+=chip('c2','star','қонақтарға жаңа дәм',pl(16.7,17.85,80,name='c2'))
+b+=pr('p3','комментарийге<br>«7» деп жазыңыз','7',pl(17.95,20.3,120,name='p3'),True)
+b+=chip('c3','gift','кез келген оқырман ұтып алады',pl(20.4,25.3,80,name='c3'))
+b+=card(pl(25.4,28.06,225,name='card'),'дүкендерімізге келіңіз','7 күн сыйлыққа')
 js=DAYJS+"""
 const S1=days($('s1'),100,116,[1,2,3,4,5,6,7].map((n,i)=>({n,lb:'түр',in:10.9+i*.2,hl:1})));
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
