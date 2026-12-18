@@ -63,26 +63,53 @@ function runDays(items,t,b){items.forEach((it,i)=>{const el=it.el,ti=it.in;if(t<
   if(it.bd){const q=(t-ti-.3)/.3;it.bd.style.opacity=t>=ti+.3?1:0;it.bd.style.transform=`scale(${eb(q)})`}})}
 '''
 D='/tmp/claude-0/s/297517376904/scratchpad/'
-# ---------- reel 1
-b=tt('h1','жаңа жыл қарсаңында','жартылай дайын<br>өнімдер',290)
-b+=setdiv('s1',870)
-b+=pr('p1','әр келіден<br>үнемдейсіз','400–500',320)
-b+=pill('r1','moon','6 күндік кешкі ас',290)
-b+=setdiv('s2',890)
-b+=pill('p2','hand','40-тан аса түрі · қолдан жасалған')
-b+=pill('c1','star','қонақтарыңыздың ақ дастарханына')
-b+=pill('c2','clock','уақытыңызды үнемдеңіз')
-b+=tt('h2','акция уақыты шектеулі','31 желтоқсанға<br>дейін',820)
-b+=chip('c3','cart','дүкендерімізге келіңіз',860)
-b+=chip('c4','phone','немесе онлайн тапсырыс',960)
-b+=card(820,'тапсырыс беріңіз','31.12 дейін')
-js=DAYJS+'''
+import json
+BAG=1150
+def placer(face):
+    F=json.load(open(face))
+    def place(a,b,H,pref='below',name=''):
+        seg=F[int(a*50):max(int(a*50)+1,int(b*50))]
+        head=min(x[0] for x in seg); chin=max(x[1] for x in seg)
+        below=chin+16; above=head-16-H
+        if pref=='above' or below+H>BAG:
+            top=max(255,above)
+            if top+H>head+10 and pref!='above':
+                top=min(below,BAG-H)
+        else: top=below
+        print(f'  {name:5s} {a:6.2f}-{b:6.2f} H{H} head{head} chin{chin} -> {top}-{top+H}',
+              'FACE!' if (top<chin and top+H>head) else '')
+        return int(top)
+    return place
+extra_css+="""
+.tt .card{padding:18px 40px 24px!important;border-radius:34px!important}
+.tt .lab{margin-bottom:8px!important;font-size:22px!important}
+.tt .ttl{font-size:64px!important;line-height:1!important;white-space:nowrap}
+.pill.sm .in{font-size:30px!important;padding:6px 26px 6px 6px!important}
+.pill.sm .q{width:50px!important;height:50px!important}
+"""
+def pills(i,ic,txt,top): return f'<div id="{i}" class="abs lane cc pill sm" style="top:{top}px"><div class="in g"><div class="q" data-ic="{ic}"></div>{txt}</div></div>\n'
+print('p16');pl=placer(D+'p16/face.json')
+b=tt('h1','жаңа жыл қарсаңында','жартылай дайын өнімдер',pl(0.05,3.6,150,name='h1'))
+b+=setdiv('s1',pl(3.75,7.3,130,name='s1'))
+b+=pr('p1','әр келіден<br>үнемдейсіз','400–500',pl(7.45,12.4,104,name='p1'))
+b+=pill('r1','moon','6 күндік кешкі ас',pl(12.5,18.7,84,'above','r1'))
+b+=setdiv('s2',pl(12.5,18.7,128,name='s2')+12)
+b+=pills('p2','hand','40-тан аса түрі · қолдан жасалған',255)
+b+=pills('c1','star','қонақтарыңыздың ақ дастарханына',255)
+b+=pills('c2','clock','уақытыңызды үнемдеңіз',255)
+pl(18.85,33.0,62,'above','shot2')
+b+=tt('h2','акция уақыты шектеулі','31 желтоқсанға дейін',pl(33.15,41.3,150,name='h2'))
+g=pl(41.45,45.2,160,name='c34')
+b+=chip('c3','cart','дүкендерімізге келіңіз',g)
+b+=chip('c4','phone','немесе онлайн тапсырыс',g+88)
+b+=card(pl(45.3,48.08,205,name='card'),'тапсырыс беріңіз','31.12 дейін')
+js=DAYJS+"""
 const S1=build($('s1'),190,130,58,[{ic:'pack',lb:'1-өнім',in:3.75},{ic:'pack',lb:'2-өнім',in:3.95},{ic:'pack',lb:'3-өнім',in:4.15}]);
 const S2=days($('s2'),100,116,[1,2,3,4,5,6].map((n,i)=>({n,lb:'күн',in:13.6+i*.22})).concat([{n:7,lb:'сыйлық',in:15.8,hl:1,ck:1}]));
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,0.05,3.6);
   runSet(S1,t,7.3);
-  show($('p1'),t,7.45,12.4,-30);
+  show($('p1'),t,7.45,12.4,40);
   show($('r1'),t,12.5,18.7,-30); runDays(S2,t,18.7);
   show($('p2'),t,18.85,25.2,-30);
   show($('c1'),t,25.3,30.6,-30); show($('c2'),t,30.7,33.0,-30);
@@ -90,28 +117,28 @@ function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'non
   show($('c3'),t,41.45,45.2,40); show($('c4'),t,43.4,45.2,40);
   { const a=45.3,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*200,.92+.08*eb(p));
     [...$('card').querySelectorAll('img,.col>*')].forEach((k,i)=>{const q=(t-a-.15-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
-}'''
+}"""
 build_page(b,js,'[[5.0,7.35]]','−10%',D+'p16/reel/overlay.html')
-# ---------- reel 2
-b=tt('h1','жаңа жыл қарсаңында','7 күндік кешкі ас<br>сыйлыққа',290)
-b+=pr('p1','комментарийге<br>жазыңыз','7',970,True)
-b+=pr('p2','жартылай дайын<br>өнім түрі','40+',700)
-b+=setdiv('s1',760)
-b+=chip('c1','clock','уақытыңызды үнемдеп',800)
-b+=chip('c2','star','қонақтарға жаңа дәм',800)
-b+=pr('p3','комментарийге<br>«7» деп жазыңыз','7',640,True)
-b+=chip('c3','gift','кез келген оқырман ұтып алады',640)
-b+=card(720,'дүкендерімізге келіңіз','7 күн сыйлыққа')
-js=DAYJS+'''
+print('p17');pl=placer(D+'p17/face.json')
+b=tt('h1','жаңа жылға сыйлық','7 күндік кешкі ас',pl(1.6,5.2,150,name='h1'))
+b+=pr('p1','комментарийге<br>жазыңыз','7',pl(5.35,7.7,104,name='p1'),True)
+b+=pr('p2','жартылай дайын<br>өнім түрі','40+',pl(7.85,10.7,104,name='p2'))
+b+=setdiv('s1',pl(10.9,13.3,128,name='s1')+12)
+b+=chip('c1','clock','уақытыңызды үнемдеп',pl(14.2,16.6,72,name='c1'))
+b+=chip('c2','star','қонақтарға жаңа дәм',pl(16.7,17.85,72,name='c2'))
+b+=pr('p3','комментарийге<br>«7» деп жазыңыз','7',pl(17.95,20.3,104,name='p3'),True)
+b+=chip('c3','gift','кез келген оқырман ұтып алады',pl(20.4,25.3,72,name='c3'))
+b+=card(pl(25.4,28.06,205,name='card'),'дүкендерімізге келіңіз','7 күн сыйлыққа')
+js=DAYJS+"""
 const S1=days($('s1'),100,116,[1,2,3,4,5,6,7].map((n,i)=>({n,lb:'түр',in:10.9+i*.2,hl:1})));
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
-  title($('h1'),t,0.05,5.2);
+  title($('h1'),t,1.6,5.2);
   show($('p1'),t,5.35,7.7,40);
   show($('p2'),t,7.85,10.7,40); runDays(S1,t,13.3);
   show($('c1'),t,14.2,16.6,40); show($('c2'),t,16.7,17.85,40);
   show($('p3'),t,17.95,20.3,40); show($('c3'),t,20.4,25.3,40);
   { const a=25.4,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*200,.92+.08*eb(p));
     [...$('card').querySelectorAll('img,.col>*')].forEach((k,i)=>{const q=(t-a-.15-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
-}'''
+}"""
 b+='<style>#big{left:600px!important;right:20px!important;top:250px!important;font-size:620px!important;text-align:center}</style>'
 build_page(b,js,'[[5.3,7.72],[17.9,20.3]]','7',D+'p17/reel/overlay.html')

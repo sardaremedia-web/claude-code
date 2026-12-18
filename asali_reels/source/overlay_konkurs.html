@@ -119,17 +119,23 @@ body.mask .pr.grn{background:#fff!important}
 #card img{width:250px!important}
 #card .t{font-size:54px!important}
 #big{top:var(--by,270px)}
+
+.tt .card{padding:18px 40px 24px!important;border-radius:34px!important}
+.tt .lab{margin-bottom:8px!important;font-size:22px!important}
+.tt .ttl{font-size:64px!important;line-height:1!important;white-space:nowrap}
+.pill.sm .in{font-size:30px!important;padding:6px 26px 6px 6px!important}
+.pill.sm .q{width:50px!important;height:50px!important}
 </style></head><body>
 <div id="big" class="abs"><span>7</span></div>
-<div id="h1" class="abs lane tt" style="top:290px"><div class="card g"><div class="lab">жаңа жыл қарсаңында</div><div class="ttl">7 күндік кешкі ас<br>сыйлыққа</div></div></div>
-<div id="p1" class="abs lane cc" style="top:970px"><div class="pr g grn"><div class="l">комментарийге<br>жазыңыз</div><div class="n">7</div></div></div>
-<div id="p2" class="abs lane cc" style="top:700px"><div class="pr g"><div class="l">жартылай дайын<br>өнім түрі</div><div class="n">40+</div></div></div>
-<div id="s1" class="abs lane set" style="top:760px;column-gap:10px;flex-wrap:nowrap"></div>
-<div id="c1" class="abs lane cc" style="top:800px"><span class="chip g"><span class="ic" data-ic="clock"></span>уақытыңызды үнемдеп</span></div>
-<div id="c2" class="abs lane cc" style="top:800px"><span class="chip g"><span class="ic" data-ic="star"></span>қонақтарға жаңа дәм</span></div>
-<div id="p3" class="abs lane cc" style="top:640px"><div class="pr g grn"><div class="l">комментарийге<br>«7» деп жазыңыз</div><div class="n">7</div></div></div>
-<div id="c3" class="abs lane cc" style="top:640px"><span class="chip g"><span class="ic" data-ic="gift"></span>кез келген оқырман ұтып алады</span></div>
-<div id="card" class="abs g" style="top:720px!important">
+<div id="h1" class="abs lane tt" style="top:974px"><div class="card g"><div class="lab">жаңа жылға сыйлық</div><div class="ttl">7 күндік кешкі ас</div></div></div>
+<div id="p1" class="abs lane cc" style="top:931px"><div class="pr g grn"><div class="l">комментарийге<br>жазыңыз</div><div class="n">7</div></div></div>
+<div id="p2" class="abs lane cc" style="top:928px"><div class="pr g"><div class="l">жартылай дайын<br>өнім түрі</div><div class="n">40+</div></div></div>
+<div id="s1" class="abs lane set" style="top:936px;column-gap:10px;flex-wrap:nowrap"></div>
+<div id="c1" class="abs lane cc" style="top:916px"><span class="chip g"><span class="ic" data-ic="clock"></span>уақытыңызды үнемдеп</span></div>
+<div id="c2" class="abs lane cc" style="top:908px"><span class="chip g"><span class="ic" data-ic="star"></span>қонақтарға жаңа дәм</span></div>
+<div id="p3" class="abs lane cc" style="top:899px"><div class="pr g grn"><div class="l">комментарийге<br>«7» деп жазыңыз</div><div class="n">7</div></div></div>
+<div id="c3" class="abs lane cc" style="top:868px"><span class="chip g"><span class="ic" data-ic="gift"></span>кез келген оқырман ұтып алады</span></div>
+<div id="card" class="abs g" style="top:891px!important">
   <img src="assets/asali_logo.png">
   <div class="col"><div class="lab">дүкендерімізге келіңіз</div><div class="t">7 күн сыйлыққа</div><div class="addr"><span><i data-ic="pin"></i>9-шы микрорайон, 31</span></div></div>
 </div>
@@ -254,7 +260,7 @@ function runDays(items,t,b){items.forEach((it,i)=>{const el=it.el,ti=it.in;if(t<
 
 const S1=days($('s1'),100,116,[1,2,3,4,5,6,7].map((n,i)=>({n,lb:'түр',in:10.9+i*.2,hl:1})));
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
-  title($('h1'),t,0.05,5.2);
+  title($('h1'),t,1.6,5.2);
   show($('p1'),t,5.35,7.7,40);
   show($('p2'),t,7.85,10.7,40); runDays(S1,t,13.3);
   show($('c1'),t,14.2,16.6,40); show($('c2'),t,16.7,17.85,40);

@@ -119,20 +119,26 @@ body.mask .pr.grn{background:#fff!important}
 #card img{width:250px!important}
 #card .t{font-size:54px!important}
 #big{top:var(--by,270px)}
+
+.tt .card{padding:18px 40px 24px!important;border-radius:34px!important}
+.tt .lab{margin-bottom:8px!important;font-size:22px!important}
+.tt .ttl{font-size:64px!important;line-height:1!important;white-space:nowrap}
+.pill.sm .in{font-size:30px!important;padding:6px 26px 6px 6px!important}
+.pill.sm .q{width:50px!important;height:50px!important}
 </style></head><body>
 <div id="big" class="abs"><span>−</span><span>1</span><span>0</span><span>%</span></div>
-<div id="h1" class="abs lane tt" style="top:290px"><div class="card g"><div class="lab">жаңа жыл қарсаңында</div><div class="ttl">жартылай дайын<br>өнімдер</div></div></div>
-<div id="s1" class="abs lane set" style="top:870px;column-gap:10px;flex-wrap:nowrap"></div>
-<div id="p1" class="abs lane cc" style="top:320px"><div class="pr g"><div class="l">әр келіден<br>үнемдейсіз</div><div class="n">400–500</div></div></div>
-<div id="r1" class="abs lane cc pill" style="top:290px"><div class="in g"><div class="q" data-ic="moon"></div>6 күндік кешкі ас</div></div>
-<div id="s2" class="abs lane set" style="top:890px;column-gap:10px;flex-wrap:nowrap"></div>
-<div id="p2" class="abs lane cc pill" style="top:290px"><div class="in g"><div class="q" data-ic="hand"></div>40-тан аса түрі · қолдан жасалған</div></div>
-<div id="c1" class="abs lane cc pill" style="top:290px"><div class="in g"><div class="q" data-ic="star"></div>қонақтарыңыздың ақ дастарханына</div></div>
-<div id="c2" class="abs lane cc pill" style="top:290px"><div class="in g"><div class="q" data-ic="clock"></div>уақытыңызды үнемдеңіз</div></div>
-<div id="h2" class="abs lane tt" style="top:820px"><div class="card g"><div class="lab">акция уақыты шектеулі</div><div class="ttl">31 желтоқсанға<br>дейін</div></div></div>
-<div id="c3" class="abs lane cc" style="top:860px"><span class="chip g"><span class="ic" data-ic="cart"></span>дүкендерімізге келіңіз</span></div>
-<div id="c4" class="abs lane cc" style="top:960px"><span class="chip g"><span class="ic" data-ic="phone"></span>немесе онлайн тапсырыс</span></div>
-<div id="card" class="abs g" style="top:820px!important">
+<div id="h1" class="abs lane tt" style="top:895px"><div class="card g"><div class="lab">жаңа жыл қарсаңында</div><div class="ttl">жартылай дайын өнімдер</div></div></div>
+<div id="s1" class="abs lane set" style="top:900px;column-gap:10px;flex-wrap:nowrap"></div>
+<div id="p1" class="abs lane cc" style="top:906px"><div class="pr g"><div class="l">әр келіден<br>үнемдейсіз</div><div class="n">400–500</div></div></div>
+<div id="r1" class="abs lane cc pill" style="top:270px"><div class="in g"><div class="q" data-ic="moon"></div>6 күндік кешкі ас</div></div>
+<div id="s2" class="abs lane set" style="top:917px;column-gap:10px;flex-wrap:nowrap"></div>
+<div id="p2" class="abs lane cc pill sm" style="top:255px"><div class="in g"><div class="q" data-ic="hand"></div>40-тан аса түрі · қолдан жасалған</div></div>
+<div id="c1" class="abs lane cc pill sm" style="top:255px"><div class="in g"><div class="q" data-ic="star"></div>қонақтарыңыздың ақ дастарханына</div></div>
+<div id="c2" class="abs lane cc pill sm" style="top:255px"><div class="in g"><div class="q" data-ic="clock"></div>уақытыңызды үнемдеңіз</div></div>
+<div id="h2" class="abs lane tt" style="top:910px"><div class="card g"><div class="lab">акция уақыты шектеулі</div><div class="ttl">31 желтоқсанға дейін</div></div></div>
+<div id="c3" class="abs lane cc" style="top:910px"><span class="chip g"><span class="ic" data-ic="cart"></span>дүкендерімізге келіңіз</span></div>
+<div id="c4" class="abs lane cc" style="top:998px"><span class="chip g"><span class="ic" data-ic="phone"></span>немесе онлайн тапсырыс</span></div>
+<div id="card" class="abs g" style="top:907px!important">
   <img src="assets/asali_logo.png">
   <div class="col"><div class="lab">тапсырыс беріңіз</div><div class="t">31.12 дейін</div><div class="addr"><span><i data-ic="pin"></i>9-шы микрорайон, 31</span></div></div>
 </div>
@@ -260,7 +266,7 @@ const S2=days($('s2'),100,116,[1,2,3,4,5,6].map((n,i)=>({n,lb:'күн',in:13.6+i
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,0.05,3.6);
   runSet(S1,t,7.3);
-  show($('p1'),t,7.45,12.4,-30);
+  show($('p1'),t,7.45,12.4,40);
   show($('r1'),t,12.5,18.7,-30); runDays(S2,t,18.7);
   show($('p2'),t,18.85,25.2,-30);
   show($('c1'),t,25.3,30.6,-30); show($('c2'),t,30.7,33.0,-30);
