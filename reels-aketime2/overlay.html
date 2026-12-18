@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="kk"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,600;1,700&family=Montserrat:wght@500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+/* Ake TIME part 2: flat (no glow). Caption pill at 1130, info band 1250–1560, side margin 90. */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;background:transparent;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:Montserrat,sans-serif;color:#fbf7f1}
+.abs{position:absolute}
+.mod{position:absolute;inset:0;opacity:0}
+.box{position:absolute;left:90px;width:900px;border-radius:26px;background:rgba(18,15,12,.82);border:1.5px solid rgba(227,191,120,.35)}
+.lbl{font-size:24px;font-weight:800;letter-spacing:4px;color:#e3bf78;text-transform:uppercase}
+.gold{color:#e3bf78}
+.serif{font-family:Lora,serif;font-style:italic;font-weight:700}
+.chip{display:inline-flex;align-items:center;padding:12px 24px;border-radius:999px;font-size:28px;font-weight:800;background:rgba(18,15,12,.82);border:1.5px solid rgba(227,191,120,.45)}
+.chip.g{background:#e3bf78;color:#1a140d;border-color:transparent}
+.ic{width:96px;height:96px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(227,191,120,.14);border:2px solid #e3bf78}
+#cap{position:absolute;left:0;right:0;top:1130px;display:flex;justify-content:center}
+#capbox{padding:14px 30px;border-radius:22px;background:rgba(18,15,12,.8);font-size:46px;font-weight:700;white-space:nowrap}
+#capbox b{color:#e3bf78;font-weight:800}
+#scrim{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(0deg,rgba(0,0,0,.5),rgba(0,0,0,0));opacity:0}
+</style></head>
+<body><div id="stage">
+<div id="scrim"></div>
+
+<div class="mod" id="mA">
+  <div class="abs" id="a1" style="left:0;right:0;top:1250px;text-align:center"><span class="chip g">ӘКЕ TIME</span></div>
+  <div class="abs serif gold" id="a2" style="left:0;right:0;top:1330px;text-align:center;font-size:150px;line-height:1">2-бөлім</div>
+</div>
+
+<div class="mod" id="mB">
+  <div class="box" style="top:1250px;height:300px"><div class="abs" style="left:44px;top:44px" ><div class="lbl">тек әкелерге арналған</div><div style="font-size:60px;font-weight:800;margin-top:10px">жиналыс</div></div>
+  <div class="abs serif gold" id="b2" style="right:44px;top:30px;font-size:140px;line-height:1.3">2-рет</div>
+  <div class="abs" id="b3" style="left:44px;top:200px"><span class="chip" style="font-size:24px">Жаркентте осымен екінші рет</span></div></div>
+</div>
+
+<div class="mod" id="mC">
+  <div class="box" style="top:1250px;height:200px;display:flex;align-items:center;gap:30px;padding:0 44px"><div class="ic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e3bf78" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div><div><div class="lbl">ұйымдастырушы</div><div style="font-size:56px;font-weight:800;margin-top:8px">Алмас Тоқсанбай</div></div></div>
+</div>
+
+<div class="mod" id="mD">
+  <div class="box" style="top:1250px;height:200px;display:flex;align-items:center;gap:30px;padding:0 44px"><div class="ic"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#e3bf78" stroke-width="2.2"><path d="M12 22s7-6.5 7-12a7 7 0 10-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></div><div><div class="lbl">өткен орны</div><div style="font-size:52px;font-weight:800;margin-top:8px">«Балқаймақ» мейрамханасы</div></div></div>
+</div>
+
+<div class="mod" id="mE">
+  <div class="box" style="top:1250px;height:200px;display:flex;align-items:center;gap:30px;padding:0 44px"><div class="ic"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#e3bf78" stroke-width="2" stroke-linejoin="round"><path d="M3 10l9-6 9 6-9 6z"/><path d="M7 12.5V17c3 2.5 7 2.5 10 0v-4.5"/></svg></div><div><div class="lbl">«мұра» мектебі</div><div style="font-size:52px;font-weight:800;margin-top:8px">шәкірттерінің әкелері</div></div></div>
+</div>
+
+<div class="mod" id="mF">
+  <div class="abs" style="left:90px;top:1250px;display:flex;align-items:stretch">
+    <div id="fbar" style="width:9px;border-radius:5px;background:#e3bf78"></div>
+    <div style="background:rgba(18,15,12,.82);border:1.5px solid rgba(227,191,120,.35);border-left:none;border-radius:0 24px 24px 0;padding:18px 32px">
+      <div class="lbl">спикер</div><div style="font-size:56px;font-weight:800;margin-top:6px">Қанат Маратұлы</div>
+    </div>
+  </div>
+  <div class="abs" id="fch" style="left:90px;right:90px;top:1440px;display:flex;flex-wrap:wrap;gap:12px">
+    <span class="chip fc">журналист</span><span class="chip fc">филолог</span><span class="chip fc">психолог</span><span class="chip fc">дінтанушы</span>
+  </div>
+</div>
+
+<div class="mod" id="mG">
+  <div class="abs" style="left:0;right:0;top:1260px;text-align:center"><div class="lbl">«әке time» жобасының</div><div style="font-size:96px;font-weight:900;margin-top:14px;line-height:1">МАҚСАТЫ</div><div class="serif gold" id="g4" style="font-size:64px;margin-top:10px">төртеу</div></div>
+</div>
+
+<div class="mod" id="mH">
+  <div class="abs lbl" style="left:0;right:0;top:1250px;text-align:center">жобаның мақсаты</div>
+  <div class="box" id="hC" style="top:1300px;height:200px;display:flex;align-items:center;gap:34px;padding:0 44px"><div class="serif gold" id="hN" style="font-size:110px;line-height:1;width:150px">01</div><div id="hT" style="font-size:50px;font-weight:800;line-height:1.12"></div></div>
+  <div class="abs" id="hD" style="left:0;right:0;top:1530px;display:flex;justify-content:center;gap:12px"></div>
+</div>
+
+<div class="mod" id="mI">
+  <div class="box" style="top:1250px;height:300px"><div class="abs" style="left:44px;top:44px"><div class="lbl">алдағы уақытта</div><div style="font-size:60px;font-weight:900;margin-top:10px">ЖОБА ЖАЛҒАСАДЫ</div></div>
+  <div class="abs" id="i2" style="left:44px;top:200px;display:flex;gap:12px"><span class="chip g" style="font-size:26px">түрлі спикерлер</span><span class="chip" style="font-size:26px">жаңа тақырыптар</span></div></div>
+</div>
+
+<div class="mod" id="mJ">
+  <div class="box" style="top:1250px;height:300px"><div class="abs" style="left:0;right:0;top:46px;text-align:center"><div class="lbl">алғыс</div><div style="font-size:50px;font-weight:800;margin-top:14px;line-height:1.2">«Мұра» мектебінің ұжымына</div><div class="gold" id="j2" style="font-size:50px;font-weight:800;line-height:1.2">және Алмас мырзаға</div></div></div>
+</div>
+
+<div class="mod" id="mK">
+  <div class="abs serif gold" style="left:0;right:0;top:1290px;text-align:center;font-size:150px;line-height:1">Әке TIME</div>
+</div>
+
+<div id="cap"><div id="capbox"></div></div>
+</div>
+<script>
+const D=0.3;const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v)),P=(t,a,d)=>clamp((t-a)/d,0,1);
+const eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const eb=t=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function rise(el,t,a,d=.4,dist=26){const p=eo(P(t,a,d));el.style.opacity=p;el.style.transform=`translateY(${(1-p)*dist}px)`;return p}
+function pop(el,t,a,d=.35){const p=P(t,a,d);el.style.opacity=clamp(p*3,0,1);el.style.transform=`scale(${p?.6+.4*eb(p):.6})`;return p}
+function mod(id,t,a,b){const el=$(id);const i=eo(P(t,a,.35)),o=1-eio(P(t,b-.25,.25));const v=Math.min(i,o);el.style.opacity=v;el.style.transform=`translateY(${(1-i)*30}px)`;el.style.filter=v<1?`blur(${(1-v)*8}px)`:'none';return v}
+
+// exact word timings from ElevenLabs (voice time); gold = key words
+const W=[["Жаркентте",0],["әкелер",.72],["тағы",1.36],["да",1.68],["бас",1.81],["қосты.",2],["Жаркент",2.88],["қаласында",3.28],["тек",3.84],["әкелерге",4.12],["арналған",4.64],["жиналыс",5.08],["осымен",5.76],["*екінші",6.4],["рет*",6.72],["өтті.",6.92],
+["*Алмас",7.84],["Тоқсанбайдың*",8.16],["ұйымдастыруымен",8.76],["*Балқаймақ*",9.84],["мейрамханасында",10.4],["бұл",11.36],["жолы",11.56],["да",11.87],["*«Мұра»*",12.24],["мектебі",12.52],["шәкірттерінің",12.92],["әкелері",13.68],["жиналды.",14.16],
+["Бұл",15.2],["жолғы",15.36],["спикер,",15.76],["журналист,",16.56],["филолог,",17.4],["психолог",18.12],["әрі",18.88],["дінтанушы",19.16],["*Қанат",20.08],["Маратұлы.*",20.48],
+["*«Әке",21.72],["TIME»*",22],["жобасының",22.2],["мақсаты",22.68],["төртеу.",23.2],["Бірінші,",24.16],["рухани",25.04],["алаң",25.6],["қалыптастыру.",25.88],["Екінші,",27],["білім.",27.84],["Үшінші,",28.68],["әке",29.6],["және",29.92],["қоғам.",30.24],["Төртінші,",31.16],["бала,",32.08],["тәрбие,",32.76],["мектеп.",33.56],
+["Алдағы",34.68],["уақытта",35.04],["түрлі",35.44],["спикерлер",35.76],["шақырылып,",36.4],["жоба",37.12],["ары",37.6],["қарай",37.8],["*жалғасын*",38.08],["табады.",38.52],
+["*«Мұра»*",39.32],["мектебінің",39.56],["ұжымына",40.12],["және",40.8],["*Алмас",41.16],["мырзаға*",41.56],["алғысымызды",42.24],["білдіреміз!",42.83]];
+const END=43.68;const CH=[];let cur=[];
+W.forEach((w,i)=>{const nxt=cur.concat([w]).map(x=>x[0]).join(' ').replace(/\*/g,'');if(cur.length&&(cur.length>=3||nxt.length>22)){CH.push(cur);cur=[]}cur.push(w);if(/[.,!?:]$/.test(w[0].replace(/\*/g,''))){CH.push(cur);cur=[]}});if(cur.length)CH.push(cur);
+const CAP=CH.map((c,i)=>[c[0][1],(CH[i+1]?CH[i+1][0][1]:END+.4),c.map(x=>x[0]).join(' ')]);
+let OPEN=false;function fmtCap(s){let out='',open=false;s.split(' ').forEach((w,i)=>{let t=w;const st=t.startsWith('*'),en=t.endsWith('*')||/\*[.,!?]$/.test(t);const tail=!st&&!open&&/\*/.test(t);t=t.replace(/\*/g,'');if(st||tail)open=true;out+=(i?' ':'')+(open?`<b>${t}</b>`:t);if(en)open=false});return out}
+let last=-1;
+function caps(v){let idx=-1;for(let i=0;i<CAP.length;i++)if(v>=CAP[i][0]-.03&&v<CAP[i][1])idx=i;const box=$('capbox');if(idx<0){$('cap').style.opacity=0;return}
+ if(idx!==last){box.innerHTML=fmtCap(CAP[idx][2]);last=idx}const p=eo(P(v,CAP[idx][0]-.03,.12));$('cap').style.opacity=1;box.style.transform=`translateY(${(1-p)*8}px) scale(${.96+.04*p})`;box.style.opacity=.4+.6*p}
+
+const GOALS=[[24.16,'Рухани алаң<br>қалыптастыру'],[27.0,'Білім'],[28.68,'Әке және қоғам'],[31.16,'Бала. Тәрбие.<br>Мектеп']];
+$('hD').innerHTML=GOALS.map(()=>'<div class="hd" style="width:14px;height:14px;border-radius:7px;background:rgba(255,255,255,.35)"></div>').join('');
+const V=x=>x+D;
+window.seek=function(T){const v=T-D;
+ mod('mA',T,.3,3.1);rise($('a1'),T,.3);pop($('a2'),T,.55,.45);
+ if(mod('mB',T,V(2.88),V(7.8))>0){pop($('b2'),T,V(6.4),.4);rise($('b3'),T,V(5.76))}
+ mod('mC',T,V(7.84),V(9.8));mod('mD',T,V(9.84),V(12.2));mod('mE',T,V(12.24),V(15.15));
+ if(mod('mF',T,V(15.2),V(21.7))>0){$('fbar').style.transform=`scaleY(${eo(P(T,V(15.2),.4))})`;document.querySelectorAll('.fc').forEach((c,i)=>pop(c,T,V([16.56,17.4,18.12,19.16][i])))}
+ if(mod('mG',T,V(21.72),V(24.1))>0)pop($('g4'),T,V(23.2));
+ if(mod('mH',T,V(24.16),V(34.68))>0){let k=0;GOALS.forEach((g,i)=>{if(v>=g[0])k=i});$('hN').textContent='0'+(k+1);$('hT').innerHTML=GOALS[k][1];const p=P(T,V(GOALS[k][0]),.3);$('hC').style.transform=`translateX(${(1-eo(p))*70}px)`;$('hC').style.opacity=k===0?1:.3+.7*eo(p);
+  document.querySelectorAll('.hd').forEach((d,i)=>{d.style.background=i<=k?'#e3bf78':'rgba(255,255,255,.35)';d.style.width=i===k?'40px':'14px'})}
+ if(mod('mI',T,V(34.68),V(39.3))>0)rise($('i2'),T,V(35.6));
+ if(mod('mJ',T,V(39.32),V(44.0))>0)rise($('j2'),T,V(40.8));
+ mod('mK',T,V(44.0),99);
+ let m=0;['mA','mB','mC','mD','mE','mF','mG','mH','mI','mJ','mK'].forEach(id=>m=Math.max(m,parseFloat($(id).style.opacity)||0));$('scrim').style.opacity=m;
+ caps(v);if(T<V(0.0))$('cap').style.opacity=0;
+};
+window.DUR=46.0;
+</script>
+</body></html>
