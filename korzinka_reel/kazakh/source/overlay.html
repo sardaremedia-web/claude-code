@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Giorgio;src:url(assets/GiorgioSansLCG-Bold.otf)}
+@font-face{font-family:Unb;src:url(assets/KZ_Unbounded-Regular.ttf)}
+@font-face{font-family:UnbB;src:url(assets/KZ_Unbounded-Black.ttf)}
+:root{--gold:#F5E2BC;--ink:#1d1b1a;--red:#E2263C}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+body{position:relative;font-family:Unb,sans-serif;color:#fff}
+*{letter-spacing:-1px}
+.abs{position:absolute}
+.lane{left:140px;right:140px}
+.cc{display:flex;justify-content:center}
+/* glass */
+.g{background:linear-gradient(180deg,rgba(40,34,32,.42),rgba(24,20,19,.52));border:2px solid rgba(255,255,255,.28);box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35)}
+.gd{background:linear-gradient(180deg,rgba(30,28,28,.42),rgba(18,16,16,.58));border:2px solid rgba(255,255,255,.18);box-shadow:0 14px 34px rgba(0,0,0,.3)}
+/* captions */
+#cap{top:1398px;height:100px;display:flex;justify-content:center;align-items:center}
+#cap .cp{display:inline-flex;gap:16px;align-items:center;padding:16px 34px 20px;border-radius:26px;font-size:46px;white-space:nowrap;text-transform:lowercase}
+#cap .cp i{font-style:normal;transition:none}
+#cap .cp i.hl{color:var(--gold)}
+/* pill */
+.pill{top:1100px}
+.pill.top{top:290px}
+.pill.top .in{font-size:40px;padding:12px 36px 12px 12px}
+.pill.top .q{width:64px;height:64px;font-size:26px}
+.pill .in{display:flex;align-items:center;gap:16px;padding:10px 32px 10px 10px;border-radius:60px;font-size:34px;white-space:nowrap;text-transform:lowercase}
+.pill .q{width:58px;height:58px;border-radius:50%;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;font-family:UnbB;font-size:24px}
+.pill .q svg{width:34px;height:34px;fill:none;stroke:var(--ink);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.set{display:flex;flex-wrap:wrap;justify-content:center;row-gap:14px}
+.tile{position:relative;box-sizing:border-box;border-radius:30px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.box{display:flex;align-items:center;justify-content:center}
+.box svg{width:100%;height:100%;fill:none;stroke:var(--gold);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.tile.on{background:linear-gradient(180deg,rgba(244,226,176,.96),rgba(226,204,146,.96));border-color:rgba(255,255,255,.7)}
+.tile.on .box svg{stroke:var(--ink)}
+.lb{font-size:22px;text-align:center;line-height:1.15;color:#fff;white-space:nowrap;text-transform:lowercase}
+.tile.on .lb{color:var(--ink)}
+.bd{position:absolute;top:-12px;right:-12px;height:44px;width:44px;border-radius:22px;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bd svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.chip{display:inline-flex;align-items:center;gap:14px;padding:10px 30px 10px 10px;border-radius:50px;font-size:32px;white-space:nowrap;text-transform:lowercase}
+.chip .ic{width:52px;height:52px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center}
+.chip .ic svg{width:32px;height:32px;fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+/* title card (reference style) */
+.tt{top:1060px;display:flex;justify-content:center}
+.tt .card{max-width:800px;box-sizing:border-box;padding:30px 44px 36px;border-radius:40px;text-align:center}
+.tt .lab{font-size:24px;letter-spacing:6px;color:var(--gold);text-transform:uppercase;margin-bottom:16px}
+.tt .ttl{font-family:Giorgio;font-size:88px;line-height:.98;text-transform:uppercase;letter-spacing:-1px;text-shadow:0 4px 18px rgba(0,0,0,.35)}
+/* end card */
+.tt.low{top:1318px}
+.tt.low .card{padding:20px 40px 26px;border-radius:36px}
+.tt.low .ttl{font-size:70px}
+.tt.low .lab{margin-bottom:10px}
+#sL .tile{gap:4px;border-radius:24px}#sL .lb{font-size:19px;line-height:1.1}
+#card{left:140px;right:140px;top:1290px;border-radius:44px;padding:22px 30px;display:flex;align-items:center;gap:26px;text-align:left}
+#card img{width:190px;flex:none}
+#card .col{display:flex;flex-direction:column;gap:6px}
+#card .lab{font-size:20px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+#card .t{font-family:Giorgio;font-size:76px;line-height:1;margin:0}
+#card .s{font-size:22px;color:#fff;text-transform:lowercase}
+
+.tt.mid{top:790px}
+.pr{display:inline-flex;align-items:center;gap:20px;padding:10px 32px 14px 26px;border-radius:34px}
+.pr .l{font-size:21px;line-height:1.25;color:var(--gold);text-transform:uppercase;letter-spacing:2px;text-align:left}
+.pr .n{font-family:Giorgio;font-size:68px;line-height:1}
+.set.mid .tile{gap:6px;border-radius:26px}.set .lb{font-size:20px}
+.g *{text-shadow:0 2px 8px rgba(0,0,0,.35)}
+/* blur mask layer */
+body.mask *{color:transparent!important;text-shadow:none!important;box-shadow:none!important}
+body.mask .g,body.mask .gd{background:#fff!important;border-color:#fff!important}
+body.mask .g *,body.mask .gd *{background:transparent!important;border-color:transparent!important}
+body.mask svg,body.mask img,body.mask hr{visibility:hidden!important}
+
+.g *{text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.tile.on{background:linear-gradient(180deg,#F0384D,#C8182C)!important;border-color:rgba(255,255,255,.55)!important}
+.tile.on .box svg{stroke:#fff!important}.tile.on .lb{color:#fff!important}
+.pill .q,.chip .ic{background:var(--red)!important}.chip .ic svg,.pill .q svg{stroke:#fff!important}
+.chip{font-size:36px!important}
+.strk{position:relative}.strk .ln{position:absolute;left:70px;right:24px;top:50%;height:5px;border-radius:3px;background:var(--red);transform-origin:left center;transform:scaleX(0);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.vs{display:flex;flex-direction:column;gap:12px;padding:22px 30px;border-radius:36px;box-sizing:border-box}
+.vs .row{display:flex;align-items:center;gap:18px;font-size:33px;white-space:nowrap}
+.vs .row b{font-family:Giorgio;font-weight:normal;font-size:30px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+.vs .ic{width:54px;height:54px;border-radius:50%;background:var(--red);display:flex;align-items:center;justify-content:center;flex:none}
+.vs .ic svg{width:32px;height:32px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.big{display:flex;align-items:center;gap:26px;padding:24px 40px 28px;border-radius:40px}
+.big .n{font-family:Giorgio;font-size:128px;line-height:.9;color:#fff}
+.big .n span{color:var(--red);text-shadow:none}
+.big .c{display:flex;flex-direction:column;gap:8px}
+.big .l{font-size:24px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
+.big .t{font-family:Giorgio;font-size:54px;line-height:1;text-transform:uppercase}
+#cap .cp{display:inline-flex;gap:10px;padding:9px 22px 12px;border-radius:18px;font-size:34px;white-space:nowrap;text-transform:lowercase}#cap .cp i{font-style:normal}#cap .cp i.hl{color:var(--gold)}
+.mny{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 46px 22px;border-radius:38px;overflow:hidden}
+.mny.g{background:linear-gradient(180deg,rgba(226,32,54,.72),rgba(160,10,28,.80))!important;border:2px solid rgba(255,190,198,.55)!important;box-shadow:0 16px 40px rgba(120,0,15,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.mny.g .ml{color:#fff!important;opacity:.92}
+.mny .ml{font-size:22px;letter-spacing:6px;color:var(--gold);text-transform:uppercase}
+.mny .mr{display:flex;align-items:baseline;gap:18px;margin-top:4px}
+.mny .mn{font-family:Giorgio;font-size:132px;line-height:1;white-space:nowrap;display:inline-block;width:560px;text-align:center;font-variant-numeric:tabular-nums}
+.mny .mt{font-family:Giorgio;font-size:52px;color:var(--gold);text-transform:uppercase}
+.mny .mb{position:absolute;left:0;bottom:0;height:6px;width:100%;background:linear-gradient(90deg,#fff,#F5E2BC);transform-origin:left center}
+
+.g{background:linear-gradient(180deg,rgba(226,32,54,.72),rgba(160,10,28,.80))!important;border:2px solid rgba(255,190,198,.55)!important;box-shadow:0 16px 40px rgba(120,0,15,.35),inset 0 1px 0 rgba(255,255,255,.35)!important}
+.tt .lab,.big .l,#card .lab,.mny .ml{color:#FFE9C7!important}
+.tile.on{background:linear-gradient(180deg,#fff,#F7E9E9)!important;border-color:#fff!important}
+.tile.on .box svg{stroke:#C8182C!important}.tile.on .lb{color:#C8182C!important;text-shadow:none!important}
+.pill .q,.chip .ic,.vs .ic{background:#fff!important}.chip .ic svg,.pill .q svg,.vs .ic svg{stroke:#C8182C!important}
+.vs .row b{color:#FFE9C7!important}
+.big .n span{color:#FFE9C7!important}
+.strk .ln{background:#fff!important}
+#card .hrt{background:#fff!important}#card .hrt svg{stroke:#C8182C!important}
+#card .wm span{color:#FFE9C7}
+.tt.cmp .card{padding:18px 40px 22px}.tt.cmp .lab{margin-bottom:8px}.tt.cmp .ttl{font-size:70px}
+#card .wm{font-family:Giorgio;font-size:30px;letter-spacing:6px;color:#fff;margin-top:4px}
+#card .wm span{color:var(--red)}
+#card .hrt{width:150px;height:150px;flex:none;border-radius:34px;background:linear-gradient(180deg,#F0384D,#C8182C);display:flex;align-items:center;justify-content:center}
+#card .hrt svg{width:96px;height:96px;fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+</style></head><body>
+<div id="h1" class="abs tt" style="top:893px;left:60px;width:500px"><div class="card g"><div class="lab">жыл сайын</div><div class="ttl">жаңа жылдық<br>дәстүр</div></div></div>
+<div id="s1" class="abs lane set" style="top:290px;column-gap:14px;flex-wrap:nowrap"></div>
+<div id="c1" class="abs lane cc" style="top:908px"><span class="chip g strk"><span class="ic" data-ic="gift"></span>жаңа жылдық ұтыс ойыны<span class="ln"></span></span></div>
+<div id="c2" class="abs lane cc" style="top:998px"><span class="chip g"><span class="ic" data-ic="cross"></span>биыл ол болмайды</span></div>
+<div id="h2" class="abs lane tt cmp" style="top:255px"><div class="card g"><div class="lab">биыл біз таңдадық</div><div class="ttl">маңызды іс</div></div></div>
+<div id="v1" class="abs lane cc" style="top:290px"><div class="vs g"><div class="row" id="v1a"><span class="ic" data-ic="tree"></span><b>біреулер</b>шыршадан сыйлық күтеді</div><div class="row" id="v1b"><span class="ic" data-ic="plate"></span><b>енді біреулер</b>дастарқан армандайды</div></div></div>
+<div id="v2" class="abs lane cc" style="top:290px"><div class="vs g"><div class="row" id="v2a"><span class="ic" data-ic="star"></span><b>біреулер</b>тілек тілейді</div><div class="row" id="v2b"><span class="ic" data-ic="hand"></span><b>енді біреулер</b>көмек күтеді</div></div></div>
+<div id="h3" class="abs lane tt" style="top:290px"><div class="card g"><div class="lab">біреудің өміріне</div><div class="ttl">жаңа жылдық<br>ғажайып</div></div></div>
+<div id="b1" class="abs lane cc" style="top:840px"><div class="big g"><div class="n">100<span>%</span></div><div class="c"><div class="l">ұтыс қаражаты</div><div class="t">қайырым-<br>дылыққа</div></div></div></div>
+<div id="c4" class="abs lane cc" style="top:840px"><span class="chip g"><span class="ic" data-ic="hand"></span>мұқтаж жандарға көмек</span></div>
+<div id="c3" class="abs lane cc" style="top:913px"><span class="chip g"><span class="ic" data-ic="heart"></span>сіздің де үлесіңіз бар</span></div>
+<div id="c5" class="abs lane cc" style="top:913px"><span class="chip g"><span class="ic" data-ic="star"></span>әр тұтынушыға алғыс</span></div>
+<div id="mon" class="abs lane cc" style="top:262px"><div class="mny g"><div class="ml">ұтыс ойынының қаражаты</div><div class="mr"><span class="mn" id="mn">0</span></div><div class="mb" id="mb"></div></div></div>
+<div id="cap" class="abs lane cc" style="top:1310px;height:70px"><div class="cp gd" id="cpi"></div></div>
+<div id="card" class="abs g" style="top:913px">
+  <div class="hrt"><svg viewBox="0 0 80 80"><path d="M40 64S12 48 12 30a14 14 0 0 1 28-6 14 14 0 0 1 28 6c0 18-28 34-28 34z"/></svg></div>
+  <div class="col"><div class="lab">бірге</div><div class="t" style="font-size:56px">жүректерге<br>жылу сыйлайық</div><div class="wm">KORZINKA</div></div>
+</div>
+<script>
+const IC={
+heart:'<path d="M40 64S12 48 12 30a14 14 0 0 1 28-6 14 14 0 0 1 28 6c0 18-28 34-28 34z"/>',
+clock:'<circle cx="40" cy="40" r="28"/><path d="M40 24v17l11 7"/>',
+knife:'<path d="M14 66L58 14c6 6 6 16 0 24L36 52"/><path d="M14 66l9-3"/>',
+eye:'<path d="M8 40s12-20 32-20 32 20 32 20-12 20-32 20S8 40 8 40z"/><circle cx="40" cy="40" r="9"/>',
+plate:'<circle cx="40" cy="40" r="28"/><circle cx="40" cy="40" r="17"/>',
+mushroom:'<path d="M10 42c0-16 14-28 30-28s30 12 30 28z"/><path d="M30 42v16c0 6 4 10 10 10s10-4 10-10V42"/>',
+shrimp:'<path d="M58 20c-20-6-42 6-42 26 0 10 8 18 18 18 8 0 12-6 10-12"/><path d="M44 52c-6 0-10-4-10-10M58 20l10-6M58 20l6 8"/>',
+cucumber:'<path d="M16 60C10 52 30 22 52 16c10-3 16 4 12 12C56 46 30 68 16 60z"/><circle cx="34" cy="44" r="2"/><circle cx="46" cy="32" r="2"/><circle cx="27" cy="54" r="2"/>',
+cheese:'<path d="M12 58l52-28 6 28z"/><path d="M12 58V46l52-16"/><circle cx="36" cy="50" r="3"/><circle cx="53" cy="48" r="3"/>',
+leaf:'<path d="M16 64C16 34 36 16 66 14c0 30-18 50-48 50z"/><path d="M16 64l30-30"/>',
+fish:'<path d="M10 40c10-14 34-20 50 0-16 20-40 14-50 0z"/><path d="M60 40l12-12v24z"/><circle cx="26" cy="37" r="2.5"/>',
+feather:'<path d="M62 14C32 18 18 40 18 66"/><path d="M62 14c2 22-12 36-38 40M30 46h14M38 34h12"/>',
+flame:'<path d="M40 70c-14 0-22-10-20-22 2-10 10-14 12-26 8 6 10 12 10 18 4-4 6-8 6-12 8 8 12 16 12 22 0 12-8 20-20 20z"/>',
+drop:'<path d="M40 12C30 30 20 40 20 50a20 20 0 0 0 40 0c0-10-10-20-20-38z"/>',
+potato:'<path d="M14 48c-4-16 10-26 24-23 12-7 28 0 28 16 3 11-6 21-20 20-12 4-28 2-32-13z"/><circle cx="29" cy="38" r="2.4"/><circle cx="46" cy="33" r="2.4"/><circle cx="54" cy="47" r="2.4"/>',
+chicken:'<path d="M50 12c12 0 20 10 16 22-4 12-18 16-28 12L26 58"/><path d="M50 12c-12 0-20 12-14 24"/><circle cx="20" cy="60" r="5"/><circle cx="27" cy="67" r="5"/>',
+puff:'<path d="M12 62L40 14l28 48z"/><path d="M24 48h32M31 34h18"/>',
+star:'<path d="M40 10l9 19 21 3-15 14 4 21-19-10-19 10 4-21-15-14 21-3z"/>',
+tomato:'<circle cx="40" cy="46" r="22"/><path d="M30 24l10 6 10-6M40 30V16"/>',
+meat:'<path d="M18 30c8-14 36-16 46-2 8 12 0 32-20 34-16 2-34-14-26-32z"/><circle cx="50" cy="36" r="6"/>',
+cream:'<path d="M18 30h44l-4 36H22z"/><path d="M14 22h52v8H14z"/><path d="M28 44c6 4 18 4 24 0"/>',
+grater:'<path d="M24 14h32l6 52H18z"/><path d="M30 28h4M44 28h4M30 40h4M44 40h4M30 52h4M44 52h4"/>',
+lettuce:'<path d="M40 70C18 64 12 42 18 22c10 4 16 10 22 20 6-10 12-16 22-20 6 20 0 42-22 48z"/><path d="M40 70V40"/>',
+crunch:'<path d="M38 12l6 18 18 6-18 6-6 18-6-18-18-6 18-6z"/><path d="M62 52l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+stretch:'<path d="M14 18h52M14 62h52"/><path d="M26 18c4 14-4 30 0 44M40 18c-4 14 4 30 0 44M54 18c4 14-4 30 0 44"/>',
+chat:'<path d="M40 12a27 27 0 0 0-23 41l-4 15 15-4a27 27 0 1 0 12-52z"/><path d="M30 32c0 10 8 18 18 18l4-5-6-4-3 3c-4-2-6-4-8-8l3-3-4-6z"/>',
+plane:'<path d="M68 12L10 36l24 8 8 24z"/><path d="M34 44L68 12"/>',
+check:'<path d="M18 42l14 14 30-32"/>'
+};
+Object.assign(IC,{
+prune:'<path d="M40 22c-16 0-26 12-24 28 2 12 12 18 24 18s22-6 24-18c2-16-8-28-24-28z"/><path d="M40 22c0-6 4-10 10-12M40 22c-6-2-10-6-10-10"/>',
+nut:'<path d="M14 46a26 26 0 0 1 52 0z"/><path d="M14 46h52v6a26 14 0 0 1-52 0z"/><path d="M26 36c4-6 8-6 14 0 6-6 10-6 14 0"/>',
+sausage:'<path d="M14 54c-6-10 4-22 16-18l22-14c12-6 22 6 14 16L44 56c-10 10-24 8-30-2z"/><path d="M30 44l4 6M42 36l4 6M54 28l4 6"/>',
+sauce:'<path d="M32 10h16v10l6 8v38a4 4 0 0 1-4 4H30a4 4 0 0 1-4-4V28l6-8z"/><path d="M26 44h28"/>',
+pepper:'<path d="M40 24c-14 0-22 12-20 26 2 12 10 18 20 18s18-6 20-18c2-14-6-26-20-26z"/><path d="M40 24v-6c0-4 4-8 10-8"/>',
+onion:'<path d="M40 14c-4 10-22 16-22 34 0 12 10 20 22 20s22-8 22-20c0-18-18-24-22-34z"/><path d="M40 30c-6 8-10 16-10 28M40 30c6 8 10 16 10 28M40 30v38"/>',
+cauli:'<circle cx="28" cy="36" r="12"/><circle cx="52" cy="36" r="12"/><circle cx="40" cy="26" r="12"/><path d="M22 48c4 12 32 12 36 0M40 50v18"/>',
+corn:'<path d="M40 10c-10 10-12 26-10 40 2 10 6 18 10 20 4-2 8-10 10-20 2-14 0-30-10-40z"/><path d="M33 28h14M31 40h18M32 52h16M40 14v52"/><path d="M30 50c-10-4-16 2-18 12M50 50c10-4 16 2 18 12"/>',
+peas:'<path d="M10 46c10-16 50-16 60 0-10 12-50 12-60 0z"/><circle cx="26" cy="46" r="5"/><circle cx="40" cy="46" r="5"/><circle cx="54" cy="46" r="5"/>',
+egg:'<path d="M40 12c-14 0-24 22-24 36a24 22 0 0 0 48 0c0-14-10-36-24-36z"/>',
+bean:'<path d="M28 16c-14 4-18 22-10 36 8 14 24 16 34 6s8-20 0-24-12-4-12-12-4-8-12-6z"/>',
+beet:'<path d="M40 30c-14 0-22 10-20 22 2 10 10 16 20 22 10-6 18-12 20-22 2-12-6-22-20-22z"/><path d="M40 30c-2-8-8-14-16-16M40 30c2-8 8-14 16-16M40 30V12"/>',
+pomegr:'<circle cx="40" cy="44" r="24"/><path d="M32 20l4 6h8l4-6"/><circle cx="34" cy="44" r="3"/><circle cx="46" cy="44" r="3"/><circle cx="40" cy="54" r="3"/>',
+feta:'<path d="M16 30l24-12 24 12v26L40 68 16 56z"/><path d="M16 30l24 12 24-12M40 42v26"/>',
+bowl:'<path d="M10 38h60c0 18-14 30-30 30S10 56 10 38z"/><path d="M28 30c0-8 4-14 10-16M44 30c2-6 8-10 14-10"/>',
+korea:'<path d="M14 64L60 14M24 66L68 22"/><path d="M12 44c10 4 24 4 30 0"/>',
+crown:'<path d="M12 60h56l-4-36-14 14-10-20-10 20-14-14z"/>',
+gift:'<rect x="14" y="34" width="52" height="32" rx="4"/><rect x="10" y="24" width="60" height="12" rx="3"/><path d="M40 24v42M40 24c-6-10-18-11-16-3 2 5 16 3 16 3zM40 24c6-10 18-11 16-3-2 5-16 3-16 3z"/>'
+});
+Object.assign(IC,{
+choc:'<rect x="18" y="12" width="44" height="56" rx="4"/><path d="M18 30h44M18 49h44M40 12v56"/>',
+shop:'<path d="M12 30l6-16h44l6 16"/><path d="M12 30c0 6 5 9 10 9s9-3 9-9c0 6 4 9 9 9s9-3 9-9c0 6 4 9 9 9s10-3 10-9"/><path d="M18 39v27h44V39M34 66V50h12v16"/>',
+spoon:'<ellipse cx="50" cy="26" rx="12" ry="16" transform="rotate(40 50 26)"/><path d="M41 37L14 66"/>',
+pin:'<path d="M40 70S18 46 18 32a22 22 0 0 1 44 0c0 14-22 38-22 38z"/><circle cx="40" cy="32" r="8"/>',
+cloud:'<path d="M22 58h38a14 14 0 0 0 0-28 18 18 0 0 0-34-4 14 14 0 0 0-4 32z"/>',
+sponge:'<path d="M12 56V36l56-12v32z"/><path d="M12 36l56-12M12 46l56-10"/>',
+cream2:'<path d="M40 12c-6 8-14 10-14 20 0 4 2 6 4 8-8 2-12 8-12 14h44c0-6-4-12-12-14 2-2 4-4 4-8 0-10-8-12-14-20z"/><path d="M16 62h48"/>'
+});
+Object.assign(IC,{
+icecream:'<path d="M26 34a14 14 0 0 1 28 0"/><path d="M22 34h36L40 70z"/><path d="M30 46l10 10M40 40l12 12"/>',
+tree:'<path d="M40 10L22 36h10L18 56h44L48 36h10z"/><path d="M40 56v12"/>',
+cake:'<path d="M14 66h52V40H14z"/><path d="M14 50c6 4 12 4 18 0s12-4 18 0 10 4 16 0"/><path d="M28 40V30M40 40V28M52 40V30"/><path d="M28 24v-2M40 22v-2M52 24v-2"/>',
+party:'<path d="M12 68l14-40 26 26z"/><path d="M40 22c4-6 10-6 12 0M54 30c6-2 10 2 8 8M46 14l2-4M64 20l4-2"/>',
+factory:'<path d="M10 66V36l16 10V36l16 10V24h10l2-10h6l2 10v42z"/><path d="M20 56h8M36 56h8M52 56h8"/>',
+smile:'<circle cx="40" cy="40" r="28"/><path d="M28 46c6 8 18 8 24 0"/><circle cx="31" cy="33" r="2.5"/><circle cx="49" cy="33" r="2.5"/>',
+mall:'<path d="M14 66V30l26-16 26 16v36z"/><path d="M30 66V46h20v20M14 30h52"/>',
+market:'<path d="M12 32h56l-6-16H18z"/><path d="M16 32v34h48V32"/><path d="M30 66V48h20v18"/>'
+});
+Object.assign(IC,{
+quote:'<path d="M14 54c0-14 6-24 18-28l2 6c-6 3-9 8-9 12h9v16H14zM44 54c0-14 6-24 18-28l2 6c-6 3-9 8-9 12h9v16H44z"/>',
+bread:'<path d="M14 40c0-12 12-20 26-20s26 8 26 20c0 4-2 6-6 6v18H20V46c-4 0-6-2-6-6z"/><path d="M30 34l4 6M44 32l4 6"/>',
+dumpling:'<path d="M10 50c4-18 18-28 30-28s26 10 30 28z"/><path d="M22 38l4-6M34 32l2-6M46 32l-2-6M58 38l-4-6"/>',
+light:'<path d="M62 14C32 18 18 40 18 66"/><path d="M62 14c2 22-12 36-38 40"/>',
+full:'<circle cx="40" cy="44" r="22"/><path d="M28 44h24M40 32v24"/>'
+});
+Object.assign(IC,{
+ticket:'<path d="M12 26h56v10a6 6 0 0 0 0 12v10H12V48a6 6 0 0 0 0-12z"/><path d="M46 26v32" stroke-dasharray="4 5"/>',
+hand:'<path d="M10 52l14-10c4-3 9-3 13 0l7 5h12c3 0 4 4 1 6l-14 6H32"/><path d="M10 66l10-6h24l20-12c3-2 6 2 4 5L50 68H10"/>',
+sun:'<circle cx="40" cy="40" r="13"/><path d="M40 12v8M40 60v8M12 40h8M60 40h8M20 20l6 6M54 54l6 6M20 60l6-6M54 26l6-6"/>',
+care:'<path d="M40 58S22 47 22 35a9 9 0 0 1 18-4 9 9 0 0 1 18 4c0 12-18 23-18 23z"/><path d="M8 50l14 14h30"/>',
+cross:'<path d="M22 22l36 36M58 22L22 58"/>'
+});
+const svg=(k)=>`<svg viewBox="0 0 80 80">${IC[k]}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=svg(e.dataset.ic));
+document.querySelectorAll('[data-ici]').forEach(e=>e.innerHTML=svg(e.dataset.ici)+e.textContent);
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const eb=x=>{x=cl(x);const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function setT(el,op,ty=0,sc=1,blur=0){el.style.opacity=op;el.style.transform=`translateY(${ty}px) scale(${sc})`;el.style.filter=blur>0.05?`blur(${blur}px)`:'none';el.style.visibility=op<=0.001?'hidden':'visible'}
+function show(el,t,a,b,dy=40){const p=(t-a)/.35,q=(t-(b-.25))/.25;
+  if(t<a||t>b){setT(el,0);return}
+  const inn=eb(p),out=eo(q);
+  setT(el,cl(Math.min(p*2.5,1)-out),(1-cl(inn))*dy+out*-20,.9+.1*inn-.04*out,(1-cl(p*2))*10+out*8)}
+function title(el,t,a,b){if(t<a||t>b){setT(el,0);return}
+  const p=(t-a)/.45,out=eo((t-(b-.3))/.3);
+  setT(el,cl(p*2.2)-out,(1-eb(p))*40-20*out,(.9+.1*eb(p))*(1+.02*(t-a)/(b-a)),(1-cl(p*2))*8+out*8);
+  const c=el.firstChild,[lab,ttl]=c.children;
+  const p1=eo((t-a-.12)/.4),p2=eo((t-a-.22)/.45);
+  lab.style.opacity=p1;lab.style.transform=`translateY(${(1-p1)*14}px)`;lab.style.letterSpacing=(6+(1-p1)*10)+'px';
+  ttl.style.opacity=p2;ttl.style.transform=`translateY(${(1-p2)*26}px)`}
+
+function build(el,w,h,isz,items){el.innerHTML='';return items.map(it=>{
+  const d=document.createElement('div');d.className='tile g';d.style.width=w+'px';d.style.height=h+'px';
+  d.innerHTML=`<div class="box" style="width:${isz}px;height:${isz}px">${svg(it.ic)}</div><div class="lb">${it.lb}</div>`;
+  if(it.ck){const s=document.createElement('div');s.className='bd';s.innerHTML=svg('check');d.appendChild(s);it.bd=s}
+  el.appendChild(d); it.el=d; return it})}
+function runSet(items,t,b){items.forEach((it,i)=>{const el=it.el,ti=it.in;
+  if(t<ti||t>b){setT(el,0);return}
+  const p=(t-ti)/.4,out=eo((t-(b-.3))/.3);
+  const nx=i+1<items.length?items[i+1].in:b;const on=t>=ti&&t<nx;el.classList.toggle('on',on);
+  const pulse=1+.1*Math.exp(-(t-ti)*5)*Math.sin(cl((t-ti)*9,0,3.14));
+  setT(el,cl(p*2.5)-out,(1-eb(p))*36,(.75+.25*eb(p))*pulse);
+  if(it.bd){const q=(t-ti-.3)/.3;it.bd.style.opacity=t>=ti+.3?1:0;it.bd.style.transform=`scale(${eb(q)})`}})}
+
+
+
+
+
+
+const S1=build($('s1'),176,130,58,[{ic:'gift',lb:'сыйлықтар',in:7.5},{ic:'ticket',lb:'миллиондар',in:8.5},{ic:'star',lb:'тілектер',in:9.8},{ic:'heart',lb:'қуаныш',in:11.4}]);
+function rows(ids,ts,t){ids.forEach((id,i)=>{const e=$(id),p=eo((t-ts[i])/.4);e.style.opacity=t<ts[i]?0:p;e.style.transform=`translateX(${(1-p)*-30}px)`})}
+const CAPS=[[[["жыл", 0.92], ["сайын", 1.56]], 0.92, 1.9], [[["жаңа", 1.9], ["жыл", 2.32]], 1.9, 2.56], [[["қарсаңында", 2.56], ["korzinka", 3.08]], 2.56, 3.76], [[["супермаркеті", 3.76], ["сіздермен", 4.52]], 3.76, 5.28], [[["дәстүрді", 5.28], ["жалғастырып", 6.04]], 5.28, 6.9], [[["келген", 6.9], ["сыйлықтар", 7.32]], 6.9, 7.88], [[["ойнатты", 7.88], ["миллиондар", 8.46]], 7.88, 9.1], [[["табыстады", 9.1], ["тілектерді", 9.76]], 9.1, 10.4], [[["орындап", 10.4], ["жеңімпаздардың", 10.9]], 10.4, 11.8], [[["қуанышына", 11.8], ["ортақ", 12.26]], 11.8, 12.62], [[["болды", 12.62], ["көпшілігіңіз", 13.08]], 12.62, 13.86], [[["жаңа", 13.86], ["жылдық", 14.28]], 13.86, 14.62], [[["ұтыс", 14.62], ["ойынын", 14.76]], 14.62, 15.2], [[["асыға", 15.2], ["күтіп", 15.6]], 15.2, 15.84], [[["жүргендеріңізді", 15.84], ["білеміз", 16.54]], 15.84, 16.96], [[["алайда", 16.96], ["биыл", 17.54]], 16.96, 18.18], [[["ұтыс", 18.18], ["болмайды", 18.4]], 18.18, 18.94], [[["өйткені", 18.94], ["биыл", 19.66]], 18.94, 19.88], [[["біз", 19.88]], 19.88, 20.18], [[["одан да", 20.18]], 20.18, 20.64], [[["маңызды", 20.64]], 20.64, 21.18], [[["одан да", 21.18]], 21.18, 21.7], [[["мағыналы", 21.7], ["іс", 22.58]], 21.7, 22.7], [[["жасауды", 22.7], ["жөн", 23.22]], 22.7, 23.54], [[["көрдік", 23.54], ["біреулер", 24.02]], 23.54, 24.44], [[["шыршасынан", 24.44], ["сыйлық", 25.04]], 24.44, 25.42], [[["табуды", 25.42], ["армандаса", 25.84]], 25.42, 26.36], [[["енді", 26.36], ["біреулер", 26.72]], 26.36, 27.2], [[["жаңа", 27.2]], 27.2, 27.46], [[["жылдық дастарқан", 27.46]], 27.46, 28.2], [[["жайсам", 28.2], ["деп", 28.62]], 28.2, 28.78], [[["армандайды", 28.78], ["біреулер", 29.32]], 28.78, 30.08], [[["тілек", 30.08], ["тілесе", 30.5]], 30.08, 31.04], [[["енді", 31.04], ["біреулер", 31.52]], 31.04, 31.98], [[["көмек", 31.98], ["күтеді", 32.26]], 31.98, 32.72], [[["сол", 32.72], ["кезде", 33.2]], 32.72, 33.42], [[["біз", 33.42], ["бір", 33.86]], 33.42, 34.2], [[["нәрсені", 34.2], ["түсіндік", 34.66]], 34.2, 35.1], [[["біреудің", 35.1], ["өміріне", 35.82]], 35.1, 36.12], [[["шынайы", 36.12], ["жаңа", 36.6]], 36.12, 36.84], [[["жылдық", 36.84], ["ғажайып", 37.26]], 36.84, 37.62], [[["сыйлау", 37.62], ["өз", 37.94]], 37.62, 38.52], [[["қолымызда", 38.52], ["биыл", 39.06]], 38.52, 39.64], [[["жаңа", 39.64], ["жылдық", 40.08]], 39.64, 40.48], [[["ұтыс", 40.48], ["ойынына", 40.6]], 40.48, 41.04], [[["жоспарлаған", 41.04], ["қаражатымызды", 41.74]], 41.04, 42.44], [[["қайырымдылыққа", 42.44], ["жұмсаймыз", 43.28]], 42.44, 43.96], [[["мұқтаж", 43.96], ["адамдарға", 44.52]], 43.96, 45.08], [[["көмек", 45.08], ["көрсету", 45.32]], 45.08, 45.64], [[["үшін", 45.64]], 45.64, 45.86], [[["шын мәнінде", 45.86]], 45.86, 46.28], [[["сіз", 46.28], ["бен", 46.84]], 46.28, 47.06], [[["біздің", 47.06], ["қолымызда", 47.58]], 47.06, 48.16], [[["бұл", 48.16]], 48.16, 48.38], [[["игі істің", 48.38]], 48.38, 48.92], [[["жүзеге", 48.92], ["асуына", 49.28]], 48.92, 49.6], [[["сіздердің де", 49.6]], 49.6, 50.24], [[["қосар", 50.24], ["үлестеріңіз", 50.64]], 50.24, 51.26], [[["бар", 51.26], ["korzinka-ны", 51.44]], 51.26, 52.24], [[["таңдап", 52.24], ["осы", 52.64]], 52.24, 53.08], [[["жерге", 53.08], ["сенім", 53.42]], 53.08, 53.7], [[["артқан", 53.7], ["әрбір", 54.02]], 53.7, 54.5], [[["тұтынушыға", 54.5], ["айтар", 55.12]], 54.5, 55.2], [[["алғысымыз", 55.2], ["шексіз", 55.74]], 55.2, 56.22], [[["korzinka", 56.22], ["жүректерге", 56.98]], 56.22, 57.98], [[["жылуды", 57.98], ["бірге", 58.74]], 57.98, 59.16], [[["сыйлайық", 59.16]], 59.16, 59.8]];
+function caption(t){const el=$('cap'),cp=$('cpi');el.style.left=t<7.48?'60px':'140px';el.style.justifyContent=t<7.48?'flex-start':'center';const c=CAPS.find(c=>t>=c[1]-0.05&&t<c[2]);if(!c){setT(el,0);return}
+ const p=eo((t-c[1]+0.05)/.18);setT(el,cl(p*1.5),(1-p)*14,.94+.06*p);
+ const k=c[0].map(w=>w[0]+(t>=w[1]?1:0)).join(' ');if(cp.dataset.k!==k){cp.dataset.k=k;cp.innerHTML=c[0].map(w=>'<i class="'+(t>=w[1]?'hl':'')+'">'+w[0]+'</i>').join('')}}
+function render(t){
+  caption(t);
+  {show($('mon'),t,39.3,43.95,40);const q=eo((t-39.45)/1.5);$('mb').style.transform=`scaleX(${cl(q)})`;const pk=t>39.45+1.5?1+.06*Math.exp(-(t-40.95)*6)*Math.sin(cl((t-40.95)*12,0,3.14)):1;$('mn').style.transform=`scale(${pk})`;const v=Math.round(2000000*cl(q)/1000)*1000;$('mn').textContent=String(v).replace(/\B(?=(\d{3})+(?!\d))/g,' ');}
+  title($('h1'),t,0.9,7.4);
+  runSet(S1,t,13.1);
+  show($('c1'),t,14.6,19.1,40);
+  {const q=eo((t-17.5)/.45);$('c1').querySelector('.ln').style.transform=`scaleX(${t<17.5?0:q})`;$('c1').firstChild.style.opacity=1-.35*(t<17.5?0:q)}
+  show($('c2'),t,17.6,19.1,40);
+  title($('h2'),t,20.2,24.0);
+  show($('v1'),t,24.1,29.2,40); rows(['v1a','v1b'],[24.1,26.4],t);
+  show($('v2'),t,29.3,33.8,40); rows(['v2a','v2b'],[29.3,31.0],t);
+  title($('h3'),t,35.1,39.1);
+  show($('b1'),t,40.5,43.95,40);
+  show($('c4'),t,44.0,48.1,40);
+  show($('c3'),t,48.3,51.35,40);
+  show($('c5'),t,51.45,56.1,40);
+  { const a=56.2,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*200,.92+.08*eb(p));
+    const k=$('card').querySelectorAll('.hrt,.col>*');k.forEach((e,i)=>{const q=(t-a-.15-i*.12)/.4;e.style.opacity=cl(q*1.5);e.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
+}
+window.render=render;
+if(location.hash==='#mask')document.body.classList.add('mask');
+</script></body></html>
