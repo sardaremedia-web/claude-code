@@ -123,13 +123,13 @@ b+=pills('q3','check','халал · асылдың етінен',255)
 b+=tt('h2','үйдегідей дәм','asali манты',290)
 b+=pills('q4','clock','аз уақытта дайын болды',255)
 b+=pills('q5','heart','бірге дәмін көрейік',255)
-b+=pills('q6','drop','ішінде сөлі жиылып тұр',255)
+b+=pills('q6','drop','сөлі шығып тұр',255)
 b+=pills('q7','knife','еті қолдан туралған',255)
 b+=pills('q8','star','дәмін сөзбен жеткізу қиын',255)
 b+=pills('q9','pack','сиыр еті + асқабақ · қолдан жасалған',255)
 b+=chip('c1','cart','дүкендерімізге келіңіз',pl(58.5,60.6,80,name='c1'))
 b+=chip('c2','phone','немесе онлайн тапсырыс',pl(60.6,62.6,80,name='c2'))
-b+=card(pl(62.7,66.92,225,name='card'),'тапсырыс беріңіз','asali манты')
+b+=card(pl(62.7,66.92,270,name='card'),'тапсырыс беріңіз','asali манты').replace('9-шы микрорайон, 31</span>','9-шы микрорайон, 31</span><span><i data-ic="pin"></i>Бұқар жырау, 66</span>')
 js="""
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,0.3,6.45);
@@ -142,5 +142,6 @@ function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'non
   { const a=62.7,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*200,.92+.08*eb(p));
     [...$('card').querySelectorAll('img,.col>*')].forEach((k,i)=>{const q=(t-a-.15-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
 }"""
+b+='<style>#card .addr{display:flex;flex-direction:column;align-items:flex-start;gap:8px}</style>'
 b+='<style>#big{left:30px!important;right:30px!important;top:300px!important;font-size:250px!important;text-align:center;text-transform:uppercase}</style>'
 build_page(b,js,'[[35.95,39.75]]','керемет!',D+'p20/reel/overlay.html')
