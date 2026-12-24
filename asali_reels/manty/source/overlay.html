@@ -151,6 +151,17 @@ body.mask .pr.grn{background:#fff!important}
 #card .t{font-size:66px!important;color:var(--yel)!important}
 #card .addr span{font-size:28px!important;background:rgba(0,0,0,.25)!important}
 #card .addr i{background:var(--yel)!important}#card .addr svg{stroke:#0f3324!important}
+
+#ec{left:140px;right:140px;display:flex;flex-direction:column;align-items:center;text-align:center;padding:30px 36px 32px;border-radius:46px;box-sizing:border-box}
+#ec .lg{display:block;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(0,0,0,.35))}
+#ec .ln{width:260px;height:3px;border-radius:2px;background:linear-gradient(90deg,rgba(232,205,138,0),#E8CD8A,rgba(232,205,138,0));margin:18px 0 16px}
+#ec .lab{font-size:24px;letter-spacing:6px;color:#fff;text-transform:uppercase;line-height:1.2}
+#ec .t{font-family:Giorgio;font-size:78px;color:var(--yel);line-height:1;margin-top:10px;text-transform:uppercase;white-space:nowrap}
+#ec .ad{display:flex;gap:12px;margin-top:20px;flex-wrap:nowrap;justify-content:center}
+#ec .ad span{display:inline-flex;align-items:center;gap:10px;padding:7px 20px 7px 7px;border-radius:30px;background:rgba(0,0,0,.30);border:1.5px solid rgba(232,205,138,.5);font-size:24px;color:#fff;white-space:nowrap}
+#ec .ad i{width:36px;height:36px;border-radius:50%;background:var(--yel);display:flex;align-items:center;justify-content:center}
+#ec .ad i svg{width:22px;height:22px;fill:none;stroke:#0f3324;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+body.mask #ec *{visibility:hidden}
 </style></head><body>
 <div id="big" class="abs"><span>к</span><span>е</span><span>р</span><span>е</span><span>м</span><span>е</span><span>т</span><span>!</span></div>
 <div id="h1" class="abs lane tt" style="top:883px"><div class="card g"><div class="lab">ең хит өнім</div><div class="ttl">ет + асқабақ манты</div></div></div>
@@ -166,10 +177,7 @@ body.mask .pr.grn{background:#fff!important}
 <div id="q9" class="abs lane cc pill sm" style="top:255px"><div class="in g"><div class="q" data-ic="pack"></div>сиыр еті + асқабақ · қолдан жасалған</div></div>
 <div id="c1" class="abs lane cc" style="top:864px"><span class="chip g"><span class="ic" data-ic="cart"></span>дүкендерімізге келіңіз</span></div>
 <div id="c2" class="abs lane cc" style="top:863px"><span class="chip g"><span class="ic" data-ic="phone"></span>немесе онлайн тапсырыс</span></div>
-<div id="card" class="abs g" style="top:890px!important">
-  <img src="assets/asali_logo.png">
-  <div class="col"><div class="lab">тапсырыс беріңіз</div><div class="t">asali манты</div><div class="addr"><span><i data-ic="pin"></i>9-шы микрорайон, 31</span><span><i data-ic="pin"></i>Бұқар жырау, 66</span></div></div>
-</div>
+<div id="ec" class="abs g" style="top:886px"><img class="lg" src="assets/asali_logo.png" style="width:330px;height:121px"><div class="ln"></div><div class="lab">тапсырыс беріңіз</div><div class="t">asali манты</div><div class="ad"><span><i data-ic="pin"></i>9-шы микрорайон, 31</span><span><i data-ic="pin"></i>Бұқар жырау, 66</span></div></div>
 <style>#card .addr{display:flex;flex-direction:column;align-items:flex-start;gap:8px}</style><style>#big{left:30px!important;right:30px!important;top:300px!important;font-size:250px!important;text-align:center;text-transform:uppercase}</style><script>
 const IC={
 heart:'<path d="M40 64S12 48 12 30a14 14 0 0 1 28-6 14 14 0 0 1 28 6c0 18-28 34-28 34z"/>',
@@ -283,6 +291,11 @@ function big(t){const el=$('big');const W=[[35.95,39.75]].find(([a,b])=>t>=a&&t<
   if(!W){setT(el,0);return}const [a,b]=W,out=eo((t-(b-.4))/.4);setT(el,1-out,-30*out,1+.04*(t-a)/(b-a),out*10);
   [...el.children].forEach((d,i)=>{const q=(t-a-i*.12)/.45;d.style.opacity=cl(q*2.5);d.style.transform=`translateY(${(1-eb(q))*120}px) scale(${.6+.4*eb(q)})`;d.style.filter=q<.5?`blur(${(1-cl(q*2))*12}px)`:'none'})}
 
+function endcard(t,a){const el=$('ec');if(t<a){setT(el,0);return}const p=(t-a)/.55;setT(el,cl(p*2),(1-eb(p))*60,.9+.1*eb(p));
+  const lg=el.querySelector('.lg'),q0=(t-a-.1)/.5;lg.style.opacity=cl(q0*2);lg.style.transform=`scale(${.6+.4*eb(q0)})`;
+  const ln=el.querySelector('.ln');ln.style.transform=`scaleX(${eo((t-a-.35)/.5)})`;
+  [...el.querySelectorAll('.lab,.t,.ad span')].forEach((k,i)=>{const q=(t-a-.45-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*18}px)`})}
+
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,0.3,6.45);
   show($('q1'),t,6.65,9.95,30); show($('q2'),t,10.0,12.35,30); show($('q3'),t,12.4,17.2,30);
@@ -291,8 +304,7 @@ function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'non
   show($('q6'),t,40.1,43.2,30); show($('q7'),t,43.3,48.1,30); show($('q8'),t,48.3,52.1,30);
   show($('q9'),t,52.3,58.4,30);
   show($('c1'),t,58.5,60.6,40); show($('c2'),t,60.6,62.6,40);
-  { const a=62.7,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*200,.92+.08*eb(p));
-    [...$('card').querySelectorAll('img,.col>*')].forEach((k,i)=>{const q=(t-a-.15-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
+  endcard(t,62.7);
 }
 window.render=render;
 if(location.hash==='#mask')document.body.classList.add('mask');

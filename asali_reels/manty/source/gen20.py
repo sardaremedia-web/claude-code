@@ -129,8 +129,10 @@ b+=pills('q8','star','дәмін сөзбен жеткізу қиын',255)
 b+=pills('q9','pack','сиыр еті + асқабақ · қолдан жасалған',255)
 b+=chip('c1','cart','дүкендерімізге келіңіз',pl(58.5,60.6,80,name='c1'))
 b+=chip('c2','phone','немесе онлайн тапсырыс',pl(60.6,62.6,80,name='c2'))
-b+=card(pl(62.7,66.92,270,name='card'),'тапсырыс беріңіз','asali манты').replace('9-шы микрорайон, 31</span>','9-шы микрорайон, 31</span><span><i data-ic="pin"></i>Бұқар жырау, 66</span>')
-js="""
+exec(open(D+'endcard.py').read())
+extra_css+=EC_CSS
+b+=ec(886,'asali_logo.png',330,121,'тапсырыс беріңіз','asali манты',('9-шы микрорайон, 31','Бұқар жырау, 66'))
+js=EC_JS+"""
 function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,0.3,6.45);
   show($('q1'),t,6.65,9.95,30); show($('q2'),t,10.0,12.35,30); show($('q3'),t,12.4,17.2,30);
@@ -139,8 +141,7 @@ function render(t){big(t);$('big').style.display=location.hash==='#back'?'':'non
   show($('q6'),t,40.1,43.2,30); show($('q7'),t,43.3,48.1,30); show($('q8'),t,48.3,52.1,30);
   show($('q9'),t,52.3,58.4,30);
   show($('c1'),t,58.5,60.6,40); show($('c2'),t,60.6,62.6,40);
-  { const a=62.7,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*200,.92+.08*eb(p));
-    [...$('card').querySelectorAll('img,.col>*')].forEach((k,i)=>{const q=(t-a-.15-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
+  endcard(t,62.7);
 }"""
 b+='<style>#card .addr{display:flex;flex-direction:column;align-items:flex-start;gap:8px}</style>'
 b+='<style>#big{left:30px!important;right:30px!important;top:300px!important;font-size:250px!important;text-align:center;text-transform:uppercase}</style>'

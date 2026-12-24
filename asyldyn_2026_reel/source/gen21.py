@@ -123,8 +123,13 @@ STK={
 'coin':'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#F2C14E" stroke="#a5771a" stroke-width="4"/><circle cx="50" cy="50" r="26" fill="none" stroke="#d39e2a" stroke-width="3"/><path d="M38 36h24M38 44h24M50 44v24" stroke="#8a5f12" stroke-width="6" stroke-linecap="round"/></svg>',
 'star':'<svg viewBox="0 0 100 100"><path d="M50 10l11 24 26 3-19 18 5 26-23-13-23 13 5-26-19-18 26-3z" fill="#FFC83D" stroke="#b8860b" stroke-width="3" stroke-linejoin="round"/></svg>',
 }
-def stk(name,side='l'): return f'<div class="stk {side}">{STK[name]}</div>'
+def stk(name,side='l'): return ''
+exec(open(D+'endcard.py').read())
+extra_css+=EC_CSS
 extra_css+="""
+.ss{position:relative;border-radius:28px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.4);border:3px solid rgba(232,205,138,.8);line-height:0;background:#fff}
+.ss .hl{position:absolute;border-radius:16px;opacity:0}
+body.mask .ss{visibility:hidden}
 .stk{position:absolute;width:96px;height:96px;top:-34px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35));z-index:3}
 .stk.l{left:-40px}.stk.r{right:-40px}
 .stk svg{width:100%;height:100%;overflow:visible}
@@ -143,28 +148,33 @@ b=tt('h1','тұтынушыларымызға','үлкен алғыс!',pl(2.1,6
 b+=ins(pills('q1','pack','ең хит бокстар',255),'class="in g"',stk('box','r'))
 b+=ins(pills('q2','pack','ең арзан суп наборлар',255),'class="in g"',stk('soup','r'))
 BAG=1450
-b+=ins(pr('p1','tiktok-та<br>оқырман','<span id="n1">0</span>',pl(15.4,18.3,120,name='p1')),'class="pr g"',stk('phone','r'))
-b+=ins(pr('p2','instagram-да<br>оқырман','≈<span id="n2">0</span>',pl(18.4,23.15,120,name='p2')),'class="pr g"',stk('heart','r'))
+T1=pl(15.4,18.3,200,name='ss1')
+b+=f'<div id="ss1" class="abs lane cc" style="top:{T1}px"><div class="ss"><img src="assets/ss_tiktok.png" style="width:760px"><div class="hl" style="left:14.5%;top:64%;width:19%;height:33%"></div></div></div>\n'
+b+=pr('p1','tiktok-та<br>оқырман','<span id="n1">0</span>',T1+200)
+T2=pl(18.4,23.15,160,name='ss2')
+b+=f'<div id="ss2" class="abs lane cc" style="top:{T2}px"><div class="ss"><img src="assets/ss_insta.png" style="width:760px"><div class="hl" style="left:52%;top:50%;width:20%;height:46%"></div></div></div>\n'
+b+=pr('p2','instagram-да<br>оқырман','≈<span id="n2">0</span>',T2+164)
 b+=chip('c1','heart','сенімдеріңіз бізге талпыныс береді',pl(23.2,26.25,80,name='c1'))
 b+=setdiv('s1',285)
-b+=card(262,'бізбен бірге болыңыздар','сапа мен сенім').replace('assets/asali_logo.png','assets/asyl_logo.png').replace('<div class="addr"><span><i data-ic="pin"></i>9-шы микрорайон, 31</span></div>','')
+b+=ec(790,'asyl_logo.png',180,175,'бізбен бірге болыңыздар','сапа мен сенім')
 js="""
 const S1=build($('s1'),230,128,54,[{ic:'meat',lb:'жоғары сапа',in:29.7},{ic:'tag',lb:'тиімді баға',in:30.6},{ic:'star',lb:'түрлі еттер',in:31.44}]);
-[['steak',0],['coin',1],['star',2]].forEach(([k,i])=>{const d=document.createElement('div');d.className='stk';d.innerHTML=STK[k];S1[i].el.appendChild(d)});
+
 function fmt(v){return String(v).replace(/\\B(?=(\\d{3})+(?!\\d))/g,' ')}
 function stks(t){document.querySelectorAll('.stk').forEach((s,i)=>{const host=s.closest('.abs');const op=parseFloat(host.style.opacity||0);
   s.style.transform=`rotate(${-8+6*Math.sin(t*2.2+i)}deg) translateY(${4*Math.sin(t*3+i)}px)`})}
+function hl(el,t,a){const h=el.querySelector('.hl');const q=eo((t-a)/.45);h.style.opacity=t<a?0:1;h.style.transform=`scale(${1.25-.25*q})`;h.style.boxShadow=`0 0 0 ${4+3*Math.sin(Math.max(0,t-a)*6)**2}px rgba(232,205,138,.95),0 0 24px rgba(232,205,138,.7)`}
 function render(t){big(t);{const bs=$('big').children;if(bs[3])bs[3].textContent=t>20?'7':'6';}$('big').style.display=location.hash==='#back'?'':'none';
   title($('h1'),t,2.1,6.85);
   show($('q1'),t,6.95,11.85,30); show($('q2'),t,11.9,15.3,30);
-  show($('p1'),t,15.4,18.3,40); $('n1').textContent=fmt(Math.round(30000*cl(eo((t-15.8)/1.2))/100)*100);
-  show($('p2'),t,18.4,23.15,40); $('n2').textContent=fmt(Math.round(40000*cl(eo((t-19.2)/1.2))/100)*100);
+  show($('ss1'),t,15.4,18.3,40);hl($('ss1'),t,16.2);show($('p1'),t,15.7,18.3,40); $('n1').textContent=fmt(Math.round(30000*cl(eo((t-15.8)/1.2))/100)*100);
+  show($('ss2'),t,18.4,23.15,40);hl($('ss2'),t,19.0);show($('p2'),t,18.7,23.15,40); $('n2').textContent=fmt(Math.round(40000*cl(eo((t-19.2)/1.2))/100)*100);
   show($('c1'),t,23.25,26.25,40);
   runSet(S1,t,33.5);
-  { const a=33.65,p=(t-a)/.6; if(t<a) setT($('card'),0); else setT($('card'),cl(p*2),(1-eb(p))*-120,.92+.08*eb(p));
-    [...$('card').querySelectorAll('img,.col>*')].forEach((k,i)=>{const q=(t-a-.15-i*.12)/.4;k.style.opacity=cl(q*1.5);k.style.transform=`translateY(${(1-eo(q))*20}px)`}) }
+  endcard(t,33.65);
   stks(t);
 }"""
+js=EC_JS+js
 js='const STK='+__import__('json').dumps(STK)+';\n'+js
 b+='<style>#big{left:20px!important;right:20px!important;top:var(--bt,250px)!important;font-size:400px!important;text-align:center}</style>'
 build_page(b,js,'[[0.12,2.08],[27.2,29.6]]','2026',D+'p21/reel/overlay.html')
