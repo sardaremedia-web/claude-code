@@ -149,14 +149,15 @@ b+=ins(pills('q1','pack','ең хит бокстар',255),'class="in g"',stk('b
 b+=ins(pills('q2','pack','ең арзан суп наборлар',255),'class="in g"',stk('soup','r'))
 BAG=1450
 T1=pl(15.4,18.3,200,name='ss1')
-b+=f'<div id="ss1" class="abs lane cc" style="top:{T1}px"><div class="ss"><img src="assets/ss_tiktok.png" style="width:760px"><div class="hl" style="left:14.5%;top:64%;width:19%;height:33%"></div></div></div>\n'
-b+=pr('p1','tiktok-та<br>оқырман','<span id="n1">0</span>',T1+200)
-T2=pl(18.4,23.15,160,name='ss2')
-b+=f'<div id="ss2" class="abs lane cc" style="top:{T2}px"><div class="ss"><img src="assets/ss_insta.png" style="width:760px"><div class="hl" style="left:52%;top:50%;width:20%;height:46%"></div></div></div>\n'
-b+=pr('p2','instagram-да<br>оқырман','≈<span id="n2">0</span>',T2+164)
+b+=f'<div id="ss1" class="abs lane cc" style="top:{T1}px"><div class="ss"><img src="assets/ss_tiktok.png" style="width:760px"><div class="hl" style="left:14.5%;top:65%;width:19%;height:30%"></div></div></div>\n'
+b+=pr('p1','tiktok-та<br>оқырман','<span id="n1">0</span>',T1+210)
+T2=pl(18.4,23.15,205,name='ss2')
+b+=f'<div id="ss2" class="abs lane cc" style="top:{T2}px"><div class="ss"><img src="assets/ss_insta.png" style="width:760px"><div class="hl" style="left:52.5%;top:41%;width:20%;height:32%"></div></div></div>\n'
+b+=pr('p2','instagram-да<br>оқырман','≈<span id="n2">0</span>',T2+214)
 b+=chip('c1','heart','сенімдеріңіз бізге талпыныс береді',pl(23.2,26.25,80,name='c1'))
 b+=setdiv('s1',285)
-b+=ec(790,'asyl_logo.png',180,175,'бізбен бірге болыңыздар','сапа мен сенім')
+b+='<style>#ec{padding:18px 30px 20px!important;left:190px!important;right:190px!important;border-radius:38px!important}#ec .ln{width:200px;margin:10px 0 9px}#ec .lab{font-size:19px;letter-spacing:5px}#ec .t{font-size:58px;margin-top:6px}</style>'
+b+=ec(268,'asyl_logo.png',92,89,'бізбен бірге болыңыздар','сапа мен сенім')
 js="""
 const S1=build($('s1'),230,128,54,[{ic:'meat',lb:'жоғары сапа',in:29.7},{ic:'tag',lb:'тиімді баға',in:30.6},{ic:'star',lb:'түрлі еттер',in:31.44}]);
 
